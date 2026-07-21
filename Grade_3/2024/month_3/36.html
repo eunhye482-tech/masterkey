@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>English Master #36 - 24년 3월 모의고사</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>English Master - Official Version</title>
     <style>
         :root { 
             --lavender-light: #F3E5F5; 
@@ -12,41 +12,43 @@
             --purple-dark: #673AB7;
             --pink-soft: #FFF0F6;
         }
-        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; min-height: 100vh; }
-        .phone-container { width: 100%; max-width: 450px; background: white; display: flex; flex-direction: column; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
-        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; position: sticky; top: 0; z-index: 10; }
-        #display-area { flex: 1; padding: 20px; display: flex; flex-direction: column; }
+        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; height: 100vh; overflow: hidden; }
+        .phone-container { width: 100%; max-width: 450px; height: 100%; background: white; display: flex; flex-direction: column; position: relative; }
+        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; }
+        #display-area { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; }
         
+        /* 공통 스타일 */
         .hidden { display: none !important; }
-        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
+        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: auto; }
         .btn-prev { background: #EDF2F7; color: #718096; padding: 16px; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; width: 30%; margin-right: 10px; }
 
-        /* STEP 1: 인트로 (서론/본론/결론 명시) */
-        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; }
+        /* STEP 1: 인트로 */
+        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; box-shadow: 0 4px 10px rgba(149,117,205,0.3); }
         .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; }
-        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; text-align: center; }
-        .topic-kor { font-weight: bold; color: #D81B60; display: block; margin-bottom: 5px; }
-        .topic-eng { font-size: 0.85rem; color: #888; font-style: italic; }
+        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; }
 
+        /* 학습 카드 스타일 */
         .sentence-box { background: var(--lavender-light); padding: 20px; border-radius: 20px; font-size: 1.1rem; font-weight: 700; color: var(--purple-dark); margin-bottom: 15px; border: 2px solid var(--purple-pale); text-align: center; cursor: pointer; line-height: 1.5; }
         .kor-box { background: #FFF5F7; padding: 20px; border-radius: 20px; font-size: 0.95rem; font-weight: 600; color: #D81B60; margin-bottom: 15px; border: 2px solid #F8BBD0; text-align: center; line-height: 1.6; }
         
+        /* 단어 그리드 */
         .voca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
         .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
         .voca-item.revealed { background: var(--purple-main); color: white; }
         
+        /* STEP 3 전용: 빈칸 스타일 */
         .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; }
         .word-blank { border-bottom: 2px solid var(--purple-main); min-width: 35px; text-align: center; font-size: 1rem; color: transparent; cursor: pointer; padding: 0 2px; }
         .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; }
 
         .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; }
-        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; }
-        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; }
+        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; line-height: 1.6; margin-bottom: 10px; }
+        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; }
     </style>
 </head>
 <body>
 <div class="phone-container">
-    <div class="header" id="header-title">English Master #36</div>
+    <div class="header" id="header-title">English Master</div>
     <div id="display-area"></div>
     <div id="nav-area" class="nav-btns-fixed hidden">
         <button class="btn-prev" onclick="prevSentence()">PREV</button>
@@ -56,13 +58,46 @@
 
 <script>
     const fullData = [
-        { en: "In many sports, people realized the difficulties and even impossibilities of young children participating fully in many adult sport environments.", ko: "많은 스포츠에서, 사람들은 어린 아이들이 성인 스포츠 환경에 완전히 참여하는 것의 어려움과 심지어 불가능함을 깨달았습니다.", voca: ["realized:깨달았다", "difficulties:어려움들", "impossibilities:불가능함", "participating:참여하는 것", "fully:완전히", "environments:환경들", "many:많은", "sports:스포츠", "adult:성인", "young:어린"] },
-        { en: "They found the road to success for young children is unlikely if they play on adult fields, courts or arenas with equipment that is too large, too heavy or too fast for them to handle while trying to compete in adult-style competition.", ko: "그들은 어린 아이들이 성인 방식의 경쟁에서 경쟁하려고 노력하는 동안 다루기에 너무 크고, 너무 무겁거나 너무 빠른 장비를 가지고 성인용 필드, 코트 또는 경기장에서 경기한다면 성공할 가능성이 낮다는 것을 발견했습니다.", voca: ["road to success:성공으로 가는 길", "unlikely:~할 것 같지 않은", "equipment:장비", "handle:다루다", "compete:경쟁하다", "adult-style:성인 방식", "too large:너무 큰", "too heavy:너무 무거운", "too fast:너무 빠른", "arenas:경기장"] },
-        { en: "Common sense has prevailed: different sports have made adaptations for children.", ko: "상식이 이겼습니다. 즉, 다양한 스포츠가 아이들을 위해 적응(수정)되었습니다.", voca: ["Common sense:상식", "prevailed:우세하다/이기다", "different:다양한", "adaptations:적응/개조", "children:아이들", "made:만들었다", "sports:스포츠", "for:~을 위해", "🍌", "🍌"] },
-        { en: "As examples, baseball has T ball, football has flag football and junior soccer uses a smaller and lighter ball and (sometimes) a smaller field.", ko: "예를 들어, 야구에는 T볼이 있고, 축구에는 플래그 풋볼이 있으며, 주니어 축구는 더 작고 가벼운 공과 (때때로) 더 작은 경기장을 사용합니다.", voca: ["examples:예시들", "baseball:야구", "football:축구", "smaller:더 작은", "lighter:더 가벼운", "field:경기장", "sometimes:때때로", "junior:주니어/어린이", "uses:사용한다", "🍌"] },
-        { en: "All have junior competitive structures where children play for shorter time periods and often in smaller teams.", ko: "모든 종목에는 아이들이 더 짧은 시간 동안, 그리고 종종 더 작은 팀에서 경기하는 주니어 경쟁 구조가 있습니다.", voca: ["competitive:경쟁적인", "structures:구조", "shorter:더 짧은", "time periods:시간대/기간", "often:종종", "smaller:더 작은", "teams:팀들", "play:놀다/경기하다", "children:아이들", "🍌"] },
-        { en: "In a similar way, tennis has adapted the court areas, balls and rackets to make them more appropriate for children under 10.", ko: "비슷한 방식으로, 테니스는 코트 면적, 공, 라켓을 10세 미만의 아이들에게 더 적합하게 조정했습니다.", voca: ["similar:비슷한", "adapted:조정했다/맞췄다", "appropriate:적합한/적절한", "court:코트", "rackets:라켓", "under 10:10세 미만", "way:방식", "tennis:테니스", "make:만들다", "🍌"] },
-        { en: "The adaptations are progressive and relate to the age of the child.", ko: "이러한 조정은 점진적이며 아이의 연령과 관련이 있습니다.", voca: ["adaptations:조정/적응", "progressive:점진적인", "relate to:~와 관련되다", "age:연령", "child:아이", "the:그", "are:~이다", "and:그리고", "🍌", "🍌"] }
+        { 
+            en: "Different creative pursuits require varying degrees of unconscious flexible thinking, in combination with varying degrees of the conscious ability to adjust it and shape it through analytical thinking.", 
+            ko: "다양한 창의적 추구는 분석적 사고를 통해 그것을 조정하고 다듬는 의식적 능력의 다양한 정도와 결합되어, 무의식적인 유연한 사고의 다양한 정도를 필요로 한다.", 
+            voca: ["pursuits:추구, 활동", "varying:다양한, 각기 다른", "degrees:정도, 수준", "unconscious:무의식적인", "flexible:유연한", "conscious:의식적인", "adjust:조정하다", "shape:다듬다, 형성하다", "analytical:분석적인", "combination:결합"] 
+        },
+        { 
+            en: "In music, for example, at one end of the creative spectrum are improvisational artists, such as jazz musicians.", 
+            ko: "예를 들어 음악에서, 창의성의 스펙트럼 한쪽 끝에는 재즈 음악가와 같은 즉흥 연주 아티스트들이 있다.", 
+            voca: ["spectrum:스펙트럼, 범위", "improvisational:즉흥 연주의", "artists:아티스트, 예술가들", "jazz:재즈", "musicians:음악가들", "for example:예를 들어", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "They have to be particularly talented at lowering their inhibitions and letting in their unconsciously generated ideas.", 
+            ko: "그들은 자신의 억제력을 낮추고 무의식적으로 생성된 아이디어를 들여보내는 데 특히 수완이 있어야 한다.", 
+            voca: ["particularly:특히", "talented:수완이 있는, 재능 있는", "lowering:낮추는 것", "inhibitions:억제, 제약", "unconsciously:무의식적으로", "generated:생성된", "ideas:아이디어들", "letting in:들여보내는 것", "🍌", "🍌"] 
+        },
+        { 
+            en: "And although the process of learning the fundamentals of jazz would require a high degree of analytical thought, that thinking style is not as big a factor during the performance.", 
+            ko: "그리고 재즈의 기초를 배우는 과정에는 높은 정도의 분석적 사고가 필요하지만, 그러한 사고 방식은 연주 중에는 그리 큰 요인이 아니다.", 
+            voca: ["process:과정", "fundamentals:기초, 기본 요소", "require:요구하다", "analytical thought:분석적 사고", "factor:요인, 요소", "performance:연주, 공연", "although:~일지라도", "degree:정도", "🍌", "🍌"] 
+        },
+        { 
+            en: "On the other end of the spectrum are those who compose complex forms, such as a symphony or concerto, that require not just imagination but also careful planning and exacting editing.", 
+            ko: "스펙트럼의 다른 쪽 끝에는 교향곡이나 협주곡처럼 상상력뿐만 아니라 세심한 계획과 엄격한 편집을 필요로 하는 복잡한 형식을 작곡하는 사람들이 있다.", 
+            voca: ["compose:작곡하다", "complex:복잡한", "forms:형식들", "symphony:교향곡", "concerto:협주곡", "imagination:상상력", "careful:세심한", "planning:계획", "exacting:엄격한, 정교한", "editing:편집"] 
+        },
+        { 
+            en: "We know, for example, through his letters and the reports of others, that even Mozart’s creations did not appear spontaneously, wholly formed in his consciousness, as the myths about him portray.", 
+            ko: "예를 들어 우리는 그의 편지와 다른 사람들의 기록을 통해, 그에 대한 신화가 묘사하는 것처럼 모차르트의 창작물조차 그의 의식 속에 완전히 형성되어 자발적으로 나타난 것이 아니라는 것을 알고 있다.", 
+            voca: ["spontaneously:자발적으로, 즉흥적으로", "wholly:완전히", "formed:형성된", "consciousness:의식", "myths:신화, 통념", "portray:묘사하다", "creations:창작물들", "reports:기록, 보고", "letters:편지들", "appear:나타나다"] 
+        },
+        { 
+            en: "Instead, he spent long, hard hours analyzing and reworking the ideas that arose in his unconscious, much as a scientist does when producing a theory from a germ of insight.", 
+            ko: "대신에, 그는 과학자가 한 줄기 통찰력으로부터 이론을 만들어낼 때 그러하듯이, 자신의 무의식에서 떠오른 아이디어를 분석하고 수정하는 데 길고 힘든 시간을 보냈다.", 
+            voca: ["instead:대신에", "analyzing:분석하는 것", "reworking:수정하는 것, 재작업하는 것", "arose:떠올랐다, 발생했다", "unconscious:무의식", "producing:만들어내는 것", "theory:이론", "germ:싹, 한 줄기", "insight:통찰력", "scientist:과학자"] 
+        },
+        { 
+            en: "In Mozart’s own words: “I immerse myself in music... I think about it all day long—I like experimenting—studying—reflecting...”", 
+            ko: "모차르트 자신의 말에 따르면: “나는 음악에 몰두한다... 하루 종일 그것에 대해 생각한다—실험하고, 공부하고, 성찰하는 것을 좋아한다...”", 
+            voca: ["immerse:몰두시키다, 빠뜨리다", "experimenting:실험하는 것", "studying:공부하는 것", "reflecting:성찰하는 것, 되돌아보는 것", "all day long:하루 종일", "own words:자신의 말", "music:음악", "🍌", "🍌", "🍌"] 
+        }
     ];
 
     let currentMode = 'INTRO';
@@ -76,48 +111,57 @@
         area.innerHTML = '';
 
         if (currentMode === 'INTRO') {
-            header.innerText = "English Master #36";
+            header.innerText = "English Master";
             nav.classList.add('hidden');
             area.innerHTML = `
-                <div class="main-title-card"><h1>Adapting Sports<br>for Children</h1><p>2024년 3월 고1 모의고사 36번</p></div>
+                <div class="main-title-card"><h1>Unconscious Intuition &<br>Analytical Thinking</h1><p>수능/모의고사 지문 학습</p></div>
                 <div class="intro-summary">
-                    <p>• <b>📍 서론:</b> 아이들이 성인용 스포츠 장비와 경기장에서 그대로 활동하는 것은 매우 어렵고 부적절함.</p>
-                    <p>• <b>📍 본론:</b> 야구(T볼), 축구(플래그 풋볼), 테니스 등 많은 종목이 아이들의 신체에 맞춰 공의 무게, 라켓 크기, 경기장 면적을 조정함.</p>
-                    <p>• <b>📍 결론:</b> 이러한 변화는 아이들의 연령에 맞춰 점진적으로 이루어지며, 아이들이 더 적절하고 안전하게 스포츠를 즐길 수 있게 함.</p>
+                    <h3>📋 쉽게 이해하는 지문 요약</h3>
+                    <p><b>[서론: 창의력은 두 가지 엔진으로 작동해요!]</b><br>
+                    창의적인 일을 할 때는 무의식에서 나오는 유연한 '아이디어(직관)'와, 그것을 의식적으로 다듬는 '분석적 사고' 두 가지가 모두 필요해요. 분야마다 둘의 비율이 조금씩 다를 뿐이죠.</p>
+                    
+                    <p><b>[본론: 재즈 연주자 vs 음악가 모차르트]</b><br>
+                    재즈 연주자는 연주하는 순간 무의식적인 직관과 아이디어를 마음껏 내뿜는 데 집중해요. 반면 모차르트 같은 클래식 작곡가는 무의식에서 떠오른 아이디어를 끊임없이 고치고 신중하게 계획해서 완벽한 곡으로 만들어 내죠.</p>
+
+                    <p><b>[결론: 천재도 끝없는 노력과 분석을 해요]</b><br>
+                    흔히 모차르트가 자다가 깨서 곡을 뚝딱 완성한 천재라고 생각하지만, 실제로는 과학자처럼 하루 종일 고민하고, 수정하고, 끊임없이 연구하며 정교하게 완성해 낸 노력이 있었답니다!</p>
                 </div>
                 <div class="intro-topic">
-                    <span class="topic-kor">주제: 어린이들의 신체 발달 단계에 맞춘 스포츠 환경 및 장비의 조정</span>
-                    <span class="topic-eng">Topic: Adaptations of Sports Environments and Equipment to Suit Children's Physical Development</span>
+                    <span class="topic-label">💡 Topic Sentence (핵심 문장)</span>
+                    <p style="font-size:0.85rem; font-weight:600; margin-bottom:5px;">Creative accomplishments require a balanced combination of unconscious flexible thinking and conscious analytical editing, with proportions varying across creative fields.</p>
+                    <p style="font-size:0.75rem; color:#666; margin:0;">(창의적 성과는 무의식적인 유연한 사고와 의식적인 분석적 다듬기의 균형 잡힌 결합을 필요로 하며, 분야에 따라 그 비중이 다릅니다.)</p>
                 </div>
                 <button class="btn-next" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
                 <button class="btn-next" style="margin-top:10px; background:#9C27B0;" onclick="startStep(3)">STEP 3: 영작 연습 시작 ▶</button>
             `;
-        } else if (currentMode === 'STEP2' || currentMode === 'STEP3') {
-            const stepNum = currentMode === 'STEP2' ? 2 : 3;
-            header.innerText = `STEP ${stepNum}. ${stepNum === 2 ? '문장 학습' : '영작 연습'} (${currentIdx + 1}/${fullData.length})`;
+        } else if (currentMode === 'STEP2') {
+            header.innerText = `STEP 2. 문장 학습 (${currentIdx + 1}/${fullData.length})`;
             nav.classList.remove('hidden');
             document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
             
             const item = fullData[currentIdx];
-            if (currentMode === 'STEP2') {
-                area.innerHTML = `
-                    <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.ko}</div>
-                `;
-                fillVoca(item.voca, '🍌', "#FFD600");
-            } else {
-                area.innerHTML = `
-                    <div class="kor-box">${item.ko}</div>
-                    <div class="blank-area" id="blank-area"></div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.en}</div>
-                `;
-                fillBlanks(item.en);
-                fillVoca(item.voca, '🍇', "#9C27B0");
-            }
+            area.innerHTML = `
+                <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.ko}</div>
+            `;
+            fillVoca(item.voca, '🍌', "#FFD600");
+        } else if (currentMode === 'STEP3') {
+            header.innerText = `STEP 3. 영작 연습 (${currentIdx + 1}/${fullData.length})`;
+            nav.classList.remove('hidden');
+            document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
+
+            const item = fullData[currentIdx];
+            area.innerHTML = `
+                <div class="kor-box">${item.ko}</div>
+                <div class="blank-area" id="blank-area"></div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.en}</div>
+            `;
+            fillBlanks(item.en);
+            fillVoca(item.voca, '🍇', "#9C27B0");
         }
     }
 
@@ -126,32 +170,83 @@
         for (let i = 0; i < 10; i++) {
             const div = document.createElement('div');
             div.className = 'voca-item';
-            if (vocaList[i]) {
+            if (vocaList[i] && vocaList[i] !== '🍌' && vocaList[i] !== '🍇') {
                 const [eng, kor] = vocaList[i].split(':');
                 div.innerText = eng;
-                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? kor : eng; };
+                div.onclick = function() {
+                    this.classList.toggle('revealed');
+                    this.innerText = this.classList.contains('revealed') ? kor : eng;
+                };
             } else {
-                div.innerText = emoji; div.style.color = emojiColor; div.style.cursor = "default";
+                div.innerText = emoji;
+                div.style.color = emojiColor;
+                div.style.cursor = "default";
             }
             container.appendChild(div);
         }
     }
 
-    function fillBlanks(sentence) {
-        const container = document.getElementById('blank-area');
-        sentence.split(' ').forEach(word => {
-            const span = document.createElement('span');
-            span.className = 'word-blank'; span.innerText = word;
-            span.onclick = function() { this.classList.add('revealed'); playTTS(word.replace(/[.,'"]/g, "")); };
-            container.appendChild(span);
+    function fillBlanks(s) {
+        const c = document.getElementById('blank-area');
+        const prepositions = ["in", "on", "at", "by", "for", "from", "of", "with", "to", "into", "onto", "upon", "about", "above", "across", "after", "against", "along", "among", "around", "as", "before", "behind", "below", "beneath", "beside", "between", "beyond", "during", "except", "inside", "near", "off", "outside", "over", "past", "since", "through", "throughout", "under", "underneath", "until", "up", "within", "without"];
+
+        s.split(' ').forEach(w => {
+            const sp = document.createElement('span');
+            sp.className = 'word-blank';
+            sp.innerText = w;
+            
+            const pureWord = w.toLowerCase().replace(/[.,'":;?!()“”]/g, "");
+            
+            if (prepositions.includes(pureWord)) {
+                sp.classList.add('revealed');
+                sp.style.borderBottomColor = 'transparent'; 
+            }
+
+            sp.onclick = function() {
+                this.classList.add('revealed');
+                this.style.borderBottomColor = 'transparent';
+                playTTS(w.replace(/[.,'"]/g, ""));
+            };
+            c.appendChild(sp);
         });
     }
 
-    function startStep(step) { currentMode = 'STEP' + step; currentIdx = 0; render(); }
-    function nextSentence() { if (currentIdx < fullData.length - 1) { currentIdx++; render(); } else { currentMode = 'INTRO'; render(); } }
-    function prevSentence() { if (currentIdx > 0) { currentIdx--; render(); } else { currentMode = 'INTRO'; render(); } }
-    function playTTS(text) { synth.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.9; synth.speak(utterance); }
-    function toggleView(id) { const el = document.getElementById(id); el.style.display = (el.style.display === 'block') ? 'none' : 'block'; }
+    function startStep(step) {
+        currentMode = 'STEP' + step;
+        currentIdx = 0;
+        render();
+    }
+
+    function nextSentence() {
+        if (currentIdx < fullData.length - 1) {
+            currentIdx++;
+            render();
+        } else {
+            currentMode = 'INTRO';
+            render();
+        }
+    }
+
+    function prevSentence() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            render();
+        }
+    }
+
+    function playTTS(text) {
+        synth.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        synth.speak(utterance);
+    }
+
+    function toggleView(id) {
+        const el = document.getElementById(id);
+        el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
     window.onload = render;
 </script>
 </body>

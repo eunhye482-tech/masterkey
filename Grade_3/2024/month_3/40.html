@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>English Master #40 - 24년 3월 모의고사</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>English Master - Official Version</title>
     <style>
         :root { 
             --lavender-light: #F3E5F5; 
@@ -12,41 +12,43 @@
             --purple-dark: #673AB7;
             --pink-soft: #FFF0F6;
         }
-        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; min-height: 100vh; }
-        .phone-container { width: 100%; max-width: 450px; background: white; display: flex; flex-direction: column; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
-        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; position: sticky; top: 0; z-index: 10; }
-        #display-area { flex: 1; padding: 20px; display: flex; flex-direction: column; }
+        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; height: 100vh; overflow: hidden; }
+        .phone-container { width: 100%; max-width: 450px; height: 100%; background: white; display: flex; flex-direction: column; position: relative; }
+        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; }
+        #display-area { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; }
         
+        /* 공통 스타일 */
         .hidden { display: none !important; }
-        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
+        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: auto; }
         .btn-prev { background: #EDF2F7; color: #718096; padding: 16px; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; width: 30%; margin-right: 10px; }
 
-        /* STEP 1: 인트로 (서론/본론/결론 명시) */
-        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; }
+        /* STEP 1: 인트로 */
+        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; box-shadow: 0 4px 10px rgba(149,117,205,0.3); }
         .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; }
-        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; text-align: center; }
-        .topic-kor { font-weight: bold; color: #D81B60; display: block; margin-bottom: 5px; }
-        .topic-eng { font-size: 0.85rem; color: #888; font-style: italic; }
+        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; }
 
+        /* 학습 카드 스타일 */
         .sentence-box { background: var(--lavender-light); padding: 20px; border-radius: 20px; font-size: 1.1rem; font-weight: 700; color: var(--purple-dark); margin-bottom: 15px; border: 2px solid var(--purple-pale); text-align: center; cursor: pointer; line-height: 1.5; }
         .kor-box { background: #FFF5F7; padding: 20px; border-radius: 20px; font-size: 0.95rem; font-weight: 600; color: #D81B60; margin-bottom: 15px; border: 2px solid #F8BBD0; text-align: center; line-height: 1.6; }
         
+        /* 단어 그리드 */
         .voca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
         .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
         .voca-item.revealed { background: var(--purple-main); color: white; }
         
+        /* STEP 3 전용: 빈칸 스타일 */
         .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; }
         .word-blank { border-bottom: 2px solid var(--purple-main); min-width: 35px; text-align: center; font-size: 1rem; color: transparent; cursor: pointer; padding: 0 2px; }
         .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; }
 
         .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; }
-        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; }
-        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; }
+        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; line-height: 1.6; margin-bottom: 10px; }
+        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; }
     </style>
 </head>
 <body>
 <div class="phone-container">
-    <div class="header" id="header-title">English Master #40</div>
+    <div class="header" id="header-title">English Master</div>
     <div id="display-area"></div>
     <div id="nav-area" class="nav-btns-fixed hidden">
         <button class="btn-prev" onclick="prevSentence()">PREV</button>
@@ -56,15 +58,86 @@
 
 <script>
     const fullData = [
-        { en: "The mind has parts that are known as the conscious mind and the subconscious mind.", ko: "마음에는 의식적인 마음과 잠재의식적인 마음으로 알려진 부분들이 있습니다.", voca: ["mind:마음", "conscious:의식적인", "subconscious:잠재의식적인", "known as:~로 알려진", "parts:부분들", "has:가지고 있다", "that:~하는", "the:그", "🍌", "🍌"] },
-        { en: "The subconscious mind is very fast to act and doesn’t deal with emotions.", ko: "잠재의식적인 마음은 행동이 매우 빠르고 감정을 다루지 않습니다.", voca: ["subconscious:잠재의식적인", "fast to act:행동이 빠른", "deal with:~을 다루다", "emotions:감정들", "very:매우", "is:~이다", "and:그리고", "doesn't:하지 않는다", "🍌", "🍌"] },
-        { en: "It deals with memories of your responses to life, your memories and recognition.", ko: "그것은 삶에 대한 여러분의 반응에 대한 기억, 즉 여러분의 기억과 인식을 다룹니다.", voca: ["memories:기억들", "responses:반응들", "recognition:인식", "life:삶", "to:~에 대한", "deals with:다루다", "your:여러분의", "It:그것", "🍌", "🍌"] },
-        { en: "However, the conscious mind is the one that you have more control over. You think.", ko: "하지만, 의식적인 마음은 여러분이 더 많이 통제할 수 있는 부분입니다. 여러분은 생각합니다.", voca: ["However:하지만", "conscious:의식적인", "control:통제", "think:생각하다", "more:더 많이", "one:것/부분", "have:가지다", "over:~에 대해", "you:당신", "🍌"] },
-        { en: "You can choose whether to carry on a thought or to add emotion to it and this is the part of your mind that lets you down frequently because—fueled by emotions—you make the wrong decisions time and time again.", ko: "여러분은 생각을 계속할지 아니면 거기에 감정을 더할지를 선택할 수 있으며, 이것은 감정에 힘입어 여러분이 반복해서 잘못된 결정을 내리기 때문에 자주 여러분을 실망시키는 마음의 부분입니다.", voca: ["choose:선택하다", "whether:~인지 아닌지", "carry on:계속하다", "emotion:감정", "frequently:자주", "fueled by:~에 힘입어", "wrong:잘못된", "decisions:결정들", "lets down:실망시키다", "again:다시"] },
-        { en: "When your judgment is clouded by emotions, this puts in biases and all kinds of other negativities that hold you back.", ko: "여러분의 판단이 감정에 의해 흐려질 때, 이것은 여러분을 저해하는 편견과 온갖 종류의 다른 부정적인 것들을 투입합니다.", voca: ["judgment:판단", "clouded:흐려진", "biases:편견들", "negativities:부정적인 것들", "hold back:저해하다/방해하다", "kinds:종류", "other:다른", "all:모든", "puts in:넣다/투입하다", "🍌"] },
-        { en: "Scared of spiders? Scared of the dark? There are reasons for all of these fears, but they originate in the conscious mind.", ko: "거미가 무서운가요? 어둠이 무서운가요? 이 모든 두려움에는 이유가 있지만, 그것들은 의식적인 마음에서 비롯됩니다.", voca: ["Scared of:~을 무서워하는", "spiders:거미들", "dark:어둠", "reasons:이유들", "fears:두려움들", "originate:비롯되다/기원하다", "conscious:의식적인", "but:하지만", "all:모든", "🍌"] },
-        { en: "They only become real fears when the subconscious mind records your reactions.", ko: "그것들은 잠재의식적인 마음이 여러분의 반응을 기록할 때만 실제적인 두려움이 됩니다.", voca: ["become:되다", "real:실제적인", "fears:두려움들", "records:기록하다", "reactions:반응들", "only:오직", "when:~할 때", "subconscious:잠재의식적인", "they:그것들", "🍌"] },
-        { en: "While the controllable conscious mind deals with thoughts and emotions, the fast-acting subconscious mind stores your responses, forming real fears.", ko: "통제 가능한 의식적인 마음은 생각과 감정을 다루는 반면, 빠르게 작동하는 잠재의식적인 마음은 여러분의 반응을 저장하여 실제적인 두려움을 형성합니다.", voca: ["controllable:통제 가능한", "thoughts:생각들", "fast-acting:빠르게 작동하는", "stores:저장하다", "forming:형성하는", "responses:반응들", "while:~하는 반면", "emotions:감정들", "subconscious:잠재의식적인", "🍌"] }
+        { 
+            en: "”Brain plasticity“ is a term we use in neuroscience.", 
+            ko: "‘뇌 가소성’은 우리가 뇌과학에서 사용하는 용어이다.", 
+            voca: ["brain plasticity:뇌 가소성", "term:용어", "neuroscience:뇌과학", "use:사용하다", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "Whether intentionally or not, ”plasticity“ suggests that the key idea is to mold something once and keep it that way forever: to shape the plastic toy and never change it again.", 
+            ko: "의도적이든 아니든, ‘가소성’이라는 말은 핵심 아이디어가 무언가를 한 번 꼴을 만들어 영원히 그 상태로 유지하는 것, 즉 플라스틱 장난감의 모양을 만들고 다시는 그것을 바꾸지 않는 것임을 암시한다.", 
+            voca: ["intentionally:의도적으로", "suggests:암시하다, 시사하다", "mold:꼴을 만들다, 틀에 맞추다", "forever:영원히", "shape:모양을 만들다", "plastic toy:플라스틱 장난감", "never:결코 ~않다", "change:바꾸다", "🍌", "🍌"] 
+        },
+        { 
+            en: "But that’s not what the brain does.", 
+            ko: "하지만 그것은 뇌가 하는 일이 아니다.", 
+            voca: ["does:하다", "brain:뇌", "not:아니다", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "It carries on remolding itself throughout your life.", 
+            ko: "뇌는 당신의 평생에 걸쳐 계속해서 스스로의 꼴을 다시 만들어 나간다.", 
+            voca: ["carries on:계속하다", "remolding:스스로의 꼴을 다시 만드는 것", "throughout:~에 걸쳐 내내", "life:삶, 평생", "itself:스스로", "🍌", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "Think of a developing city, and note the way it grows, improves, and responds to the world around it.", 
+            ko: "발전하는 도시를 떠올려 보고, 그 도시가 성장하고, 개선되며, 주변 세계에 반응하는 방식에 주목해 보라.", 
+            voca: ["developing city:발전하는 도시", "note:주목하다", "grows:성장하다", "improves:개선되다", "responds to:~에 반응하다", "world around:주변 세계", "way:방식", "think of:~을 생각하다", "🍌", "🍌"] 
+        },
+        { 
+            en: "Observe where the city builds its truck stops, how it crafts its immigration policies, and how it modifies its education and legal systems.", 
+            ko: "도시가 어디에 트럭 정류장을 짓는지, 이민 정책을 어떻게 만들어 내는지, 교육 및 법 시스템을 어떻게 수정하는지 관찰해 보라.", 
+            voca: ["observe:관찰하다", "builds:짓다", "truck stops:트럭 정류장들", "crafts:공들여 만들다", "immigration policies:이민 정책들", "modifies:수정하다, 변경하다", "education system:교육 시스템", "legal system:법 시스템", "🍌", "🍌"] 
+        },
+        { 
+            en: "A city is always changing.", 
+            ko: "도시는 항상 변하고 있다.", 
+            voca: ["always:항상", "changing:변하는 중인", "city:도시", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "A city is not designed by urban planners and then immobilized like a plastic object.", 
+            ko: "도시는 도시 계획가들에 의해 설계된 다음 플라스틱 물체처럼 고정되는 것이 아니다.", 
+            voca: ["designed:설계된", "urban planners:도시 계획가들", "immobilized:고정된, 움직이지 않게 된", "plastic object:플라스틱 물체", "not:아니다", "then:그리고 나서", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "It continually develops.", 
+            ko: "그것은 지속적으로 발전한다.", 
+            voca: ["continually:지속적으로", "develops:발전하다", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "Just like cities, brains never reach an end point.", 
+            ko: "도시와 마찬가지로, 뇌도 결코 종착점에 도달하지 않는다.", 
+            voca: ["just like:~와 마찬가지로", "never:결코 ~않다", "reach:도달하다", "end point:종착점, 끝점", "brains:뇌들", "cities:도시들", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "We spend our lives blossoming toward something, even as the target moves.", 
+            ko: "목표가 이동함에도 불구하고, 우리는 무언가를 향해 피어나며 평생을 보낸다.", 
+            voca: ["spend time -ing:~하며 시간을 보내다", "blossoming:피어나는 것, 만개하는 것", "toward:~을 향해", "even as:~함에도 불구하고, ~함에 따라", "target:목표, 타깃", "moves:움직이다", "lives:삶들", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "Consider the feeling of encountering a diary that you wrote many years ago.", 
+            ko: "당신이 수년 전에 썼던 일기장을 마주쳤을 때의 감정을 생각해 보라.", 
+            voca: ["consider:생각해 보다", "feeling:감정, 느낌", "encountering:마주치는 것", "diary:일기장", "many years ago:수년 전에", "wrote:썼다", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "It represents the thinking, opinions, and viewpoint of someone who was a bit different from who you are now, and that previous person can sometimes border on the unrecognizable.", 
+            ko: "그 일기장은 지금의 당신과는 조금 달랐던 누군가의 사고, 의견, 관점을 나타내며, 그 이전의 사람은 때때로 알아보지 못할 정도에 가까울 수 있다.", 
+            voca: ["represents:나타내다", "viewpoint:관점", "a bit different:조금 다른", "previous person:이전의 사람", "border on:~에 가깝다, 맞닿아 있다", "unrecognizable:알아볼 수 없는", "opinions:의견들", "thinking:사고, 생각", "now:지금", "sometimes:때때로"] 
+        },
+        { 
+            en: "Despite having the same name and the same early history, in the years between inscription and interpretation the narrator has altered.", 
+            ko: "똑같은 이름과 똑같은 어린 시절의 역사를 가지고 있음에도 불구하고, 일기가 기록된 시점과 해석되는 시점 사이의 세월 동안 서술자는 변한 것이다.", 
+            voca: ["despite:~에도 불구하고", "inscription:기록, 서명", "interpretation:해석", "narrator:서술자", "altered:변했다", "same name:같은 이름", "early history:어린 시절 역사", "years:세월들", "between:사이에", "having:가지는 것"] 
+        },
+        { 
+            en: "The word ”plastic“ can be stretched to fit this notion of ongoing change.", 
+            ko: "‘플라스틱(가소성)’이라는 단어는 이러한 지속적인 변화의 개념에 맞게 확장될 수 있다.", 
+            voca: ["stretched:확장될 수 있는, 늘어나는", "fit:맞추다", "notion:개념", "ongoing change:지속적인 변화", "word:단어", "can be:~될 수 있다", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "While some understand ”brain plasticity“ to mean permanence upon molding, the brain is actually capable of transformation.", 
+            ko: "어떤 사람들은 ‘뇌 가소성’을 한번 형성되면 영구적이라는 의미로 이해하지만, 뇌는 실제로는 끊임없이 변형될 수 있는 능력이 있다.", 
+            voca: ["permanence:영구성", "upon molding:형성되자마자", "actually:실제로는", "capable of:~할 능력이 있는", "transformation:변형, 변화", "understand:이해하다", "mean:의미하다", "while:~이지만, ~인 반면에", "brain:뇌", "plasticity:가소성"] 
+        }
     ];
 
     let currentMode = 'INTRO';
@@ -78,48 +151,57 @@
         area.innerHTML = '';
 
         if (currentMode === 'INTRO') {
-            header.innerText = "English Master #40";
+            header.innerText = "English Master";
             nav.classList.add('hidden');
             area.innerHTML = `
-                <div class="main-title-card"><h1>Conscious vs.<br>Subconscious Mind</h1><p>2024년 3월 고1 모의고사 40번</p></div>
+                <div class="main-title-card"><h1>The Continuous Transformation<br>of the Brain</h1><p>수능/모의고사 지문 학습</p></div>
                 <div class="intro-summary">
-                    <p>• <b>📍 서론:</b> 인간의 마음은 통제 가능한 '의식적인 마음'과 빠르고 자동적인 '잠재의식적인 마음'으로 나뉨.</p>
-                    <p>• <b>📍 본론:</b> 의식적 마음은 생각과 감정을 다루지만, 감정에 휘둘려 잘못된 판단을 내리기 쉬우며 공포의 근원이 됨.</p>
-                    <p>• <b>📍 결론:</b> 의식에서 비롯된 감정적 반응이 잠재의식에 저장될 때 비로소 실제적인 두려움으로 굳어지게 됨.</p>
+                    <h3>📋 쉽게 이해하는 지문 요약</h3>
+                    <p><b>[서론: '플라스틱 장난감'처럼 딱딱하게 굳는 게 아니에요!]</b><br>
+                    '뇌 가소성(Brain Plasticity)'이라는 단어를 들으면, 플라스틱 장난감처럼 한 번 모양이 굳어지면 평생 안 변하는 거라고 오해하기 쉬워요. 하지만 뇌는 결코 멈춰있지 않답니다.</p>
+                    
+                    <p><b>[본론: 끊임없이 발전하는 도시, 그리고 옛날 일기장 속 나]</b><br>
+                    뇌는 날마다 건물을 고치고 도로를 바꾸는 '도시'처럼 평생 발전해요. 어릴 적 쓴 일기장을 보면 "내가 이런 생각을 했다고?" 하며 낯설게 느끼듯, 서술자인 나 자신의 뇌도 세월을 거치며 계속 바뀌어온 것이죠.</p>
+
+                    <p><b>[결론: 뇌는 평생 성장하고 변신해요]</b><br>
+                    결국 '가소성'이란 한 번 만들어지고 끝나는 영구적인 상태가 아니라, 일생 동안 끊임없이 형태를 바꾸고 발전해나가는 뇌의 '지속적인 변형 능력'을 뜻합니다.</p>
                 </div>
                 <div class="intro-topic">
-                    <span class="topic-kor">주제: 의식적인 마음의 감정적 반응이 잠재의식에 저장되어 두려움이 형성되는 기제</span>
-                    <span class="topic-eng">Topic: The Mechanism Where Emotional Reactions of the Conscious Mind are Stored in the Subconscious to Form Fears</span>
+                    <span class="topic-label">💡 Topic Sentence (핵심 문장)</span>
+                    <p style="font-size:0.85rem; font-weight:600; margin-bottom:5px;">Brain plasticity refers not to a fixed state reached after initial molding, but to the brain's lifelong ability to continuously remold and transform itself.</p>
+                    <p style="font-size:0.75rem; color:#666; margin:0;">(뇌 가소성이란 초기 형성 후 도달하는 고정된 상태가 아니라, 평생에 걸쳐 스스로를 지속적으로 재형성하고 변형시키는 뇌의 능력을 의미합니다.)</p>
                 </div>
                 <button class="btn-next" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
                 <button class="btn-next" style="margin-top:10px; background:#9C27B0;" onclick="startStep(3)">STEP 3: 영작 연습 시작 ▶</button>
             `;
-        } else if (currentMode === 'STEP2' || currentMode === 'STEP3') {
-            const stepNum = currentMode === 'STEP2' ? 2 : 3;
-            header.innerText = `STEP ${stepNum}. ${stepNum === 2 ? '문장 학습' : '영작 연습'} (${currentIdx + 1}/${fullData.length})`;
+        } else if (currentMode === 'STEP2') {
+            header.innerText = `STEP 2. 문장 학습 (${currentIdx + 1}/${fullData.length})`;
             nav.classList.remove('hidden');
             document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
             
             const item = fullData[currentIdx];
-            if (currentMode === 'STEP2') {
-                area.innerHTML = `
-                    <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.ko}</div>
-                `;
-                fillVoca(item.voca, '🍌', "#FFD600");
-            } else {
-                area.innerHTML = `
-                    <div class="kor-box">${item.ko}</div>
-                    <div class="blank-area" id="blank-area"></div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.en}</div>
-                `;
-                fillBlanks(item.en);
-                fillVoca(item.voca, '🍇', "#9C27B0");
-            }
+            area.innerHTML = `
+                <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.ko}</div>
+            `;
+            fillVoca(item.voca, '🍌', "#FFD600");
+        } else if (currentMode === 'STEP3') {
+            header.innerText = `STEP 3. 영작 연습 (${currentIdx + 1}/${fullData.length})`;
+            nav.classList.remove('hidden');
+            document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
+
+            const item = fullData[currentIdx];
+            area.innerHTML = `
+                <div class="kor-box">${item.ko}</div>
+                <div class="blank-area" id="blank-area"></div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.en}</div>
+            `;
+            fillBlanks(item.en);
+            fillVoca(item.voca, '🍇', "#9C27B0");
         }
     }
 
@@ -128,32 +210,83 @@
         for (let i = 0; i < 10; i++) {
             const div = document.createElement('div');
             div.className = 'voca-item';
-            if (vocaList[i]) {
+            if (vocaList[i] && vocaList[i] !== '🍌' && vocaList[i] !== '🍇') {
                 const [eng, kor] = vocaList[i].split(':');
                 div.innerText = eng;
-                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? kor : eng; };
+                div.onclick = function() {
+                    this.classList.toggle('revealed');
+                    this.innerText = this.classList.contains('revealed') ? kor : eng;
+                };
             } else {
-                div.innerText = emoji; div.style.color = emojiColor; div.style.cursor = "default";
+                div.innerText = emoji;
+                div.style.color = emojiColor;
+                div.style.cursor = "default";
             }
             container.appendChild(div);
         }
     }
 
-    function fillBlanks(sentence) {
-        const container = document.getElementById('blank-area');
-        sentence.split(' ').forEach(word => {
-            const span = document.createElement('span');
-            span.className = 'word-blank'; span.innerText = word;
-            span.onclick = function() { this.classList.add('revealed'); playTTS(word.replace(/[.,'"]/g, "")); };
-            container.appendChild(span);
+    function fillBlanks(s) {
+        const c = document.getElementById('blank-area');
+        const prepositions = ["in", "on", "at", "by", "for", "from", "of", "with", "to", "into", "onto", "upon", "about", "above", "across", "after", "against", "along", "among", "around", "as", "before", "behind", "below", "beneath", "beside", "between", "beyond", "during", "except", "inside", "near", "off", "outside", "over", "past", "since", "through", "throughout", "under", "underneath", "until", "up", "within", "without"];
+
+        s.split(' ').forEach(w => {
+            const sp = document.createElement('span');
+            sp.className = 'word-blank';
+            sp.innerText = w;
+            
+            const pureWord = w.toLowerCase().replace(/[.,'":;?!()“”]/g, "");
+            
+            if (prepositions.includes(pureWord)) {
+                sp.classList.add('revealed');
+                sp.style.borderBottomColor = 'transparent'; 
+            }
+
+            sp.onclick = function() {
+                this.classList.add('revealed');
+                this.style.borderBottomColor = 'transparent';
+                playTTS(w.replace(/[.,'"]/g, ""));
+            };
+            c.appendChild(sp);
         });
     }
 
-    function startStep(step) { currentMode = 'STEP' + step; currentIdx = 0; render(); }
-    function nextSentence() { if (currentIdx < fullData.length - 1) { currentIdx++; render(); } else { currentMode = 'INTRO'; render(); } }
-    function prevSentence() { if (currentIdx > 0) { currentIdx--; render(); } else { currentMode = 'INTRO'; render(); } }
-    function playTTS(text) { synth.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.9; synth.speak(utterance); }
-    function toggleView(id) { const el = document.getElementById(id); el.style.display = (el.style.display === 'block') ? 'none' : 'block'; }
+    function startStep(step) {
+        currentMode = 'STEP' + step;
+        currentIdx = 0;
+        render();
+    }
+
+    function nextSentence() {
+        if (currentIdx < fullData.length - 1) {
+            currentIdx++;
+            render();
+        } else {
+            currentMode = 'INTRO';
+            render();
+        }
+    }
+
+    function prevSentence() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            render();
+        }
+    }
+
+    function playTTS(text) {
+        synth.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        synth.speak(utterance);
+    }
+
+    function toggleView(id) {
+        const el = document.getElementById(id);
+        el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
     window.onload = render;
 </script>
 </body>

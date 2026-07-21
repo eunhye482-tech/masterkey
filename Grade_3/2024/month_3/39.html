@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>English Master #39 - 24년 3월 모의고사</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>English Master - Official Version</title>
     <style>
         :root { 
             --lavender-light: #F3E5F5; 
@@ -12,41 +12,43 @@
             --purple-dark: #673AB7;
             --pink-soft: #FFF0F6;
         }
-        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; min-height: 100vh; }
-        .phone-container { width: 100%; max-width: 450px; background: white; display: flex; flex-direction: column; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
-        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; position: sticky; top: 0; z-index: 10; }
-        #display-area { flex: 1; padding: 20px; display: flex; flex-direction: column; }
+        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; height: 100vh; overflow: hidden; }
+        .phone-container { width: 100%; max-width: 450px; height: 100%; background: white; display: flex; flex-direction: column; position: relative; }
+        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; }
+        #display-area { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; }
         
+        /* 공통 스타일 */
         .hidden { display: none !important; }
-        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
+        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: auto; }
         .btn-prev { background: #EDF2F7; color: #718096; padding: 16px; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; width: 30%; margin-right: 10px; }
 
-        /* STEP 1: 인트로 (서론/본론/결론 명시) */
-        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; }
+        /* STEP 1: 인트로 */
+        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; box-shadow: 0 4px 10px rgba(149,117,205,0.3); }
         .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; }
-        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; text-align: center; }
-        .topic-kor { font-weight: bold; color: #D81B60; display: block; margin-bottom: 5px; }
-        .topic-eng { font-size: 0.85rem; color: #888; font-style: italic; }
+        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; }
 
+        /* 학습 카드 스타일 */
         .sentence-box { background: var(--lavender-light); padding: 20px; border-radius: 20px; font-size: 1.1rem; font-weight: 700; color: var(--purple-dark); margin-bottom: 15px; border: 2px solid var(--purple-pale); text-align: center; cursor: pointer; line-height: 1.5; }
         .kor-box { background: #FFF5F7; padding: 20px; border-radius: 20px; font-size: 0.95rem; font-weight: 600; color: #D81B60; margin-bottom: 15px; border: 2px solid #F8BBD0; text-align: center; line-height: 1.6; }
         
+        /* 단어 그리드 */
         .voca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
         .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
         .voca-item.revealed { background: var(--purple-main); color: white; }
         
+        /* STEP 3 전용: 빈칸 스타일 */
         .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; }
         .word-blank { border-bottom: 2px solid var(--purple-main); min-width: 35px; text-align: center; font-size: 1rem; color: transparent; cursor: pointer; padding: 0 2px; }
         .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; }
 
         .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; }
-        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; }
-        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; }
+        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; line-height: 1.6; margin-bottom: 10px; }
+        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; }
     </style>
 </head>
 <body>
 <div class="phone-container">
-    <div class="header" id="header-title">English Master #39</div>
+    <div class="header" id="header-title">English Master</div>
     <div id="display-area"></div>
     <div id="nav-area" class="nav-btns-fixed hidden">
         <button class="btn-prev" onclick="prevSentence()">PREV</button>
@@ -56,13 +58,46 @@
 
 <script>
     const fullData = [
-        { en: "No two animals are alike.", ko: "똑같은 동물을 둘도 없습니다.", voca: ["No two:둘도 없는/똑같은 것이 없는", "alike:똑같은/비슷한", "animals:동물들", "are:~이다", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌"] },
-        { en: "Animals from the same litter will display some of the same features, but will not be exactly the same as each other; therefore, they may not respond in entirely the same way during a healing session.", ko: "한 배에서 태어난 동물들은 몇몇 똑같은 특징들을 보이겠지만, 서로 완전히 똑같지는 않을 것입니다. 따라서 그들은 치유 세션 동안 완전히 똑같은 방식으로 반응하지 않을 수도 있습니다.", voca: ["litter:한 배에서 태어난 새끼", "features:특징", "exactly:정확히", "therefore:따라서", "respond:반응하다", "entirely:완전히", "healing:치유", "session:세션/기간", "display:보여주다", "🍌"] },
-        { en: "Environmental factors can also determine how the animal will respond during the treatment.", ko: "환경적 요인 또한 그 동물이 치료 중에 어떻게 반응할지를 결정할 수 있습니다.", voca: ["Environmental:환경적인", "factors:요인들", "determine:결정하다", "respond:반응하다", "treatment:치료", "also:또한", "how:어떻게", "will:~할 것이다", "can:할 수 있다", "🍌"] },
-        { en: "For instance, a cat in a rescue center will respond very differently than a cat within a domestic home environment.", ko: "예를 들어, 보호소에 있는 고양이는 가정집 환경 내에 있는 고양이와 매우 다르게 반응할 것입니다.", voca: ["instance:예시", "rescue center:보호소", "differently:다르게", "domestic:가정의/국내의", "environment:환경", "within:~내에", "cat:고양이", "very:매우", "will:~할 것이다", "🍌"] },
-        { en: "In addition, animals that experience healing for physical illness will react differently than those accepting healing for emotional confusion.", ko: "게다가, 신체적 질병을 위해 치유를 경험하는 동물들은 정서적 혼란을 위해 치유를 받아들이는 동물들과 다르게 반응할 것입니다.", voca: ["In addition:게다가", "physical:신체적인", "illness:질병", "react:반응하다", "emotional:정서적인", "confusion:혼란", "accepting:받아들이는", "experience:경험하다", "those:그들(동물들)", "🍌"] },
-        { en: "With this in mind, every healing session needs to be explored differently, and each healing treatment should be adjusted to suit the specific needs of the animal.", ko: "이러한 점을 염두에 두고, 모든 치유 세션은 다르게 탐색될 필요가 있으며, 각 치유 치료는 그 동물의 구체적인 요구에 맞게 조정되어야 합니다.", voca: ["With this in mind:이를 염두에 두고", "explored:탐색된", "adjusted:조정된", "suit:맞추다/적합하다", "specific:구체적인", "needs:요구/필요", "treatment:치료", "differently:다르게", "should:~해야 한다", "🍌"] },
-        { en: "You will learn as you go; healing is a constant learning process.", ko: "여러분은 진행하면서 배우게 될 것입니다. 치유는 끊임없는 학습 과정입니다.", voca: ["learn:배우다", "constant:끊임없는", "process:과정", "healing:치유", "as you go:진행하면서", "will:~할 것이다", "is:~이다", "🍌", "🍌", "🍌"] }
+        { 
+            en: "Almost all the figurative paintings we are familiar with now are in perspective.", 
+            ko: "우리가 지금 친숙하게 알고 있는 거의 모든 구상화는 원근법으로 그려져 있다.", 
+            voca: ["figurative:구상화의, 형상이 있는", "paintings:그림들, 회화", "familiar with:~에 친숙한", "perspective:원근법, 시각", "almost:거의", "now:지금", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "They present foreshortened figures and objects that diminish as they move away from the focal point of the painting.", 
+            ko: "그 그림들은 회화의 초점(초점 위치)에서 멀어질수록 축소되는, 단축된 인물과 물체들을 제시한다.", 
+            voca: ["foreshortened:축소된, 단축된", "figures:인물들, 형상들", "objects:물체들", "diminish:줄어들다, 축소되다", "focal point:초점", "move away:멀어지다", "present:제시하다", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "A painting in perspective represents how the world looks to a person seeing the scene from a particular position in space.", 
+            ko: "원근법으로 그려진 그림은 공간의 특정 위치에서 그 장면을 바라보는 사람에게 세상이 어떻게 보이는지를 표현한다.", 
+            voca: ["represents:표현하다, 나타내다", "particular:특정한", "position:위치", "scene:장면", "space:공간", "looks:보이다", "person:사람", "world:세상", "🍌", "🍌"] 
+        },
+        { 
+            en: "This stands in contrast to earlier figurative art, which had been as focused on representing what the artist knew about the objects and the space he or she was painting as on how they looked.", 
+            ko: "이는 이전의 구상 미술과 대조를 이루는데, 이전의 회화는 대상이 어떻게 보이는가 못지않게 화가가 물체와 공간에 대해 알고 있는 것을 표현하는 데 집중했었다.", 
+            voca: ["stands in contrast to:~와 대조를 이루다", "earlier:이전의", "art:미술, 예술", "focused on:~에 집중된", "representing:표현하는 것", "knew:알았다", "objects:물체들", "space:공간", "looked:보였다", "🍌"] 
+        },
+        { 
+            en: "These pictures are beautiful in their own right, but they do not represent scenes as we might see them if we were looking at them.", 
+            ko: "이러한 그림들도 그 자체로 아름답지만, 우리가 직접 바라볼 때 보게 될 모습대로 장면을 표현하지는 않는다.", 
+            voca: ["in their own right:그 자체로, 고유의 권리로", "beautiful:아름다운", "represent:표현하다", "scenes:장면들", "looking at:~을 바라보다", "pictures:그림들", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "They are also less informative as to the layout of the space they represent.", 
+            ko: "그 그림들은 또한 자신들이 표현하는 공간의 배치에 관한 정보를 덜 제공한다.", 
+            voca: ["informative:유익한, 정보를 제공하는", "as to:~에 관하여", "layout:배치, 구조", "space:공간", "represent:표현하다", "less:덜", "also:또한", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "The fact that perspective and information about spatial layout go together reveals something important about seeing.", 
+            ko: "원근법과 공간 배치에 대한 정보가 함께 간다는 사실은 시각(보는 것)에 대한 중요한 무언가를 밝혀준다.", 
+            voca: ["spatial layout:공간 배치", "go together:함께 가다, 동반하다", "reveals:밝히다, 드러내다", "important:중요한", "seeing:시각, 보는 것", "fact:사실", "perspective:원근법", "information:정보", "🍌", "🍌"] 
+        },
+        { 
+            en: "Not only do we see the world through an egocentric frame but we also see it in a way that allows us to extract information about distances to, and sizes of, objects relative to us, and relative to one another.", 
+            ko: "우리는 자기중심적 틀을 통해 세상을 볼 뿐만 아니라, 우리에 대비한, 그리고 서로 간에 대비한 물체까지의 거리와 크기에 대한 정보를 추출할 수 있는 방식으로 세상을 본다.", 
+            voca: ["not only A but B:A뿐만 아니라 B도", "egocentric frame:자기중심적 틀", "allows:~하게 하다", "extract:추출하다, 뽑아내다", "distances:거리들", "sizes:크기들", "relative to:~에 대비하여, 상대적으로", "objects:물체들", "one another:서로", "way:방식"] 
+        }
     ];
 
     let currentMode = 'INTRO';
@@ -76,49 +111,57 @@
         area.innerHTML = '';
 
         if (currentMode === 'INTRO') {
-            header.innerText = "English Master #39";
+            header.innerText = "English Master";
             nav.classList.add('hidden');
             area.innerHTML = `
-                <div class="main-title-card"><h1>Personalized Healing<br>for Animals</h1><p>2024년 3월 고1 모의고사 39번</p></div>
-                
+                <div class="main-title-card"><h1>Perspective & Spatial<br>Information in Art</h1><p>수능/모의고사 지문 학습</p></div>
                 <div class="intro-summary">
-                    <p>• <b>📍 서론:</b> 똑같은 동물은 없으며, 한 배에서 태어난 새끼들도 각자 고유한 특성을 가짐.</p>
-                    <p>• <b>📍 본론:</b> 환경(보호소 vs 가정)과 질병의 성격(신체적 vs 정서적)에 따라 동물의 반응은 크게 달라짐.</p>
-                    <p>• <b>📍 결론:</b> 따라서 모든 치유 과정은 각 동물의 개별적 요구에 맞춰 조정되어야 하며, 이는 끊임없이 배워야 하는 과정임.</p>
+                    <h3>📋 쉽게 이해하는 지문 요약</h3>
+                    <p><b>[서론: 가까운 건 크고, 먼 건 작게 그리는 원근법!]</b><br>
+                    우리가 요즘 보는 그림들은 멀리 있는 물체가 작아 보이는 '원근법'으로 그려져 있어요. 이것은 사람이 특정 위치에서 실제로 세상을 바라보는 눈의 시선을 그대로 표현한 것이랍니다.</p>
+                    
+                    <p><b>[본론: 옛날 그림과의 차이점]</b><br>
+                    과거의 미술은 실제 눈에 보이는 모습보다는, 화가가 머릿속으로 '알고 있는 지식'에 더 집중해서 그렸어요. 그 그림들도 나름 아름답지만, 실제 우리가 보는 느낌을 주지는 못하고 공간 배치 정보도 부족했죠.</p>
+
+                    <p><b>[결론: 원근법이 보여주는 시각의 비밀]</b><br>
+                    원근법 그림이 공간 배치를 잘 전달한다는 것은 사람이 세상을 '자기 중심적 시점'에서 바라보며, 나를 기준으로 물체들의 거리와 크기 관계를 계산하며 본다는 사실을 잘 나타냅니다.</p>
                 </div>
                 <div class="intro-topic">
-                    <span class="topic-kor">주제: 동물의 개별적 특성과 환경에 맞춘 맞춤형 치유의 필요성</span>
-                    <span class="topic-eng">Topic: The Need for Customized Healing Tailored to Individual Characteristics and Environments of Animals</span>
+                    <span class="topic-label">💡 Topic Sentence (핵심 문장)</span>
+                    <p style="font-size:0.85rem; font-weight:600; margin-bottom:5px;">Perspective art reflects how we naturally view the world from an egocentric reference frame, extracting spatial layout, distances, and relative sizes.</p>
+                    <p style="font-size:0.75rem; color:#666; margin:0;">(원근법 미술은 우리가 자기중심적인 기준 틀에서 공간 배치, 거리, 상대적 크기를 추출하며 세상을 자연스럽게 바라보는 방식을 반영합니다.)</p>
                 </div>
                 <button class="btn-next" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
                 <button class="btn-next" style="margin-top:10px; background:#9C27B0;" onclick="startStep(3)">STEP 3: 영작 연습 시작 ▶</button>
             `;
-        } else if (currentMode === 'STEP2' || currentMode === 'STEP3') {
-            const stepNum = currentMode === 'STEP2' ? 2 : 3;
-            header.innerText = `STEP ${stepNum}. ${stepNum === 2 ? '문장 학습' : '영작 연습'} (${currentIdx + 1}/${fullData.length})`;
+        } else if (currentMode === 'STEP2') {
+            header.innerText = `STEP 2. 문장 학습 (${currentIdx + 1}/${fullData.length})`;
             nav.classList.remove('hidden');
             document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
             
             const item = fullData[currentIdx];
-            if (currentMode === 'STEP2') {
-                area.innerHTML = `
-                    <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.ko}</div>
-                `;
-                fillVoca(item.voca, '🍌', "#FFD600");
-            } else {
-                area.innerHTML = `
-                    <div class="kor-box">${item.ko}</div>
-                    <div class="blank-area" id="blank-area"></div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.en}</div>
-                `;
-                fillBlanks(item.en);
-                fillVoca(item.voca, '🍇', "#9C27B0");
-            }
+            area.innerHTML = `
+                <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.ko}</div>
+            `;
+            fillVoca(item.voca, '🍌', "#FFD600");
+        } else if (currentMode === 'STEP3') {
+            header.innerText = `STEP 3. 영작 연습 (${currentIdx + 1}/${fullData.length})`;
+            nav.classList.remove('hidden');
+            document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
+
+            const item = fullData[currentIdx];
+            area.innerHTML = `
+                <div class="kor-box">${item.ko}</div>
+                <div class="blank-area" id="blank-area"></div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.en}</div>
+            `;
+            fillBlanks(item.en);
+            fillVoca(item.voca, '🍇', "#9C27B0");
         }
     }
 
@@ -127,32 +170,83 @@
         for (let i = 0; i < 10; i++) {
             const div = document.createElement('div');
             div.className = 'voca-item';
-            if (vocaList[i]) {
+            if (vocaList[i] && vocaList[i] !== '🍌' && vocaList[i] !== '🍇') {
                 const [eng, kor] = vocaList[i].split(':');
                 div.innerText = eng;
-                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? kor : eng; };
+                div.onclick = function() {
+                    this.classList.toggle('revealed');
+                    this.innerText = this.classList.contains('revealed') ? kor : eng;
+                };
             } else {
-                div.innerText = emoji; div.style.color = emojiColor; div.style.cursor = "default";
+                div.innerText = emoji;
+                div.style.color = emojiColor;
+                div.style.cursor = "default";
             }
             container.appendChild(div);
         }
     }
 
-    function fillBlanks(sentence) {
-        const container = document.getElementById('blank-area');
-        sentence.split(' ').forEach(word => {
-            const span = document.createElement('span');
-            span.className = 'word-blank'; span.innerText = word;
-            span.onclick = function() { this.classList.add('revealed'); playTTS(word.replace(/[.,'"]/g, "")); };
-            container.appendChild(span);
+    function fillBlanks(s) {
+        const c = document.getElementById('blank-area');
+        const prepositions = ["in", "on", "at", "by", "for", "from", "of", "with", "to", "into", "onto", "upon", "about", "above", "across", "after", "against", "along", "among", "around", "as", "before", "behind", "below", "beneath", "beside", "between", "beyond", "during", "except", "inside", "near", "off", "outside", "over", "past", "since", "through", "throughout", "under", "underneath", "until", "up", "within", "without"];
+
+        s.split(' ').forEach(w => {
+            const sp = document.createElement('span');
+            sp.className = 'word-blank';
+            sp.innerText = w;
+            
+            const pureWord = w.toLowerCase().replace(/[.,'":;?!()“”]/g, "");
+            
+            if (prepositions.includes(pureWord)) {
+                sp.classList.add('revealed');
+                sp.style.borderBottomColor = 'transparent'; 
+            }
+
+            sp.onclick = function() {
+                this.classList.add('revealed');
+                this.style.borderBottomColor = 'transparent';
+                playTTS(w.replace(/[.,'"]/g, ""));
+            };
+            c.appendChild(sp);
         });
     }
 
-    function startStep(step) { currentMode = 'STEP' + step; currentIdx = 0; render(); }
-    function nextSentence() { if (currentIdx < fullData.length - 1) { currentIdx++; render(); } else { currentMode = 'INTRO'; render(); } }
-    function prevSentence() { if (currentIdx > 0) { currentIdx--; render(); } else { currentMode = 'INTRO'; render(); } }
-    function playTTS(text) { synth.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.9; synth.speak(utterance); }
-    function toggleView(id) { const el = document.getElementById(id); el.style.display = (el.style.display === 'block') ? 'none' : 'block'; }
+    function startStep(step) {
+        currentMode = 'STEP' + step;
+        currentIdx = 0;
+        render();
+    }
+
+    function nextSentence() {
+        if (currentIdx < fullData.length - 1) {
+            currentIdx++;
+            render();
+        } else {
+            currentMode = 'INTRO';
+            render();
+        }
+    }
+
+    function prevSentence() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            render();
+        }
+    }
+
+    function playTTS(text) {
+        synth.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        synth.speak(utterance);
+    }
+
+    function toggleView(id) {
+        const el = document.getElementById(id);
+        el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
     window.onload = render;
 </script>
 </body>

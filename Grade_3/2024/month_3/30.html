@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>English Master #30 - 24년 3월 모의고사</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>English Master - Official Version</title>
     <style>
         :root { 
             --lavender-light: #F3E5F5; 
@@ -12,41 +12,43 @@
             --purple-dark: #673AB7;
             --pink-soft: #FFF0F6;
         }
-        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; min-height: 100vh; }
-        .phone-container { width: 100%; max-width: 450px; background: white; display: flex; flex-direction: column; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
-        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; position: sticky; top: 0; z-index: 10; }
-        #display-area { flex: 1; padding: 20px; display: flex; flex-direction: column; }
+        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; height: 100vh; overflow: hidden; }
+        .phone-container { width: 100%; max-width: 450px; height: 100%; background: white; display: flex; flex-direction: column; position: relative; }
+        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; }
+        #display-area { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; }
         
+        /* 공통 스타일 */
         .hidden { display: none !important; }
-        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
+        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: auto; }
         .btn-prev { background: #EDF2F7; color: #718096; padding: 16px; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; width: 30%; margin-right: 10px; }
 
-        /* STEP 1: 인트로 (서론/본론/결론 명시) */
-        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; }
+        /* STEP 1: 인트로 */
+        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; box-shadow: 0 4px 10px rgba(149,117,205,0.3); }
         .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; }
-        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; text-align: center; }
-        .topic-kor { font-weight: bold; color: #D81B60; display: block; margin-bottom: 5px; }
-        .topic-eng { font-size: 0.85rem; color: #888; font-style: italic; }
+        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; }
 
+        /* 학습 카드 스타일 */
         .sentence-box { background: var(--lavender-light); padding: 20px; border-radius: 20px; font-size: 1.1rem; font-weight: 700; color: var(--purple-dark); margin-bottom: 15px; border: 2px solid var(--purple-pale); text-align: center; cursor: pointer; line-height: 1.5; }
         .kor-box { background: #FFF5F7; padding: 20px; border-radius: 20px; font-size: 0.95rem; font-weight: 600; color: #D81B60; margin-bottom: 15px; border: 2px solid #F8BBD0; text-align: center; line-height: 1.6; }
         
+        /* 단어 그리드 */
         .voca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
         .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
         .voca-item.revealed { background: var(--purple-main); color: white; }
         
+        /* STEP 3 전용: 빈칸 스타일 */
         .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; }
         .word-blank { border-bottom: 2px solid var(--purple-main); min-width: 35px; text-align: center; font-size: 1rem; color: transparent; cursor: pointer; padding: 0 2px; }
         .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; }
 
         .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; }
-        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; }
-        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; }
+        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; line-height: 1.6; margin-bottom: 10px; }
+        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; }
     </style>
 </head>
 <body>
 <div class="phone-container">
-    <div class="header" id="header-title">English Master #30</div>
+    <div class="header" id="header-title">English Master</div>
     <div id="display-area"></div>
     <div id="nav-area" class="nav-btns-fixed hidden">
         <button class="btn-prev" onclick="prevSentence()">PREV</button>
@@ -56,12 +58,36 @@
 
 <script>
     const fullData = [
-        { en: "The rate of speed at which one is traveling will greatly determine the ability to process detail in the environment.", ko: "이동하는 속도는 환경의 세부 사항을 처리하는 능력을 크게 결정합니다.", voca: ["rate of speed:속도", "traveling:이동하는", "determine:결정하다", "ability:능력", "process:처리하다", "detail:세부 사항", "environment:환경", "greatly:크게", "which:~하는", "🍌"] },
-        { en: "In evolutionary terms, human senses are adapted to the speed at which humans move through space under their own power while walking.", ko: "진화론적 관점에서 인간의 감각은 인간이 걸으면서 자신의 힘으로 공간을 이동하는 속도에 적응되어 있습니다.", voca: ["evolutionary:진화의", "terms:관점/용어", "senses:감각들", "adapted to:~에 적응된", "through space:공간을 통해", "under own power:자신의 힘으로", "walking:걷는 동안", "human:인간의", "move:이동하다", "🍌"] },
-        { en: "Our ability to distinguish detail in the environment is therefore ideally suited to movement at speeds of perhaps five miles per hour and under.", ko: "따라서 환경의 세부 사항을 구별하는 우리의 능력은 아마도 시속 5마일 이하의 속도에서의 이동에 이상적으로 적합합니다.", voca: ["distinguish:구별하다", "therefore:따라서", "ideally suited:이상적으로 적합한", "movement:이동", "perhaps:아마도", "ability:능력", "detail:세부 사항", "environment:환경", "under:이하", "🍌"] },
-        { en: "The fastest users of the street, motorists, therefore have a much more limited ability to process details along the street—a motorist simply has little time or ability to appreciate design details.", ko: "따라서 도로의 가장 빠른 사용자인 운전자는 도로변의 세부 사항을 처리하는 능력이 훨씬 더 제한적입니다. 즉, 운전자는 디자인 세부 사항을 감상할 시간이나 능력이 거의 없습니다.", voca: ["motorists:운전자들", "limited:제한된", "process:처리하다", "appreciate:감상하다/인식하다", "design:디자인", "simply:단순히", "little:거의 없는", "fastest:가장 빠른", "details:세부 사항", "🍌"] },
-        { en: "On the other hand, pedestrian travel, being much slower, allows for the appreciation of environmental detail.", ko: "반면에, 훨씬 더 느린 보행자 이동은 환경적 세부 사항을 감상할 수 있게 해줍니다.", voca: ["On the other hand:반면에", "pedestrian:보행자", "travel:이동", "allows for:~을 가능하게 하다", "appreciation:감상", "environmental:환경적인", "slower:더 느린", "detail:세부 사항", "much:훨씬", "🍌"] },
-        { en: "Joggers and bicyclists fall somewhere in between these polar opposites; while they travel faster than pedestrians, their rate of speed is ordinarily much slower than that of the typical motorist.", ko: "조깅하는 사람과 자전거를 타는 사람은 이 양극단의 중간 어디쯤에 해당합니다. 보행자보다는 빠르지만, 그들의 속도는 보통 전형적인 운전자의 속도보다는 훨씬 느립니다.", voca: ["bicyclists:자전거 타는 사람", "somewhere:어딘가", "in between:~사이에", "polar opposites:양극단", "ordinarily:보통/대체로", "typical:전형적인", "motorist:운전자", "pedestrians:보행자들", "faster:더 빠른", "🍌"] }
+        { 
+            en: "While it has been found that young children rely exclusively on geometric information to determine the location of an object hidden in a small enclosure, exclusive use of geometry does not occur in larger spaces.", 
+            ko: "어린아이들이 작은 둘러싸인 공간에 숨겨진 물체의 위치를 결정하기 위해 기하학적 정보에만 의존한다는 것이 밝혀졌지만, 더 큰 공간에서는 기하학적 정보만 전적으로 사용하는 현상이 일어나지 않는다.", 
+            voca: ["rely on:~에 의존하다", "exclusively:전적으로, 오직", "geometric:기하학적인", "enclosure:둘러싸인 공간", "occur:일어나다, 발생하다", "determine:결정하다", "location:위치", "hidden:숨겨진", "🍌", "🍌"] 
+        },
+        { 
+            en: "Although, in a small room, children failed to incorporate information about nongeometric features (i.e., a blue wall), they used both types of information in a larger room.", 
+            ko: "작은 방에서 아이들은 비기하학적 특징(예: 파란색 벽)에 대한 정보를 통합하는 데 실패했지만, 더 큰 방에서는 두 가지 유형의 정보를 모두 사용했다.", 
+            voca: ["incorporate:통합하다, 포함하다", "nongeometric:비기하학적인", "features:특징들", "failed to:~하지 못했다", "both types:두 가지 유형 모두", "although:~일지라도", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "These findings suggest that geometric and nongeometric information may be combined in a weighted fashion.", 
+            ko: "이러한 연구 결과는 기하학적 정보와 비기하학적 정보가 가중치가 부여된 방식으로 결합될 수 있음을 시사한다.", 
+            voca: ["findings:연구 결과들", "suggest:시사하다, 암시하다", "combined:결합된", "weighted fashion:가중치가 부여된 방식", "information:정보", "may be:~일지도 모른다", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "Geometry may be privileged because it is more stable across time than is nongeometric information.", 
+            ko: "기하학적 정보는 비기하학적 정보보다 시간이 지나도 더 안정적이기 때문에 우위를 점할 수 있다.", 
+            voca: ["privileged:특권을 가진, 우위를 점하는", "stable:안정적인", "across time:시간에 걸쳐", "geometry:기하학적 구조", "because:때문에", "🍌", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "Whether or not nongeometric landmark information is combined with geometry may depend on the ecological validity of nongeometric features; for example, larger features may be more stable and hence more reliable.", 
+            ko: "비기하학적 지형지물 정보가 기하학적 구조와 결합되는지 여부는 비기하학적 특징의 생태학적 타당성에 달려있을 수 있다. 예를 들어, 더 큰 특징일수록 더 안정적이고 따라서 더 신뢰할 수 있다.", 
+            voca: ["landmark:지형지물, 표식", "depend on:~에 달려있다", "ecological validity:생태학적 타당성", "reliable:신뢰할 수 있는", "hence:따라서", "larger:더 큰", "combined:결합된", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "Further, a variety of mobile animals give more weight to nearer than to farther landmarks in estimation, consistent with Weber’s law in which smaller distances would be coded more accurately than larger distances.", 
+            ko: "나아가, 이동하는 다양한 동물들은 위치 추정 시 먼 지형지물보다 가까운 지형지물에 더 많은 가중치를 두는데, 이는 더 짧은 거리가 더 긴 거리보다 더 정확하게 암호화된다는 웨버의 법칙과 일치한다.", 
+            voca: ["mobile animals:이동하는 동물들", "estimation:추정, 평가", "consistent with:~와 일치하는", "accurately:정확하게", "give weight to:~에 가중치를 두다", "nearer:더 가까운", "farther:더 먼", "coded:암호화된", "a variety of:다양한", "law:법칙"] 
+        }
     ];
 
     let currentMode = 'INTRO';
@@ -75,49 +101,57 @@
         area.innerHTML = '';
 
         if (currentMode === 'INTRO') {
-            header.innerText = "English Master #30";
+            header.innerText = "English Master";
             nav.classList.add('hidden');
             area.innerHTML = `
-                <div class="main-title-card"><h1>Speed and Detail<br>Processing</h1><p>2024년 3월 고1 모의고사 30번</p></div>
-                
+                <div class="main-title-card"><h1>Spatial Navigation &<br>Weighted Information</h1><p>수능/모의고사 지문 학습</p></div>
                 <div class="intro-summary">
-                    <p>• <b>📍 서론:</b> 우리가 이동하는 속도는 환경의 세부 사항을 파악하는 능력을 결정짓는 핵심 요소임.</p>
-                    <p>• <b>📍 본론:</b> 인간의 감각은 진화적으로 걷는 속도(시속 5마일 이하)에 최적화되어 있어, 빠른 운전자는 세부 정보를 놓치기 쉬움.</p>
-                    <p>• <b>📍 결론:</b> 느린 보행자는 환경을 깊이 감상할 수 있으며, 조깅이나 자전거는 운전자와 보행자의 중간 정도의 감각 파악 능력을 가짐.</p>
+                    <h3>📋 쉽게 이해하는 지문 요약</h3>
+                    <p><b>[서론: 물건을 찾을 때 공간 크기에 따라 행동이 달라져요]</b><br>
+                    어린아이들은 작은 좁은 방에서 숨겨진 물건을 찾을 때 방의 모양(기하학 정보)만 고려하지만, 큰 방으로 가면 벽 색깔 같은 다른 단서(비기하학 정보)도 함께 사용해요.</p>
+                    
+                    <p><b>[본론: 상황에 따라 더 믿을 만한 단서에 중점을 둬요]</b><br>
+                    공간의 모양(기하학)은 시간이 지나도 안 변해서 가장 기본이 되지만, 단서가 크고 눈에 잘 띌수록(생태학적 타당성) 같이 활용돼요. 동물들도 멀리 있는 것보다 가까이 있는 단서를 더 신뢰한답니다.</p>
+
+                    <p><b>[결론: 뇌는 중요한 단서에 더 높은 점수(가중치)를 줘요]</b><br>
+                    결국 사람이나 동물은 한 가지 단서만 쓰는 게 아니라, 더 가깝고, 변하지 않고, 믿을 만한 정보에 더 많은 중요도(가중치)를 두며 종합적으로 위치를 찾아낸답니다.</p>
                 </div>
                 <div class="intro-topic">
-                    <span class="topic-kor">주제: 이동 속도에 따른 환경 세부 사항 처리 능력의 차이</span>
-                    <span class="topic-eng">Topic: The Difference in the Ability to Process Environmental Details Based on the Rate of Speed</span>
+                    <span class="topic-label">💡 Topic Sentence (핵심 문장)</span>
+                    <p style="font-size:0.85rem; font-weight:600; margin-bottom:5px;">Spatial navigation combines geometric and landmark information in a weighted manner, prioritizing features that are stable, ecologically valid, and geographically closer.</p>
+                    <p style="font-size:0.75rem; color:#666; margin:0;">(공간 위치 파악은 방의 모양과 지형지물 단서를 가중치를 두어 결합하며, 더 안정적이고 생태학적으로 타당하며 가까운 단서를 우선시합니다.)</p>
                 </div>
                 <button class="btn-next" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
                 <button class="btn-next" style="margin-top:10px; background:#9C27B0;" onclick="startStep(3)">STEP 3: 영작 연습 시작 ▶</button>
             `;
-        } else if (currentMode === 'STEP2' || currentMode === 'STEP3') {
-            const stepNum = currentMode === 'STEP2' ? 2 : 3;
-            header.innerText = `STEP ${stepNum}. ${stepNum === 2 ? '문장 학습' : '영작 연습'} (${currentIdx + 1}/${fullData.length})`;
+        } else if (currentMode === 'STEP2') {
+            header.innerText = `STEP 2. 문장 학습 (${currentIdx + 1}/${fullData.length})`;
             nav.classList.remove('hidden');
             document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
             
             const item = fullData[currentIdx];
-            if (currentMode === 'STEP2') {
-                area.innerHTML = `
-                    <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.ko}</div>
-                `;
-                fillVoca(item.voca, '🍌', "#FFD600");
-            } else {
-                area.innerHTML = `
-                    <div class="kor-box">${item.ko}</div>
-                    <div class="blank-area" id="blank-area"></div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.en}</div>
-                `;
-                fillBlanks(item.en);
-                fillVoca(item.voca, '🍇', "#9C27B0");
-            }
+            area.innerHTML = `
+                <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.ko}</div>
+            `;
+            fillVoca(item.voca, '🍌', "#FFD600");
+        } else if (currentMode === 'STEP3') {
+            header.innerText = `STEP 3. 영작 연습 (${currentIdx + 1}/${fullData.length})`;
+            nav.classList.remove('hidden');
+            document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
+
+            const item = fullData[currentIdx];
+            area.innerHTML = `
+                <div class="kor-box">${item.ko}</div>
+                <div class="blank-area" id="blank-area"></div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.en}</div>
+            `;
+            fillBlanks(item.en);
+            fillVoca(item.voca, '🍇', "#9C27B0");
         }
     }
 
@@ -126,32 +160,83 @@
         for (let i = 0; i < 10; i++) {
             const div = document.createElement('div');
             div.className = 'voca-item';
-            if (vocaList[i]) {
+            if (vocaList[i] && vocaList[i] !== '🍌' && vocaList[i] !== '🍇') {
                 const [eng, kor] = vocaList[i].split(':');
                 div.innerText = eng;
-                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? kor : eng; };
+                div.onclick = function() {
+                    this.classList.toggle('revealed');
+                    this.innerText = this.classList.contains('revealed') ? kor : eng;
+                };
             } else {
-                div.innerText = emoji; div.style.color = emojiColor; div.style.cursor = "default";
+                div.innerText = emoji;
+                div.style.color = emojiColor;
+                div.style.cursor = "default";
             }
             container.appendChild(div);
         }
     }
 
-    function fillBlanks(sentence) {
-        const container = document.getElementById('blank-area');
-        sentence.split(' ').forEach(word => {
-            const span = document.createElement('span');
-            span.className = 'word-blank'; span.innerText = word;
-            span.onclick = function() { this.classList.add('revealed'); playTTS(word.replace(/[.,'"]/g, "")); };
-            container.appendChild(span);
+    function fillBlanks(s) {
+        const c = document.getElementById('blank-area');
+        const prepositions = ["in", "on", "at", "by", "for", "from", "of", "with", "to", "into", "onto", "upon", "about", "above", "across", "after", "against", "along", "among", "around", "as", "before", "behind", "below", "beneath", "beside", "between", "beyond", "during", "except", "inside", "near", "off", "outside", "over", "past", "since", "through", "throughout", "under", "underneath", "until", "up", "within", "without"];
+
+        s.split(' ').forEach(w => {
+            const sp = document.createElement('span');
+            sp.className = 'word-blank';
+            sp.innerText = w;
+            
+            const pureWord = w.toLowerCase().replace(/[.,'":;?!()“”]/g, "");
+            
+            if (prepositions.includes(pureWord)) {
+                sp.classList.add('revealed');
+                sp.style.borderBottomColor = 'transparent'; 
+            }
+
+            sp.onclick = function() {
+                this.classList.add('revealed');
+                this.style.borderBottomColor = 'transparent';
+                playTTS(w.replace(/[.,'"]/g, ""));
+            };
+            c.appendChild(sp);
         });
     }
 
-    function startStep(step) { currentMode = 'STEP' + step; currentIdx = 0; render(); }
-    function nextSentence() { if (currentIdx < fullData.length - 1) { currentIdx++; render(); } else { currentMode = 'INTRO'; render(); } }
-    function prevSentence() { if (currentIdx > 0) { currentIdx--; render(); } else { currentMode = 'INTRO'; render(); } }
-    function playTTS(text) { synth.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.9; synth.speak(utterance); }
-    function toggleView(id) { const el = document.getElementById(id); el.style.display = (el.style.display === 'block') ? 'none' : 'block'; }
+    function startStep(step) {
+        currentMode = 'STEP' + step;
+        currentIdx = 0;
+        render();
+    }
+
+    function nextSentence() {
+        if (currentIdx < fullData.length - 1) {
+            currentIdx++;
+            render();
+        } else {
+            currentMode = 'INTRO';
+            render();
+        }
+    }
+
+    function prevSentence() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            render();
+        }
+    }
+
+    function playTTS(text) {
+        synth.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        synth.speak(utterance);
+    }
+
+    function toggleView(id) {
+        const el = document.getElementById(id);
+        el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
     window.onload = render;
 </script>
 </body>

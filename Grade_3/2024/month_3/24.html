@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>English Master #24 - 24년 3월 모의고사</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>English Master #24 - Official Version</title>
     <style>
         :root { 
             --lavender-light: #F3E5F5; 
@@ -12,36 +12,38 @@
             --purple-dark: #673AB7;
             --pink-soft: #FFF0F6;
         }
-        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; min-height: 100vh; }
-        .phone-container { width: 100%; max-width: 450px; background: white; display: flex; flex-direction: column; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
-        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; position: sticky; top: 0; z-index: 10; }
-        #display-area { flex: 1; padding: 20px; display: flex; flex-direction: column; }
+        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; height: 100vh; overflow: hidden; }
+        .phone-container { width: 100%; max-width: 450px; height: 100%; background: white; display: flex; flex-direction: column; position: relative; }
+        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; }
+        #display-area { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; }
         
+        /* 공통 스타일 */
         .hidden { display: none !important; }
-        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
+        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: auto; }
         .btn-prev { background: #EDF2F7; color: #718096; padding: 16px; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; width: 30%; margin-right: 10px; }
 
-        /* STEP 1: 인트로 (서론/본론/결론 명시) */
-        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; }
+        /* STEP 1: 인트로 */
+        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; box-shadow: 0 4px 10px rgba(149,117,205,0.3); }
         .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; }
-        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; text-align: center; }
-        .topic-kor { font-weight: bold; color: #D81B60; display: block; margin-bottom: 5px; }
-        .topic-eng { font-size: 0.85rem; color: #888; font-style: italic; }
+        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; }
 
+        /* 학습 카드 스타일 */
         .sentence-box { background: var(--lavender-light); padding: 20px; border-radius: 20px; font-size: 1.1rem; font-weight: 700; color: var(--purple-dark); margin-bottom: 15px; border: 2px solid var(--purple-pale); text-align: center; cursor: pointer; line-height: 1.5; }
         .kor-box { background: #FFF5F7; padding: 20px; border-radius: 20px; font-size: 0.95rem; font-weight: 600; color: #D81B60; margin-bottom: 15px; border: 2px solid #F8BBD0; text-align: center; line-height: 1.6; }
         
+        /* 단어 그리드 */
         .voca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
         .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
         .voca-item.revealed { background: var(--purple-main); color: white; }
         
+        /* STEP 3 전용: 빈칸 스타일 */
         .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; }
         .word-blank { border-bottom: 2px solid var(--purple-main); min-width: 35px; text-align: center; font-size: 1rem; color: transparent; cursor: pointer; padding: 0 2px; }
         .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; }
 
         .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; }
-        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; }
-        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; }
+        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; line-height: 1.6; margin-bottom: 10px; }
+        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; }
     </style>
 </head>
 <body>
@@ -56,12 +58,61 @@
 
 <script>
     const fullData = [
-        { en: "Working around the whole painting, rather than concentrating on one area at a time, will mean you can stop at any point and the painting can be considered 'finished.'", ko: "한 번에 한 부분에 집중하기보다 그림 전체를 작업하는 것은, 어느 지점에서든 멈출 수 있고 그 그림이 '완성된' 것으로 간주될 수 있음을 의미할 것입니다.", voca: ["painting:그림", "rather than:~보다", "concentrating:집중하는", "area:부분/영역", "at a time:한 번에", "considered:간주되는", "finished:완성된", "whole:전체의", "mean:의미하다", "🍌"] },
-        { en: "Artists often find it difficult to know when to stop painting, and it can be tempting to keep on adding more to your work.", ko: "예술가들은 종종 언제 그림 그리기를 멈춰야 할지 아는 것을 어려워하며, 작품에 계속 더 많은 것을 추가하고 싶은 유혹을 느낄 수 있습니다.", voca: ["difficult:어려운", "tempting:유혹적인", "adding:추가하는 것", "often:종종", "stop:멈추다", "know:알다", "work:작품", "keep on:계속하다", "find:알게 되다", "🍌"] },
-        { en: "It is important to take a few steps back from the painting from time to time to assess your progress.", ko: "진행 상황을 평가하기 위해 때때로 그림에서 몇 걸음 뒤로 물러나 보는 것이 중요합니다.", voca: ["important:중요한", "steps back:뒤로 물러나다", "from time to time:때때로", "assess:평가하다", "progress:진행 상황", "few:몇몇의", "take:취하다", "🍌", "🍌", "🍌"] },
-        { en: "Putting too much into a painting can spoil its impact and leave it looking overworked.", ko: "그림에 너무 많은 것을 담는 것은 그것의 영향력을 망칠 수 있고 그림이 과하게 작업 된 것처럼 보이게 할 수 있습니다.", voca: ["spoil:망치다", "impact:영향력", "overworked:과하게 작업된", "Putting:담는 것/넣는 것", "too much:너무 많이", "leave:남기다/하게 하다", "🍌", "🍌", "🍌", "🍌"] },
-        { en: "If you find yourself struggling to decide whether you have finished, take a break and come back to it later with fresh eyes.", ko: "만약 여러분이 완성을 했는지 결정하는 데 어려움을 겪고 있다면, 휴식을 취하고 나중에 신선한 눈으로 다시 돌아와 보십시오.", voca: ["struggling:어려움을 겪는", "decide:결정하다", "whether:~인지 아닌지", "break:휴식", "fresh eyes:새로운 눈", "find:발견하다", "later:나중에", "come back:돌아오다", "🍌", "🍌"] },
-        { en: "Then you can decide whether any areas of your painting would benefit from further refinement.", ko: "그러면 여러분은 그림의 어느 부분이라도 추가적인 다듬기 작업을 통해 이득을 얻을 수(더 나아질 수) 있을지 결정할 수 있습니다.", voca: ["benefit:이득을 얻다", "further:추가적인", "refinement:다듬기/정제", "areas:부분들", "decide:결정하다", "Then:그러면", "can:할 수 있다", "🍌", "🍌", "🍌"] }
+        { 
+            en: "Distance in time is like distance in space.", 
+            ko: "시간상의 거리는 공간상의 거리와 같다.", 
+            voca: ["distance:거리", "time:시간", "space:공간", "like:~와 같은", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "People matter even if they live thousands of miles away.", 
+            ko: "사람들은 수천 마일 떨어진 곳에 살지라도 중요하다.", 
+            voca: ["matter:중요하다", "thousands of:수천의", "miles away:마일 떨어진", "even if:~일지라도", "people:사람들", "live:살다", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "Likewise, they matter even if they live thousands of years hence.", 
+            ko: "마찬가지로, 그들은 지금으로부터 수천 년 후에 살지라도 중요하다.", 
+            voca: ["likewise:마찬가지로", "hence:지금부터 ~후에", "years:년, 세월", "matter:중요하다", "thousands:수천", "🍌", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "In both cases, it’s easy to mistake distance for unreality, to treat the limits of what we can see as the limits of the world.", 
+            ko: "두 경우 모두 거리를 비현실성으로 오인하여, 우리가 볼 수 있는 것의 한계를 세상의 한계로 취급하기 쉽다.", 
+            voca: ["both cases:두 경우 모두", "mistake A for B:A를 B로 오인하다", "unreality:비현실성", "treat A as B:A를 B로 취급하다", "limits:한계들", "easy:쉬운", "see:보다", "world:세상", "🍌", "🍌"] 
+        },
+        { 
+            en: "But just as the world does not stop at our doorstep or our country’s borders, neither does it stop with our generation, or the next.", 
+            ko: "그러나 세상이 우리의 문턱이나 국경에서 멈추지 않는 것처럼, 우리의 세대나 다음 세대에서 멈추지도 않는다.", 
+            voca: ["doorstep:문턱", "borders:국경, 경계", "neither:도 아니다", "generation:세대", "stop:멈추다", "country:국가", "world:세상", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "These ideas are common sense.", 
+            ko: "이러한 생각들은 상식이다.", 
+            voca: ["common sense:상식", "ideas:생각들", "these:이러한", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "A popular proverb says, “A society grows great when old men plant trees under whose shade they will never sit.”", 
+            ko: "널리 알려진 속담에 “노인이 자신이 그 그늘 아래 절대 앉을 수 없을 나무를 심을 때 사회는 위대해진다.”라는 말이 있다.", 
+            voca: ["popular:널리 알려진, 인기 있는", "proverb:속담", "grows great:위대해지다", "plant:심다", "shade:그늘", "sit:앉다", "society:사회", "trees:나무들", "🍌", "🍌"] 
+        },
+        { 
+            en: "When we dispose of radioactive waste, we don’t say, “Who cares if this poisons people centuries from now?”", 
+            ko: "우리가 방사성 폐기물을 처리할 때, “지금으로부터 몇 세기 후의 사람들을 이것이 중독시킨다고 한들 무슨 상관인가?”라고 말하지 않는다.", 
+            voca: ["dispose of:~을 처리하다", "radioactive waste:방사성 폐기물", "poisons:중독시키다, 해치다", "centuries:몇 세기", "from now:지금부터", "who cares:무슨 상관인가", "people:사람들", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "Similarly, few of us who care about climate change or pollution do so solely for the sake of people alive today.", 
+            ko: "마찬가지로, 기후 변화나 오염에 신경 쓰는 우리 중 오늘날 살아있는 사람들만을 위해서 그렇게 하는 사람은 거의 없다.", 
+            voca: ["similarly:마찬가지로", "few:거의 없는", "climate change:기후 변화", "pollution:오염", "solely:오직, 오로지", "for the sake of:~을 위해서", "alive:살아있는", "today:오늘날", "🍌", "🍌"] 
+        },
+        { 
+            en: "We build museums and parks and bridges that we hope will last for generations; we invest in schools and longterm scientific projects; we preserve paintings, traditions, languages; we protect beautiful places.", 
+            ko: "우리는 여러 세대 동안 지속되기를 바라는 박물관, 공원, 다리를 건설하고, 학교와 장기 과학 프로젝트에 투자하며, 회화, 전통, 언어를 보존하고, 아름다운 장소를 보호한다.", 
+            voca: ["museums:박물관들", "last:지속되다", "generations:세대들", "invest in:~에 투자하다", "longterm:장기의", "scientific:과학적인", "preserve:보존하다", "traditions:전통들", "protect:보호하다", "bridges:다리들"] 
+        },
+        { 
+            en: "In many cases, we don’t draw clear lines between our concerns for the present and the future—both are in play.", 
+            ko: "많은 경우, 우리는 현재와 미래에 대한 관심 사이에 명확한 선을 그리지 않으며, 두 가지 모두 작용하고 있다.", 
+            voca: ["draw clear lines:명확한 선을 그어 나누다", "concerns:관심, 염려", "present:현재", "future:미래", "in play:작용하는", "many cases:많은 경우", "both:둘 다", "🍌", "🍌", "🍌"] 
+        }
     ];
 
     let currentMode = 'INTRO';
@@ -78,45 +129,54 @@
             header.innerText = "English Master #24";
             nav.classList.add('hidden');
             area.innerHTML = `
-                <div class="main-title-card"><h1>Knowing When to Stop</h1><p>2024년 3월 고1 모의고사 24번</p></div>
+                <div class="main-title-card"><h1>Responsibility Beyond Time<br>and Space</h1><p>2024년 3월 고3 모의고사 24번</p></div>
                 <div class="intro-summary">
-                    <p>• <b>📍 서론:</b> 한 부분에만 집중하지 말고 그림 전체를 골고루 작업하면 어느 시점에서도 완성된 느낌을 줄 수 있음.</p>
-                    <p>• <b>📍 본론:</b> 예술가는 종종 과하게 덧칠하려는 유혹을 받는데, 때때로 뒤로 물러나 진행 상황을 객관적으로 평가해야 함.</p>
-                    <p>• <b>📍 결론:</b> 결정이 어려울 땐 휴식을 취한 뒤 '새로운 눈'으로 다시 보며 추가적인 다듬기가 필요한지 판단해야 함.</p>
+                    <h3>📋 쉽게 이해하는 지문 요약</h3>
+                    <p><b>[서론: 먼 나라 사람도, 미래 사람도 중요해요!]</b><br>
+                    지구 반대편 멀리 사는 사람도 소중한 것처럼, 먼 미래에 태어날 사람들도 똑같이 소중해요. 우리는 가끔 눈에 보이지 않으면 "나랑 상관없어"라고 착각하기 쉽지만, 세상은 우리 시대에서 끝나는 게 아니랍니다.</p>
+                    
+                    <p><b>[본론: 우리는 이미 미래 사람들을 챙기고 있어요]</b><br>
+                    생각해 보세요! 우리는 오랫동안 그늘을 만들어 줄 나무를 심고, 환경 오염을 막으려 애쓰며, 몇 백 년 뒤에도 남아있을 박물관이나 다리를 지어요. 전부 내가 아닌 '미래의 누군가'를 위한 일이죠.</p>
+
+                    <p><b>[결론: 지금과 미래는 연결되어 있어요]</b><br>
+                    결국 우리는 살아가면서 '지금 나'만 생각하는 게 아니라, 자연스럽게 '앞으로 살아갈 미래의 사람들'까지 함께 배려하고 마음을 쓰며 살아가고 있는 것이랍니다.</p>
                 </div>
                 <div class="intro-topic">
-                    <span class="topic-kor">주제: 과도한 작업을 피하기 위해 그림 전체를 살피며 작업하는 것의 중요성</span>
-                    <span class="topic-eng">Topic: The Importance of Working on the Whole Painting to Avoid Overworking</span>
+                    <span class="topic-label">💡 Topic Sentence (핵심 문장)</span>
+                    <p style="font-size:0.85rem; font-weight:600; margin-bottom:5px;">Temporal distance does not diminish our moral responsibility; caring for future generations is deeply embedded in our present choices and values.</p>
+                    <p style="font-size:0.75rem; color:#666; margin:0;">(시간이 멀리 떨어져 있다고 해서 배려하는 마음이 줄어들지는 않아요. 미래 세대를 소중히 여기는 마음은 우리의 행동에 이미 깊이 들어있답니다.)</p>
                 </div>
                 <button class="btn-next" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
                 <button class="btn-next" style="margin-top:10px; background:#9C27B0;" onclick="startStep(3)">STEP 3: 영작 연습 시작 ▶</button>
             `;
-        } else if (currentMode === 'STEP2' || currentMode === 'STEP3') {
-            const stepNum = currentMode === 'STEP2' ? 2 : 3;
-            header.innerText = `STEP ${stepNum}. ${stepNum === 2 ? '문장 학습' : '영작 연습'} (${currentIdx + 1}/${fullData.length})`;
+        } else if (currentMode === 'STEP2') {
+            header.innerText = `STEP 2. 문장 학습 (${currentIdx + 1}/${fullData.length})`;
             nav.classList.remove('hidden');
             document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
             
             const item = fullData[currentIdx];
-            if (currentMode === 'STEP2') {
-                area.innerHTML = `
-                    <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.ko}</div>
-                `;
-                fillVoca(item.voca, '🍌', "#FFD600");
-            } else {
-                area.innerHTML = `
-                    <div class="kor-box">${item.ko}</div>
-                    <div class="blank-area" id="blank-area"></div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.en}</div>
-                `;
-                fillBlanks(item.en);
-                fillVoca(item.voca, '🍇', "#9C27B0");
-            }
+            area.innerHTML = `
+                <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.ko}</div>
+            `;
+            fillVoca(item.voca, '🍌', "#FFD600");
+        } else if (currentMode === 'STEP3') {
+            header.innerText = `STEP 3. 영작 연습 (${currentIdx + 1}/${fullData.length})`;
+            nav.classList.remove('hidden');
+            document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
+
+            const item = fullData[currentIdx];
+            area.innerHTML = `
+                <div class="kor-box">${item.ko}</div>
+                <div class="blank-area" id="blank-area"></div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.en}</div>
+            `;
+            fillBlanks(item.en);
+            fillVoca(item.voca, '🍇', "#9C27B0");
         }
     }
 
@@ -125,32 +185,83 @@
         for (let i = 0; i < 10; i++) {
             const div = document.createElement('div');
             div.className = 'voca-item';
-            if (vocaList[i]) {
+            if (vocaList[i] && vocaList[i] !== '🍌' && vocaList[i] !== '🍇') {
                 const [eng, kor] = vocaList[i].split(':');
                 div.innerText = eng;
-                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? kor : eng; };
+                div.onclick = function() {
+                    this.classList.toggle('revealed');
+                    this.innerText = this.classList.contains('revealed') ? kor : eng;
+                };
             } else {
-                div.innerText = emoji; div.style.color = emojiColor; div.style.cursor = "default";
+                div.innerText = emoji;
+                div.style.color = emojiColor;
+                div.style.cursor = "default";
             }
             container.appendChild(div);
         }
     }
 
-    function fillBlanks(sentence) {
-        const container = document.getElementById('blank-area');
-        sentence.split(' ').forEach(word => {
-            const span = document.createElement('span');
-            span.className = 'word-blank'; span.innerText = word;
-            span.onclick = function() { this.classList.add('revealed'); playTTS(word.replace(/[.,'"]/g, "")); };
-            container.appendChild(span);
+    function fillBlanks(s) {
+        const c = document.getElementById('blank-area');
+        const prepositions = ["in", "on", "at", "by", "for", "from", "of", "with", "to", "into", "onto", "upon", "about", "above", "across", "after", "against", "along", "among", "around", "as", "before", "behind", "below", "beneath", "beside", "between", "beyond", "during", "except", "inside", "near", "off", "outside", "over", "past", "since", "through", "throughout", "under", "underneath", "until", "up", "within", "without"];
+
+        s.split(' ').forEach(w => {
+            const sp = document.createElement('span');
+            sp.className = 'word-blank';
+            sp.innerText = w;
+            
+            const pureWord = w.toLowerCase().replace(/[.,'":;?!()“”]/g, "");
+            
+            if (prepositions.includes(pureWord)) {
+                sp.classList.add('revealed');
+                sp.style.borderBottomColor = 'transparent'; 
+            }
+
+            sp.onclick = function() {
+                this.classList.add('revealed');
+                this.style.borderBottomColor = 'transparent';
+                playTTS(w.replace(/[.,'"]/g, ""));
+            };
+            c.appendChild(sp);
         });
     }
 
-    function startStep(step) { currentMode = 'STEP' + step; currentIdx = 0; render(); }
-    function nextSentence() { if (currentIdx < fullData.length - 1) { currentIdx++; render(); } else { currentMode = 'INTRO'; render(); } }
-    function prevSentence() { if (currentIdx > 0) { currentIdx--; render(); } else { currentMode = 'INTRO'; render(); } }
-    function playTTS(text) { synth.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.9; synth.speak(utterance); }
-    function toggleView(id) { const el = document.getElementById(id); el.style.display = (el.style.display === 'block') ? 'none' : 'block'; }
+    function startStep(step) {
+        currentMode = 'STEP' + step;
+        currentIdx = 0;
+        render();
+    }
+
+    function nextSentence() {
+        if (currentIdx < fullData.length - 1) {
+            currentIdx++;
+            render();
+        } else {
+            currentMode = 'INTRO';
+            render();
+        }
+    }
+
+    function prevSentence() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            render();
+        }
+    }
+
+    function playTTS(text) {
+        synth.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        synth.speak(utterance);
+    }
+
+    function toggleView(id) {
+        const el = document.getElementById(id);
+        el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
     window.onload = render;
 </script>
 </body>

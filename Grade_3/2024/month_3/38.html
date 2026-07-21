@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>English Master #38 - 24년 3월 모의고사</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>English Master - Official Version</title>
     <style>
         :root { 
             --lavender-light: #F3E5F5; 
@@ -12,41 +12,43 @@
             --purple-dark: #673AB7;
             --pink-soft: #FFF0F6;
         }
-        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; min-height: 100vh; }
-        .phone-container { width: 100%; max-width: 450px; background: white; display: flex; flex-direction: column; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
-        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; position: sticky; top: 0; z-index: 10; }
-        #display-area { flex: 1; padding: 20px; display: flex; flex-direction: column; }
+        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; height: 100vh; overflow: hidden; }
+        .phone-container { width: 100%; max-width: 450px; height: 100%; background: white; display: flex; flex-direction: column; position: relative; }
+        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; }
+        #display-area { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; }
         
+        /* 공통 스타일 */
         .hidden { display: none !important; }
-        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
-        .btn-prev { background: #EDF2F7; color: #718096; padding: 16px; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; width: 30%; margin-right: 10px; }
+        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: auto; }
+        .btn-prev { background: #EDF2F7; color: #718096; padding: 16px; border-radius: 10px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; width: 30%; margin-right: 10px; }
 
-        /* STEP 1: 인트로 (서론/본론/결론 명시) */
-        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; }
+        /* STEP 1: 인트로 */
+        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; box-shadow: 0 4px 10px rgba(149,117,205,0.3); }
         .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; }
-        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; text-align: center; }
-        .topic-kor { font-weight: bold; color: #D81B60; display: block; margin-bottom: 5px; }
-        .topic-eng { font-size: 0.85rem; color: #888; font-style: italic; }
+        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; }
 
+        /* 학습 카드 스타일 */
         .sentence-box { background: var(--lavender-light); padding: 20px; border-radius: 20px; font-size: 1.1rem; font-weight: 700; color: var(--purple-dark); margin-bottom: 15px; border: 2px solid var(--purple-pale); text-align: center; cursor: pointer; line-height: 1.5; }
         .kor-box { background: #FFF5F7; padding: 20px; border-radius: 20px; font-size: 0.95rem; font-weight: 600; color: #D81B60; margin-bottom: 15px; border: 2px solid #F8BBD0; text-align: center; line-height: 1.6; }
         
+        /* 단어 그리드 */
         .voca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
         .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
         .voca-item.revealed { background: var(--purple-main); color: white; }
         
+        /* STEP 3 전용: 빈칸 스타일 */
         .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; }
         .word-blank { border-bottom: 2px solid var(--purple-main); min-width: 35px; text-align: center; font-size: 1rem; color: transparent; cursor: pointer; padding: 0 2px; }
         .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; }
 
         .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; }
-        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; }
-        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; }
+        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; line-height: 1.6; margin-bottom: 10px; }
+        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; }
     </style>
 </head>
 <body>
 <div class="phone-container">
-    <div class="header" id="header-title">English Master #38</div>
+    <div class="header" id="header-title">English Master</div>
     <div id="display-area"></div>
     <div id="nav-area" class="nav-btns-fixed hidden">
         <button class="btn-prev" onclick="prevSentence()">PREV</button>
@@ -56,13 +58,51 @@
 
 <script>
     const fullData = [
-        { en: "The tongue was mapped into separate areas where certain tastes were registered: sweetness at the tip, sourness on the sides, and bitterness at the back of the mouth.", ko: "혀는 특정 맛이 등록되는 별도의 구역으로 지도화되었습니다: 끝 부분의 단맛, 옆 부분의 신맛, 그리고 입 뒷부분의 쓴맛으로 말이죠.", voca: ["tongue:혀", "mapped:지도화된", "separate:별도의", "tastes:맛들", "registered:등록된", "sweetness:단맛", "sourness:신맛", "bitterness:쓴맛", "tip:끝", "sides:옆면"] },
-        { en: "Research in the 1980s and 1990s, however, demonstrated that the 'tongue map' explanation of how we taste was, in fact, totally wrong.", ko: "하지만, 1980년대와 1990년대의 연구는 우리가 어떻게 맛을 느끼는지에 대한 '혀 지도' 설명이 사실 완전히 틀렸다는 것을 입증했습니다.", voca: ["Research:연구", "demonstrated:입증했다", "explanation:설명", "in fact:사실상", "totally:완전히", "wrong:틀린", "however:하지만", "how:어떻게", "taste:맛보다", "🍌"] },
-        { en: "As it turns out, the map was a misinterpretation and mistranslation of research conducted in Germany at the turn of the twentieth century.", ko: "알고 보니, 그 지도는 20세기 초 독일에 행해진 연구의 오역과 오해에서 비롯된 것이었습니다.", voca: ["turns out:~로 밝혀지다", "misinterpretation:오해", "mistranslation:오역", "conducted:수행된", "century:세기", "Germany:독일", "research:연구", "the map:그 지도", "turn:전환기", "🍌"] },
-        { en: "Today, leading taste researchers believe that taste buds are not grouped according to specialty.", ko: "오늘날, 주요 맛 연구자들은 미뢰가 전문 분야에 따라 분류되지 않는다고 믿습니다.", voca: ["leading:주요한", "researchers:연구자들", "believe:믿다", "taste buds:미뢰", "grouped:분류된/그룹화된", "according to:~에 따라", "specialty:전문성/전공", "Today:오늘날", "not:아닌", "🍌"] },
-        { en: "Sweetness, saltiness, bitterness, and sourness can be tasted everywhere in the mouth, although they may be perceived at a little different intensities at different sites.", ko: "단맛, 짠맛, 쓴맛, 신맛은 입안 어디에서나 느껴질 수 있지만, 부위에 따라 약간 다른 강도로 인지될 수는 있습니다.", voca: ["saltiness:짠맛", "perceived:인지된", "intensities:강도", "sites:장소/부위", "everywhere:어디에서나", "although:~임에도 불구하고", "can:할 수 있다", "little:약간의", "different:다른", "🍌"] },
-        { en: "Moreover, the mechanism at work is not place, but time.", ko: "게다가, 작동하는 메커니즘은 장소가 아니라 시간입니다.", voca: ["Moreover:게다가", "mechanism:메커니즘/기제", "at work:작동 중인", "not A but B:A가 아니라 B", "place:장소", "time:시간", "the:그", "is:~이다", "🍌", "🍌"] },
-        { en: "It’s not that you taste sweetness at the tip of your tongue, but rather that you register that perception first.", ko: "혀끝에서 단맛을 느끼는 것이 아니라, 오히려 그 지각을 가장 먼저 등록하는 것입니다.", voca: ["not that:~이 아니라", "rather:오히려", "register:등록하다", "perception:지각/인지", "first:먼저", "sweetness:단맛", "tip:끝", "tongue:혀", "taste:맛보다", "🍌"] }
+        { 
+            en: "Insurance companies are expected to err on the safe side.", 
+            ko: "보험 회사들은 지나칠 정도로 안전한 편을 택할 것으로 기대된다.", 
+            voca: ["insurance:보험", "expected:기대되는", "err on the safe side:지나칠 정도로 안전한 편을 택하다", "companies:회사들", "safe:안전한", "🍌", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "They calculate risks thoroughly, carefully picking and choosing the customers they insure.", 
+            ko: "그들은 위험을 철저하게 계산하여, 자신들이 보험에 가입시킬 고객들을 신중하게 꼼꼼히 고른다.", 
+            voca: ["calculate:계산하다", "risks:위험들", "thoroughly:철저하게", "carefully:신중하게", "picking and choosing:꼼꼼히 고르는 것", "customers:고객들", "insure:보험에 가입시키다", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "They are boring because their role in the economy is to shield everyone and everything from disastrous loss.", 
+            ko: "경제에서 그들의 역할이 모든 사람과 모든 것을 처참한 손실로부터 보호하는 것이기 때문에 그들은 지루하다.", 
+            voca: ["boring:지루한", "role:역할", "economy:경제", "shield:보호하다, 막아주다", "disastrous:처참한, 파멸적인", "loss:손실", "everyone:모든 사람", "everything:모든 것", "🍌", "🍌"] 
+        },
+        { 
+            en: "Unlike manufacturing, nothing truly revolutionary ever happens in the insurance industry.", 
+            ko: "제조업과 달리, 보험 산업에서는 정말 혁신적인 일이 결코 일어나지 않는다.", 
+            voca: ["unlike:~와 달리", "manufacturing:제조업", "revolutionary:혁신적인", "industry:산업", "happens:일어나다", "truly:정말로", "nothing:아무것도 ~않다", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "For centuries, insurers have charged higher premiums to people in ”high‑risk categories“ such as smokers, male drivers under the age of thirty, and extreme‑sports enthusiasts.", 
+            ko: "수세기 동안, 보험 회사들은 흡연자, 30세 미만의 남성 운전자, 극단적인 스포츠 열광자와 같은 '고위험군' 사람들에게 더 높은 보험료를 부과해 왔다.", 
+            voca: ["insurers:보험 회사들", "charged:부과했다", "premiums:보험료", "high-risk:고위험의", "categories:범주, 집단", "smokers:흡연자들", "extreme-sports:익스트림 스포츠", "enthusiasts:열광자들", "centuries:수세기", "male:남성의"] 
+        },
+        { 
+            en: "This type of classification frequently results in biases and outright discrimination against disadvantaged groups.", 
+            ko: "이러한 유형의 분류는 흔히 불이익을 받는 집단에 대한 편견과 노골적인 차별을 초래한다.", 
+            voca: ["classification:분류", "frequently:흔히, 자주", "results in:~을 초래하다", "biases:편견들", "outright:노골적인, 명백한", "discrimination:차별", "disadvantaged:불이익을 받는, 혜택받지 못한", "groups:집단들", "type:유형", "🍌"] 
+        },
+        { 
+            en: "But in the future, real‑time data collection will enable insurance companies to charge pay‑as‑you‑drive rates depending on people’s actual behavior on the road, as opposed to generalized stereotypes of certain ”at‑risk“ groups.", 
+            ko: "그러나 미래에는 실시간 데이터 수집을 통해 보험 회사가 특정 '위험' 집단에 대한 일반화된 고정관념과 달리, 도로에서의 사람들의 실제 행동에 따라 '운전한 만큼 내는' 요금을 부과할 수 있게 될 것이다.", 
+            voca: ["real-time:실시간의", "data collection:데이터 수집", "enable:~을 가능하게 하다", "actual behavior:실제 행동", "as opposed to:~와 달리, 반대로", "generalized:일반화된", "stereotypes:고정관념들", "at-risk:위험에 처한", "rates:요금, 비율", "charge:부과하다"] 
+        },
+        { 
+            en: "Bad or high‑risk individual drivers will end up paying more for insurance, regardless of whether they are men or women, young or old.", 
+            ko: "나쁘거나 위험도가 높은 개별 운전자들은 남성이든 여성이든, 어리든 나이가 들었든 관계없이 결국 보험료를 더 많이 내게 될 것이다.", 
+            voca: ["individual:개별적인", "end up -ing:결국 ~하게 되다", "regardless of:~에 관계없이", "whether A or B:A이든 B이든", "paying:내는 것", "drivers:운전자들", "young:어린", "old:나이 든", "high-risk:위험도가 높은", "insurance:보험"] 
+        },
+        { 
+            en: "The Big Brother connotations are threatening, but many people might agree to the real‑time monitoring of their driving behavior if it means lower rates.", 
+            ko: "‘빅 브라더’라는 함축적 의미는 위협적이지만, 많은 사람들은 더 낮은 요금을 의미한다면 자신의 운전 행동을 실시간으로 감시하는 것에 동의할지도 모른다.", 
+            voca: ["Big Brother:빅 브라더(실시간 감시 체제)", "connotations:함축적 의미", "threatening:위협적인", "agree to:~에 동의하다", "real-time monitoring:실시간 감시/모니터링", "driving behavior:운전 행동", "lower rates:더 낮은 요금", "means:의미하다", "many people:많은 사람들", "if:~라면"] 
+        }
     ];
 
     let currentMode = 'INTRO';
@@ -76,49 +116,57 @@
         area.innerHTML = '';
 
         if (currentMode === 'INTRO') {
-            header.innerText = "English Master #38";
+            header.innerText = "English Master";
             nav.classList.add('hidden');
             area.innerHTML = `
-                <div class="main-title-card"><h1>The Truth About<br>The Tongue Map</h1><p>2024년 3월 고1 모의고사 38번</p></div>
-                
+                <div class="main-title-card"><h1>Real-Time Data &<br>Insurance Innovation</h1><p>수능/모의고사 지문 학습</p></div>
                 <div class="intro-summary">
-                    <p>• <b>📍 서론:</b> 과거에는 혀의 부위별로 느끼는 맛이 정해져 있다는 '혀 지도'가 상식처럼 여겨졌음.</p>
-                    <p>• <b>📍 본론:</b> 이는 과거 독일 연구의 오역에서 비롯된 잘못된 정보이며, 실제 미뢰는 특정 부위에 그룹화되어 있지 않음.</p>
-                    <p>• <b>📍 결론:</b> 모든 맛은 입안 어디서든 느낄 수 있으며, 부위별 차이는 맛을 느끼는 '장소'가 아닌 '시간(속도)'의 문제임.</p>
+                    <h3>📋 쉽게 이해하는 지문 요약</h3>
+                    <p><b>[서론: 고지식하고 안전만 챙기던 보험 회사들]</b><br>
+                    보험 회사는 손실을 막기 위해 항상 아주 신중하고 위험을 꼼꼼하게 계산해요. 그래서 여태껏 새로운 변화 없이 지루하고 보수적인 곳으로 여겨졌죠.</p>
+                    
+                    <p><b>[본론: 나이나 성별로 편견을 갖던 과거의 방식]</b><br>
+                    지난 수백 년간 보험사는 "30세 미만 남성은 위험해!", "흡연자는 위험해!"처럼 그룹 전체에 고정관념을 적용해 비싼 보험료를 물렸고, 이는 불공평한 차별을 낳았어요.</p>
+
+                    <p><b>[결론: 이제는 나이나 성별이 아닌 '실제 운전 습관'대로!]</b><br>
+                    앞으로는 실시간 빅데이터 덕분에 운전자 개인의 실제 운전 습관에 따라 보험료가 결정돼요. 감시당하는 느낌은 들 수 있지만, 안전운전을 해서 보험료를 낮출 수 있다면 많은 사람들이 환영할 변화랍니다!</p>
                 </div>
                 <div class="intro-topic">
-                    <span class="topic-kor">주제: 혀의 부위별 맛 지도라는 상식의 오류와 실제 맛 지각 메커니즘</span>
-                    <span class="topic-eng">Topic: The Fallacy of the Tongue Map and the Actual Mechanism of Taste Perception</span>
+                    <span class="topic-label">💡 Topic Sentence (핵심 문장)</span>
+                    <p style="font-size:0.85rem; font-weight:600; margin-bottom:5px;">Real-time data collection will shift insurance pricing from group-based stereotypes to individual driving behavior, promoting fairer rates.</p>
+                    <p style="font-size:0.75rem; color:#666; margin:0;">(실시간 데이터 수집은 보험료 책정을 집단 기반의 고정관념에서 개별 운전 행동으로 전환하여 더 공정한 요금을 촉진할 것입니다.)</p>
                 </div>
                 <button class="btn-next" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
                 <button class="btn-next" style="margin-top:10px; background:#9C27B0;" onclick="startStep(3)">STEP 3: 영작 연습 시작 ▶</button>
             `;
-        } else if (currentMode === 'STEP2' || currentMode === 'STEP3') {
-            const stepNum = currentMode === 'STEP2' ? 2 : 3;
-            header.innerText = `STEP ${stepNum}. ${stepNum === 2 ? '문장 학습' : '영작 연습'} (${currentIdx + 1}/${fullData.length})`;
+        } else if (currentMode === 'STEP2') {
+            header.innerText = `STEP 2. 문장 학습 (${currentIdx + 1}/${fullData.length})`;
             nav.classList.remove('hidden');
             document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
             
             const item = fullData[currentIdx];
-            if (currentMode === 'STEP2') {
-                area.innerHTML = `
-                    <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.ko}</div>
-                `;
-                fillVoca(item.voca, '🍌', "#FFD600");
-            } else {
-                area.innerHTML = `
-                    <div class="kor-box">${item.ko}</div>
-                    <div class="blank-area" id="blank-area"></div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.en}</div>
-                `;
-                fillBlanks(item.en);
-                fillVoca(item.voca, '🍇', "#9C27B0");
-            }
+            area.innerHTML = `
+                <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.ko}</div>
+            `;
+            fillVoca(item.voca, '🍌', "#FFD600");
+        } else if (currentMode === 'STEP3') {
+            header.innerText = `STEP 3. 영작 연습 (${currentIdx + 1}/${fullData.length})`;
+            nav.classList.remove('hidden');
+            document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
+
+            const item = fullData[currentIdx];
+            area.innerHTML = `
+                <div class="kor-box">${item.ko}</div>
+                <div class="blank-area" id="blank-area"></div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.en}</div>
+            `;
+            fillBlanks(item.en);
+            fillVoca(item.voca, '🍇', "#9C27B0");
         }
     }
 
@@ -127,32 +175,83 @@
         for (let i = 0; i < 10; i++) {
             const div = document.createElement('div');
             div.className = 'voca-item';
-            if (vocaList[i]) {
+            if (vocaList[i] && vocaList[i] !== '🍌' && vocaList[i] !== '🍇') {
                 const [eng, kor] = vocaList[i].split(':');
                 div.innerText = eng;
-                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? kor : eng; };
+                div.onclick = function() {
+                    this.classList.toggle('revealed');
+                    this.innerText = this.classList.contains('revealed') ? kor : eng;
+                };
             } else {
-                div.innerText = emoji; div.style.color = emojiColor; div.style.cursor = "default";
+                div.innerText = emoji;
+                div.style.color = emojiColor;
+                div.style.cursor = "default";
             }
             container.appendChild(div);
         }
     }
 
-    function fillBlanks(sentence) {
-        const container = document.getElementById('blank-area');
-        sentence.split(' ').forEach(word => {
-            const span = document.createElement('span');
-            span.className = 'word-blank'; span.innerText = word;
-            span.onclick = function() { this.classList.add('revealed'); playTTS(word.replace(/[.,'"]/g, "")); };
-            container.appendChild(span);
+    function fillBlanks(s) {
+        const c = document.getElementById('blank-area');
+        const prepositions = ["in", "on", "at", "by", "for", "from", "of", "with", "to", "into", "onto", "upon", "about", "above", "across", "after", "against", "along", "among", "around", "as", "before", "behind", "below", "beneath", "beside", "between", "beyond", "during", "except", "inside", "near", "off", "outside", "over", "past", "since", "through", "throughout", "under", "underneath", "until", "up", "within", "without"];
+
+        s.split(' ').forEach(w => {
+            const sp = document.createElement('span');
+            sp.className = 'word-blank';
+            sp.innerText = w;
+            
+            const pureWord = w.toLowerCase().replace(/[.,'":;?!()“”]/g, "");
+            
+            if (prepositions.includes(pureWord)) {
+                sp.classList.add('revealed');
+                sp.style.borderBottomColor = 'transparent'; 
+            }
+
+            sp.onclick = function() {
+                this.classList.add('revealed');
+                this.style.borderBottomColor = 'transparent';
+                playTTS(w.replace(/[.,'"]/g, ""));
+            };
+            c.appendChild(sp);
         });
     }
 
-    function startStep(step) { currentMode = 'STEP' + step; currentIdx = 0; render(); }
-    function nextSentence() { if (currentIdx < fullData.length - 1) { currentIdx++; render(); } else { currentMode = 'INTRO'; render(); } }
-    function prevSentence() { if (currentIdx > 0) { currentIdx--; render(); } else { currentMode = 'INTRO'; render(); } }
-    function playTTS(text) { synth.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.9; synth.speak(utterance); }
-    function toggleView(id) { const el = document.getElementById(id); el.style.display = (el.style.display === 'block') ? 'none' : 'block'; }
+    function startStep(step) {
+        currentMode = 'STEP' + step;
+        currentIdx = 0;
+        render();
+    }
+
+    function nextSentence() {
+        if (currentIdx < fullData.length - 1) {
+            currentIdx++;
+            render();
+        } else {
+            currentMode = 'INTRO';
+            render();
+        }
+    }
+
+    function prevSentence() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            render();
+        }
+    }
+
+    function playTTS(text) {
+        synth.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        synth.speak(utterance);
+    }
+
+    function toggleView(id) {
+        const el = document.getElementById(id);
+        el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
     window.onload = render;
 </script>
 </body>

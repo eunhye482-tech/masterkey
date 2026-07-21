@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>English Master #20 - 24년 3월 모의고사</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>English Master #20 - Official Version</title>
     <style>
         :root { 
             --lavender-light: #F3E5F5; 
@@ -12,36 +12,38 @@
             --purple-dark: #673AB7;
             --pink-soft: #FFF0F6;
         }
-        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; min-height: 100vh; }
-        .phone-container { width: 100%; max-width: 450px; background: white; display: flex; flex-direction: column; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
-        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; position: sticky; top: 0; z-index: 10; }
-        #display-area { flex: 1; padding: 20px; display: flex; flex-direction: column; }
+        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; height: 100vh; overflow: hidden; }
+        .phone-container { width: 100%; max-width: 450px; height: 100%; background: white; display: flex; flex-direction: column; position: relative; }
+        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; }
+        #display-area { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; }
         
+        /* 공통 스타일 */
         .hidden { display: none !important; }
-        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
+        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: auto; }
         .btn-prev { background: #EDF2F7; color: #718096; padding: 16px; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; width: 30%; margin-right: 10px; }
 
-        /* STEP 1: 인트로 (서론/본론/결론 명시) */
-        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; }
+        /* STEP 1: 인트로 */
+        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; box-shadow: 0 4px 10px rgba(149,117,205,0.3); }
         .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; }
-        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; text-align: center; }
-        .topic-kor { font-weight: bold; color: #D81B60; display: block; margin-bottom: 5px; }
-        .topic-eng { font-size: 0.85rem; color: #888; font-style: italic; }
+        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; }
 
+        /* 학습 카드 스타일 */
         .sentence-box { background: var(--lavender-light); padding: 20px; border-radius: 20px; font-size: 1.1rem; font-weight: 700; color: var(--purple-dark); margin-bottom: 15px; border: 2px solid var(--purple-pale); text-align: center; cursor: pointer; line-height: 1.5; }
         .kor-box { background: #FFF5F7; padding: 20px; border-radius: 20px; font-size: 0.95rem; font-weight: 600; color: #D81B60; margin-bottom: 15px; border: 2px solid #F8BBD0; text-align: center; line-height: 1.6; }
         
+        /* 단어 그리드 */
         .voca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
         .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
         .voca-item.revealed { background: var(--purple-main); color: white; }
         
+        /* STEP 3 전용: 빈칸 스타일 */
         .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; }
         .word-blank { border-bottom: 2px solid var(--purple-main); min-width: 35px; text-align: center; font-size: 1rem; color: transparent; cursor: pointer; padding: 0 2px; }
         .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; }
 
         .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; }
-        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; }
-        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; }
+        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; line-height: 1.6; margin-bottom: 10px; }
+        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; }
     </style>
 </head>
 <body>
@@ -56,17 +58,26 @@
 
 <script>
     const fullData = [
-        { en: "Magic is what we all wish for to happen in our life.", ko: "마법은 우리 모두가 우리 삶에서 일어나기를 바라는 것입니다.", voca: ["Magic:마법", "wish for:~을 바라다", "happen:일어나다", "life:삶", "what:~하는 것", "all:모두", "in:안에서", "🍌", "🍌", "🍌"] },
-        { en: "Do you love the movie Cinderella like me?", ko: "여러분도 저처럼 영화 신데렐라를 좋아하시나요?", voca: ["movie:영화", "Cinderella:신데렐라", "like me:나처럼", "love:사랑하다/좋아하다", "Do you:~하나요?", "🍌", "🍌", "🍌", "🍌", "🍌"] },
-        { en: "Well, in real life, you can also create magic.", ko: "음, 현실 세계에서도 여러분은 마법을 만들 수 있습니다.", voca: ["real life:현실 세계", "create:만들다/창조하다", "also:또한", "can:할 수 있다", "magic:마법", "Well:글쎄/음", "you:여러분", "🍌", "🍌", "🍌"] },
-        { en: "Here’s the trick.", ko: "여기 비결이 있습니다.", voca: ["trick:비결/비법", "Here's:여기에 ~이 있다", "the:그", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌"] },
-        { en: "Write down all the real-time challenges that you face and deal with.", ko: "여러분이 직면하고 다루는 모든 실시간의 어려운 과제들을 적어보세요.", voca: ["Write down:적다/기록하다", "real-time:실시간의", "challenges:어려운 과제", "face:직면하다", "deal with:다루다/처리하다", "all:모든", "that:~하는", "you:당신", "🍌", "🍌"] },
-        { en: "Just change the challenge statement into positive statements.", ko: "그저 그 과제 진술문을 긍정적인 진술문으로 바꾸기만 하면 됩니다.", voca: ["change:바꾸다", "statement:진술문", "positive:긍정적인", "into:~로", "Just:그저", "challenge:과제", "🍌", "🍌", "🍌", "🍌"] },
-        { en: "Let me give you an example here.", ko: "여기서 예를 하나 들어보겠습니다.", voca: ["give:주다", "example:예시", "here:여기", "Let me:~하게 해달라", "you:당신에게", "an:하나의", "🍌", "🍌", "🍌", "🍌"] },
-        { en: "If you struggle with getting up early in the morning, then write a positive statement such as 'I get up early in the morning at 5:00 am every day.'", ko: "만약 여러분이 아침에 일찍 일어나는 것에 어려움을 겪는다면, '나는 매일 아침 5시에 일찍 일어난다'와 같은 긍정적인 진술문을 쓰세요.", voca: ["struggle with:~에 어려움을 겪다", "getting up early:일찍 일어나기", "positive:긍정적인", "such as:~와 같은", "every day:매일", "morning:아침", "write:쓰다", "then:그러면", "early:일찍", "🍌"] },
-        { en: "Once you write these statements, get ready to witness magic and confidence.", ko: "일단 여러분이 이 진술문들을 쓰고 나면, 마법과 자신감을 목격할 준비를 하세요.", voca: ["Once:일단 ~하면", "statements:진술문", "ready:준비된", "witness:목격하다", "confidence:자신감", "get ready:준비하다", "magic:마법", "these:이것들", "write:쓰다", "🍌"] },
-        { en: "You will be surprised that just by writing these statements, there is a shift in the way you think and act.", ko: "단지 이 진술문들을 쓰는 것만으로도 여러분이 생각하고 행동하는 방식에 변화가 생긴다는 것에 놀랄 것입니다.", voca: ["surprised:놀란", "writing:쓰는 것", "shift:변화/이동", "way:방식", "think and act:생각하고 행동하다", "just:단지", "by:~함으로써", "there is:~이 있다", "these:이것들", "🍌"] },
-        { en: "Suddenly you feel more powerful and positive.", ko: "갑자기 여러분은 더 강력하고 긍정적으로 느끼게 됩니다.", voca: ["Suddenly:갑자기", "powerful:강력한", "positive:긍정적인", "feel:느끼다", "more:더", "you:당신", "and:그리고", "🍌", "🍌", "🍌"] }
+        { 
+            en: "By definition, adult learners have a self‑concept of being in charge of their own lives and have a need to be seen and treated as being capable of taking responsibility for their own learning.", 
+            ko: "본질적으로 성인 학습자는 자신의 삶을 책임지고 있다는 자아개념을 가지고 있으며, 자신의 학습에 대해 책임을 질 능력이 있는 것으로 보여지고 대우받아야 할 필요성이 있다.", 
+            voca: ["By definition:본질적으로", "self-concept:자아개념", "in charge of:~을 책임지는", "incapable:능력이 없는", "treated:대우받는", "taking responsibility:책임을 지다", "learning:학습", "need:필요성", "🍌", "🍌"] 
+        },
+        { 
+            en: "As such, learners need to be given the freedom and autonomy to assume responsibility for their own choices and to be proactive in making decisions that contribute to their educational experiences.", 
+            ko: "따라서 학습자는 자신의 선택에 대한 책임을 맡고 교육 경험에 기여하는 결정을 내리는 데 주도적일 수 있는 자유와 자율성을 부여받아야 한다.", 
+            voca: ["As such:따라서", "freedom:자유", "autonomy:자율성", "assume:맡다, 맡아하다", "responsibility:책임", "proactive:주도적인", "decisions:결정들", "contribute to:~에 기여하다", "educational:교육의", "experiences:경험들"] 
+        },
+        { 
+            en: "Rather than perform the role of the “sage on the stage,” in working with adult learners, the instructor’s role should be the “guide on the side”—a facilitator of learning, and a coach or mentor who works alongside their learners to promote achievement and academic success.", 
+            ko: "성인 학습자와 함께 일할 때 교사의 역할은 '무대 위의 현자' 역할을 수행하기보다는 '옆에서 도와주는 안내자', 즉 학습의 조력자이자 성취와 학업적 성공을 촉진하기 위해 학습자와 함께 일하는 코치나 멘토가 되어야 한다.", 
+            voca: ["sage on the stage:무대 위 현자", "instructor:교사, 지도자", "guide on the side:옆에서 도와주는 안내자", "facilitator:조력자, 현자", "alongside:~와 함께", "promote:촉진하다", "achievement:성취", "academic:학업의", "success:성공", "role:역할"] 
+        },
+        { 
+            en: "The facilitator role extends beyond course delivery, and includes the broader pedagogical tasks that will support learners on their growth such as helping them effectively manage their time; fostering engagement; assigning meaningful and relevant learning activities; and so on.", 
+            ko: "조력자의 역할은 강의 전달을 넘어 학습자가 시간 관리를 효과적으로 하도록 돕기, 참여 유도하기, 의미 있고 유의미한 학습 활동 할당하기 등 학습자의 성장을 지원할 더 넓은 교육적 과업을 포함한다.", 
+            voca: ["extends beyond:~을 넘어 확장되다", "course delivery:강의 전달", "pedagogical:교육적인", "growth:성장", "effectively:효과적으로", "fostering:유도하기, 육성하기", "engagement:참여", "assigning:할당하기", "meaningful:의미 있는", "relevant:유의미한, 관련있는"] 
+        }
     ];
 
     let currentMode = 'INTRO';
@@ -83,45 +94,49 @@
             header.innerText = "English Master #20";
             nav.classList.add('hidden');
             area.innerHTML = `
-                <div class="main-title-card"><h1>Create Your Own Magic</h1><p>2024년 3월 고1 모의고사 20번</p></div>
+                <div class="main-title-card"><h1>The Role of Instructors<br>in Adult Education</h1><p>2024년 3월 고3 모의고사 20번</p></div>
                 <div class="intro-summary">
-                    <p>• <b>📍 서론:</b> 영화 신데렐라처럼 우리 삶에서도 마법이 일어나기를 바라지만, 현실에서도 직접 마법을 만들 수 있음.</p>
-                    <p>• <b>📍 본론:</b> 현재 겪고 있는 어려움(과제)을 적고, 이를 긍정적인 진술문으로 바꾸어 써보는 것이 비결임.</p>
-                    <p>• <b>📍 결론:</b> 긍정 문장을 쓰는 것만으로도 생각과 행동 방식에 변화가 생기며, 더 강력하고 긍정적인 자신을 발견하게 됨.</p>
+                    <h3>📋 지문 요약</h3>
+                    <p><b>[서론]</b> 성인 학습자는 본인의 삶을 주도한다는 자아개념을 가지며, 학습에서도 스스로 책임질 수 있는 주체로 인정받고 대우받기를 요구한다.</p>
+                    <p><b>[본론]</b> 학습자는 주도적으로 결정을 내리고 선택에 책임질 수 있는 자유와 자율성을 보장받아야 한다. 따라서 교수자는 '무대 위의 현자(일방적 지식 전달자)'가 아닌 '곁을 지키는 안내자(조력자/코치/멘토)' 역할을 해야 한다.</p>
+                    <p><b>[결론]</b> 조력자의 역할은 단순히 지식을 전달하는 것을 넘어 시간 관리 지원, 참여 유도, 의미 있는 학습 활동 제공 등 교육적이고 종합적인 성장을 돕는 과업으로 확장된다.</p>
                 </div>
                 <div class="intro-topic">
-                    <span class="topic-kor">주제: 어려운 과제를 긍정적인 진술문으로 바꾸어 써서 삶의 변화 만들기</span>
-                    <span class="topic-eng">Topic: Making Changes in Life by Rewriting Challenges into Positive Statements</span>
+                    <span class="topic-label">💡 Topic Sentence</span>
+                    <p style="font-size:0.85rem; font-weight:600; margin-bottom:5px;">In adult education, instructors should act as 'guides on the side'—facilitators who foster autonomy and support growth rather than authoritative knowledge deliverers.</p>
+                    <p style="font-size:0.75rem; color:#666; margin:0;">(성인 교육에서 지도자는 권위적인 지식 전달자보다 자율성을 촉진하고 성장을 지원하는 조력자인 '옆에서 도와주는 안내자' 역할을 해야 한다.)</p>
                 </div>
                 <button class="btn-next" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
                 <button class="btn-next" style="margin-top:10px; background:#9C27B0;" onclick="startStep(3)">STEP 3: 영작 연습 시작 ▶</button>
             `;
-        } else if (currentMode === 'STEP2' || currentMode === 'STEP3') {
-            const stepNum = currentMode === 'STEP2' ? 2 : 3;
-            header.innerText = `STEP ${stepNum}. ${stepNum === 2 ? '문장 학습' : '영작 연습'} (${currentIdx + 1}/${fullData.length})`;
+        } else if (currentMode === 'STEP2') {
+            header.innerText = `STEP 2. 문장 학습 (${currentIdx + 1}/${fullData.length})`;
             nav.classList.remove('hidden');
             document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
             
             const item = fullData[currentIdx];
-            if (currentMode === 'STEP2') {
-                area.innerHTML = `
-                    <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.ko}</div>
-                `;
-                fillVoca(item.voca, '🍌', "#FFD600");
-            } else {
-                area.innerHTML = `
-                    <div class="kor-box">${item.ko}</div>
-                    <div class="blank-area" id="blank-area"></div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.en}</div>
-                `;
-                fillBlanks(item.en);
-                fillVoca(item.voca, '🍇', "#9C27B0");
-            }
+            area.innerHTML = `
+                <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.ko}</div>
+            `;
+            fillVoca(item.voca, '🍌', "#FFD600");
+        } else if (currentMode === 'STEP3') {
+            header.innerText = `STEP 3. 영작 연습 (${currentIdx + 1}/${fullData.length})`;
+            nav.classList.remove('hidden');
+            document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
+
+            const item = fullData[currentIdx];
+            area.innerHTML = `
+                <div class="kor-box">${item.ko}</div>
+                <div class="blank-area" id="blank-area"></div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.en}</div>
+            `;
+            fillBlanks(item.en);
+            fillVoca(item.voca, '🍇', "#9C27B0");
         }
     }
 
@@ -130,32 +145,83 @@
         for (let i = 0; i < 10; i++) {
             const div = document.createElement('div');
             div.className = 'voca-item';
-            if (vocaList[i]) {
+            if (vocaList[i] && vocaList[i] !== '🍌' && vocaList[i] !== '🍇') {
                 const [eng, kor] = vocaList[i].split(':');
                 div.innerText = eng;
-                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? kor : eng; };
+                div.onclick = function() {
+                    this.classList.toggle('revealed');
+                    this.innerText = this.classList.contains('revealed') ? kor : eng;
+                };
             } else {
-                div.innerText = emoji; div.style.color = emojiColor; div.style.cursor = "default";
+                div.innerText = emoji;
+                div.style.color = emojiColor;
+                div.style.cursor = "default";
             }
             container.appendChild(div);
         }
     }
 
-    function fillBlanks(sentence) {
-        const container = document.getElementById('blank-area');
-        sentence.split(' ').forEach(word => {
-            const span = document.createElement('span');
-            span.className = 'word-blank'; span.innerText = word;
-            span.onclick = function() { this.classList.add('revealed'); playTTS(word.replace(/[.,'"]/g, "")); };
-            container.appendChild(span);
+    function fillBlanks(s) {
+        const c = document.getElementById('blank-area');
+        const prepositions = ["in", "on", "at", "by", "for", "from", "of", "with", "to", "into", "onto", "upon", "about", "above", "across", "after", "against", "along", "among", "around", "as", "before", "behind", "below", "beneath", "beside", "between", "beyond", "during", "except", "inside", "near", "off", "outside", "over", "past", "since", "through", "throughout", "under", "underneath", "until", "up", "within", "without"];
+
+        s.split(' ').forEach(w => {
+            const sp = document.createElement('span');
+            sp.className = 'word-blank';
+            sp.innerText = w;
+            
+            const pureWord = w.toLowerCase().replace(/[.,'":;?!()“”]/g, "");
+            
+            if (prepositions.includes(pureWord)) {
+                sp.classList.add('revealed');
+                sp.style.borderBottomColor = 'transparent'; 
+            }
+
+            sp.onclick = function() {
+                this.classList.add('revealed');
+                this.style.borderBottomColor = 'transparent';
+                playTTS(w.replace(/[.,'"]/g, ""));
+            };
+            c.appendChild(sp);
         });
     }
 
-    function startStep(step) { currentMode = 'STEP' + step; currentIdx = 0; render(); }
-    function nextSentence() { if (currentIdx < fullData.length - 1) { currentIdx++; render(); } else { currentMode = 'INTRO'; render(); } }
-    function prevSentence() { if (currentIdx > 0) { currentIdx--; render(); } else { currentMode = 'INTRO'; render(); } }
-    function playTTS(text) { synth.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.9; synth.speak(utterance); }
-    function toggleView(id) { const el = document.getElementById(id); el.style.display = (el.style.display === 'block') ? 'none' : 'block'; }
+    function startStep(step) {
+        currentMode = 'STEP' + step;
+        currentIdx = 0;
+        render();
+    }
+
+    function nextSentence() {
+        if (currentIdx < fullData.length - 1) {
+            currentIdx++;
+            render();
+        } else {
+            currentMode = 'INTRO';
+            render();
+        }
+    }
+
+    function prevSentence() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            render();
+        }
+    }
+
+    function playTTS(text) {
+        synth.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        synth.speak(utterance);
+    }
+
+    function toggleView(id) {
+        const el = document.getElementById(id);
+        el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
     window.onload = render;
 </script>
 </body>

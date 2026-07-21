@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>English Master #33 - 24년 3월 모의고사</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>English Master - Official Version</title>
     <style>
         :root { 
             --lavender-light: #F3E5F5; 
@@ -12,41 +12,43 @@
             --purple-dark: #673AB7;
             --pink-soft: #FFF0F6;
         }
-        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; min-height: 100vh; }
-        .phone-container { width: 100%; max-width: 450px; background: white; display: flex; flex-direction: column; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
-        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; position: sticky; top: 0; z-index: 10; }
-        #display-area { flex: 1; padding: 20px; display: flex; flex-direction: column; }
+        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; height: 100vh; overflow: hidden; }
+        .phone-container { width: 100%; max-width: 450px; height: 100%; background: white; display: flex; flex-direction: column; position: relative; }
+        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; }
+        #display-area { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; }
         
+        /* 공통 스타일 */
         .hidden { display: none !important; }
-        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
+        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: auto; }
         .btn-prev { background: #EDF2F7; color: #718096; padding: 16px; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; width: 30%; margin-right: 10px; }
 
-        /* STEP 1: 인트로 (서론/본론/결론 명시) */
-        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; }
+        /* STEP 1: 인트로 */
+        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; box-shadow: 0 4px 10px rgba(149,117,205,0.3); }
         .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; }
-        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; text-align: center; }
-        .topic-kor { font-weight: bold; color: #D81B60; display: block; margin-bottom: 5px; }
-        .topic-eng { font-size: 0.85rem; color: #888; font-style: italic; }
+        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; }
 
+        /* 학습 카드 스타일 */
         .sentence-box { background: var(--lavender-light); padding: 20px; border-radius: 20px; font-size: 1.1rem; font-weight: 700; color: var(--purple-dark); margin-bottom: 15px; border: 2px solid var(--purple-pale); text-align: center; cursor: pointer; line-height: 1.5; }
         .kor-box { background: #FFF5F7; padding: 20px; border-radius: 20px; font-size: 0.95rem; font-weight: 600; color: #D81B60; margin-bottom: 15px; border: 2px solid #F8BBD0; text-align: center; line-height: 1.6; }
         
+        /* 단어 그리드 */
         .voca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
         .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
         .voca-item.revealed { background: var(--purple-main); color: white; }
         
+        /* STEP 3 전용: 빈칸 스타일 */
         .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; }
         .word-blank { border-bottom: 2px solid var(--purple-main); min-width: 35px; text-align: center; font-size: 1rem; color: transparent; cursor: pointer; padding: 0 2px; }
         .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; }
 
         .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; }
-        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; }
-        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; }
+        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; line-height: 1.6; margin-bottom: 10px; }
+        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; }
     </style>
 </head>
 <body>
 <div class="phone-container">
-    <div class="header" id="header-title">English Master #33</div>
+    <div class="header" id="header-title">English Master</div>
     <div id="display-area"></div>
     <div id="nav-area" class="nav-btns-fixed hidden">
         <button class="btn-prev" onclick="prevSentence()">PREV</button>
@@ -56,13 +58,66 @@
 
 <script>
     const fullData = [
-        { en: "One of the most striking characteristics of a sleeping animal or person is that they do not respond normally to environmental stimuli.", ko: "잠을 자는 동물이나 사람의 가장 눈에 띄는 특징 중 하나는 그들이 환경 자극에 정상적으로 반응하지 않는다는 것입니다.", voca: ["striking:눈에 띄는", "characteristics:특징", "respond:반응하다", "normally:정상적으로", "environmental:환경적인", "stimuli:자극들", "sleeping:잠자는", "animal:동물", "person:사람", "🍌"] },
-        { en: "If you open the eyelids of a sleeping mammal the eyes will not see normally—they are functionally blind.", ko: "만약 여러분이 잠자고 있는 포유류의 눈꺼풀을 열어본다면 눈은 정상적으로 보지 못할 것입니다. 즉, 그것들은 기능적으로 눈이 먼 상태입니다.", voca: ["eyelids:눈꺼풀", "mammal:포유류", "functionally:기능적으로", "blind:눈이 먼", "open:열다", "sleeping:잠자는", "eyes:눈", "will not:~하지 않을 것이다", "normally:정상적으로", "🍌"] },
-        { en: "Some visual information apparently gets in, but it is not normally processed as it is shortened or weakened; same with the other sensing systems.", ko: "일부 시각 정보가 분명히 들어오기는 하지만, 그것이 차단되거나 약해지기 때문에 정상적으로 처리되지 않습니다. 다른 감각 체계들도 마찬가지입니다.", voca: ["visual:시각적인", "information:정보", "apparently:분명히", "processed:처리된", "shortened:차단된/단축된", "weakened:약해진", "sensing systems:감각 체계", "gets in:들어오다", "normally:정상적으로", "🍌"] },
-        { en: "Stimuli are registered but not processed normally and they fail to wake the individual.", ko: "자극이 등록은 되지만 정상적으로 처리되지는 않으며, 그것들은 그 개체를 깨우는 데 실패합니다.", voca: ["registered:등록된", "processed:처리된", "fail:실패하다", "wake:깨우다", "individual:개체/개인", "Stimuli:자극들", "but:하지만", "normally:정상적으로", "they:그것들", "🍌"] },
-        { en: "Perceptual disengagement probably serves the function of protecting sleep, so some authors do not count it as part of the definition of sleep itself.", ko: "지각적 차단은 아마도 수면을 보호하는 기능을 수행하므로, 일부 저자들은 그것을 수면 자체의 정의의 일부로 간주하지 않습니다.", voca: ["Perceptual:지각적인", "disengagement:차단/이탈", "probably:아마도", "serves:수행하다", "function:기능", "protecting:보호하는", "definition:정의", "count:간주하다", "authors:저자들", "🍌"] },
-        { en: "But as sleep would be impossible without it, it seems essential to its definition.", ko: "하지만 그것 없이는 수면이 불가능할 것이기 때문에, 그것은 수면의 정의에 필수적인 것으로 보입니다.", voca: ["impossible:불가능한", "essential:필수적인", "definition:정의", "sleep:수면", "without:~없이", "seems:~처럼 보이다", "as:~이기 때문에", "it:그것", "🍌", "🍌"] },
-        { en: "Nevertheless, many animals (including humans) use the intermediate state of drowsiness to derive some benefits of sleep without total perceptual disengagement.", ko: "그럼에도 불구하고, 많은 동물들(인간을 포함하여)은 완전한 지각적 차단 없이 수면의 몇 가지 이점을 얻기 위해 졸음이라는 중간 상태를 이용합니다.", voca: ["Nevertheless:그럼에도 불구하고", "intermediate:중간의", "drowsiness:졸음", "derive:얻다/끌어내다", "benefits:이점들", "perceptual:지각적인", "disengagement:차단", "including:~을 포함하여", "total:완전한", "🍌"] }
+        { 
+            en: "Epictetus wrote, “A man’s master is he who is able to confirm or remove whatever that man seeks or shuns.”", 
+            ko: "에픽테토스는 “한 사람의 주인은 그 사람이 구하거나 피하는 것이 무엇이든 그것을 줄 수도 있고 빼앗을 수도 있는 사람이다.”라고 썼다.", 
+            voca: ["master:주인", "confirm:확정하다, 주다", "remove:제거하다, 빼앗다", "seeks:구하다, 찾다", "shuns:피하다", "able to:~할 수 있는", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "If you depend on no one except yourself to satisfy your desires, you will have no master other than yourself and you will be free.", 
+            ko: "만약 당신이 당신의 욕망을 채우기 위해 자기 자신 외에는 누구에게도 의존하지 않는다면, 당신은 자신 외에는 어떤 주인도 두지 않게 될 것이고 자유로워질 것이다.", 
+            voca: ["depend on:~에 의존하다", "except:~을 제외하고", "satisfy:만족시키다", "desires:욕망들", "other than:~ 외에", "free:자유로운", "no one:아무도 ~않다", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "Stoic philosophy was about that—taking charge of your life, learning to work on those things that are within your power to accomplish or change and not to waste energy on things you cannot.", 
+            ko: "스토아 철학은 바로 그러한 것에 관한 것이었다. 즉, 당신의 삶을 책임지고, 성취하거나 바꿀 수 있는 당신의 능력 안에 있는 일들에 힘쓰고, 할 수 없는 일들에 에너지를 낭비하지 않는 법을 배우는 것이다.", 
+            voca: ["Stoic philosophy:스토아 철학", "taking charge of:~을 책임지다", "accomplish:성취하다", "waste energy:에너지를 낭비하다", "within one's power:능력 범위 내의", "change:바꾸다", "learn:배우다", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "In particular, the Stoics warned against reacting emotionally to what is outside your control.", 
+            ko: "특히, 스토아학파 사람들은 당신의 통제 밖에 있는 것에 대해 감정적으로 반응하는 것에 대해 경고했다.", 
+            voca: ["in particular:특히", "warned against:~에 대해 경고했다", "reacting:반응하는 것", "emotionally:감정적으로", "outside control:통제 밖의", "🍌", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "Often, Epictetus argued, it’s not our circumstances that get us down but rather the judgments we make about them.", 
+            ko: "에픽테토스는 우리를 우울하게 만드는 것은 흔히 우리의 상황이 아니라 오히려 상황에 대해 우리가 내리는 판단이라고 주장했다.", 
+            voca: ["circumstances:상황들", "get down:우울하게 만들다", "judgments:판단들", "argued:주장했다", "rather:오히려", "often:흔히", "make judgments:판단을 내리다", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "Consider anger.", 
+            ko: "분노를 생각해 보라.", 
+            voca: ["consider:고려하다, 생각하다", "anger:분노, 화", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "We don’t get angry at the rain if it spoils our picnic.", 
+            ko: "우리는 비가 우리의 소풍을 망친다고 해서 비에 화를 내지는 않는다.", 
+            voca: ["get angry at:~에 화내다", "rain:비", "spoils:망치다", "picnic:소풍", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "That would be silly because we can’t do anything about the rain.", 
+            ko: "그것은 어리석은 일일 터인데, 왜냐하면 우리가 비에 대해 아무것도 할 수 없기 때문이다.", 
+            voca: ["silly:어리석은", "because:때문에", "anything:아무것도", "can't do:할 수 없다", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "But we often do get angry if someone mistreats us.", 
+            ko: "그러나 누군가가 우리를 부당하게 대하면 우리는 흔히 정말로 화를 낸다.", 
+            voca: ["mistreats:부당하게 대하다, 학대하다", "often:흔히", "angry:화난", "someone:누군가", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "We usually can’t control or change that person any more than we can stop the rain, so that is equally silly.", 
+            ko: "우리가 비를 멈추게 할 수 없는 것처럼 보통 그 사람을 통제하거나 바꿀 수 없으므로, 그것 역시 똑같이 어리석다.", 
+            voca: ["control:통제하다", "change:바꾸다", "equally:똑같이", "silly:어리석은", "not ... any more than:~할 수 없는 것과 마찬가지로", "usually:보통", "stop:멈추다", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "More generally, it is just as pointless to tie our feelings of well‑being to altering another individual’s behavior as it is to tie them to the weather.", 
+            ko: "더 일반적으로 말해, 우리의 행복감을 다른 사람의 행동을 바꾸는 것에 결부시키는 것은 날씨에 결부시키는 것만큼이나 무의미하다.", 
+            voca: ["pointless:무의미한", "tie A to B:A를 B에 결부시키다", "well-being:행복, 안녕", "altering:바꾸는 것", "behavior:행동", "individual:개인", "weather:날씨", "generally:일반적으로", "🍌", "🍌"] 
+        },
+        { 
+            en: "Epictetus wrote, “If it concerns anything not in our control, be prepared to say that it is nothing to you.”", 
+            ko: "에픽테토스는 “만약 그것이 우리가 통제할 수 없는 것과 관련이 있다면, ‘그것은 나와 아무 상관이 없다’고 말할 준비를 하라.”라고 썼다.", 
+            voca: ["concerns:관련되다", "control:통제", "prepared:준비된", "nothing to you:너와 아무 상관없는 것", "wrote:썼다", "say:말하다", "🍌", "🍌", "🍌", "🍌"] 
+        }
     ];
 
     let currentMode = 'INTRO';
@@ -76,49 +131,57 @@
         area.innerHTML = '';
 
         if (currentMode === 'INTRO') {
-            header.innerText = "English Master #33";
+            header.innerText = "English Master";
             nav.classList.add('hidden');
             area.innerHTML = `
-                <div class="main-title-card"><h1>The Definition of Sleep:<br>Perceptual Disengagement</h1><p>2024년 3월 고1 모의고사 33번</p></div>
-                
+                <div class="main-title-card"><h1>Stoic Wisdom:<br>Control What You Can</h1><p>수능/모의고사 지문 학습</p></div>
                 <div class="intro-summary">
-                    <p>• <b>📍 서론:</b> 수면의 핵심 특징은 외부 자극에 정상적으로 반응하지 않는 '지각적 차단' 현상임.</p>
-                    <p>• <b>📍 본론:</b> 정보가 감각 기관에 도달하더라도 뇌에서 약화되거나 처리되지 않아 수면 상태가 유지됨.</p>
-                    <p>• <b>📍 결론:</b> 지각적 차단은 수면을 보호하는 필수 요소이며, 때로는 '졸음'이라는 중간 단계를 통해 부분적인 휴식을 취하기도 함.</p>
+                    <h3>📋 쉽게 이해하는 지문 요약</h3>
+                    <p><b>[서론: 참된 자유는 내 마음을 내가 주스하는 것!]</b><br>
+                    내가 원하는 걸 남에게만 바라면 남이 나의 '주인'이 되어 버려요. 하지만 내 힘으로 할 수 있는 일에만 집중하면 누구에게도 휘둘리지 않는 진정한 자유를 얻게 됩니다.</p>
+                    
+                    <p><b>[본론: 소풍 날 비가 와도 비에게 화내진 않잖아요?]</b><br>
+                    소풍날 비가 온다고 날씨에 화를 내는 건 어리석죠? 비를 바꿀 순 없으니까요. 남이 나를 나쁘게 대할 때 화를 내는 것도 똑같아요. 남의 행동도 비처럼 내가 바꿀 수 없거든요.</p>
+
+                    <p><b>[결론: 내 통제 밖의 일은 신경 끄기!]</b><br>
+                    스토아 철학자 에픽테토스는 말해요. "내가 바꿀 수 없는 일(남의 행동, 날씨 등)이라면, '나랑 상관없는 일이야!'라고 생각하며 내 마음의 평화를 지키세요."</p>
                 </div>
                 <div class="intro-topic">
-                    <span class="topic-kor">주제: 수면의 필수적 정의로서의 지각적 차단과 그 기능</span>
-                    <span class="topic-eng">Topic: Perceptual Disengagement as an Essential Definition of Sleep and Its Function</span>
+                    <span class="topic-label">💡 Topic Sentence (핵심 문장)</span>
+                    <p style="font-size:0.85rem; font-weight:600; margin-bottom:5px;">True freedom comes from controlling our own judgments and focusing only on what is within our power, rather than reacting emotionally to external factors beyond our control.</p>
+                    <p style="font-size:0.75rem; color:#666; margin:0;">(진정한 자유는 우리가 통제할 수 없는 외부 요인에 감정적으로 반응하기보다, 자신의 판단을 통제하고 스스로 할 수 있는 일에만 집중하는 데서 옵니다.)</p>
                 </div>
                 <button class="btn-next" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
                 <button class="btn-next" style="margin-top:10px; background:#9C27B0;" onclick="startStep(3)">STEP 3: 영작 연습 시작 ▶</button>
             `;
-        } else if (currentMode === 'STEP2' || currentMode === 'STEP3') {
-            const stepNum = currentMode === 'STEP2' ? 2 : 3;
-            header.innerText = `STEP ${stepNum}. ${stepNum === 2 ? '문장 학습' : '영작 연습'} (${currentIdx + 1}/${fullData.length})`;
+        } else if (currentMode === 'STEP2') {
+            header.innerText = `STEP 2. 문장 학습 (${currentIdx + 1}/${fullData.length})`;
             nav.classList.remove('hidden');
             document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
             
             const item = fullData[currentIdx];
-            if (currentMode === 'STEP2') {
-                area.innerHTML = `
-                    <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.ko}</div>
-                `;
-                fillVoca(item.voca, '🍌', "#FFD600");
-            } else {
-                area.innerHTML = `
-                    <div class="kor-box">${item.ko}</div>
-                    <div class="blank-area" id="blank-area"></div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.en}</div>
-                `;
-                fillBlanks(item.en);
-                fillVoca(item.voca, '🍇', "#9C27B0");
-            }
+            area.innerHTML = `
+                <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.ko}</div>
+            `;
+            fillVoca(item.voca, '🍌', "#FFD600");
+        } else if (currentMode === 'STEP3') {
+            header.innerText = `STEP 3. 영작 연습 (${currentIdx + 1}/${fullData.length})`;
+            nav.classList.remove('hidden');
+            document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
+
+            const item = fullData[currentIdx];
+            area.innerHTML = `
+                <div class="kor-box">${item.ko}</div>
+                <div class="blank-area" id="blank-area"></div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.en}</div>
+            `;
+            fillBlanks(item.en);
+            fillVoca(item.voca, '🍇', "#9C27B0");
         }
     }
 
@@ -127,32 +190,83 @@
         for (let i = 0; i < 10; i++) {
             const div = document.createElement('div');
             div.className = 'voca-item';
-            if (vocaList[i]) {
+            if (vocaList[i] && vocaList[i] !== '🍌' && vocaList[i] !== '🍇') {
                 const [eng, kor] = vocaList[i].split(':');
                 div.innerText = eng;
-                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? kor : eng; };
+                div.onclick = function() {
+                    this.classList.toggle('revealed');
+                    this.innerText = this.classList.contains('revealed') ? kor : eng;
+                };
             } else {
-                div.innerText = emoji; div.style.color = emojiColor; div.style.cursor = "default";
+                div.innerText = emoji;
+                div.style.color = emojiColor;
+                div.style.cursor = "default";
             }
             container.appendChild(div);
         }
     }
 
-    function fillBlanks(sentence) {
-        const container = document.getElementById('blank-area');
-        sentence.split(' ').forEach(word => {
-            const span = document.createElement('span');
-            span.className = 'word-blank'; span.innerText = word;
-            span.onclick = function() { this.classList.add('revealed'); playTTS(word.replace(/[.,'"]/g, "")); };
-            container.appendChild(span);
+    function fillBlanks(s) {
+        const c = document.getElementById('blank-area');
+        const prepositions = ["in", "on", "at", "by", "for", "from", "of", "with", "to", "into", "onto", "upon", "about", "above", "across", "after", "against", "along", "among", "around", "as", "before", "behind", "below", "beneath", "beside", "between", "beyond", "during", "except", "inside", "near", "off", "outside", "over", "past", "since", "through", "throughout", "under", "underneath", "until", "up", "within", "without"];
+
+        s.split(' ').forEach(w => {
+            const sp = document.createElement('span');
+            sp.className = 'word-blank';
+            sp.innerText = w;
+            
+            const pureWord = w.toLowerCase().replace(/[.,'":;?!()“”]/g, "");
+            
+            if (prepositions.includes(pureWord)) {
+                sp.classList.add('revealed');
+                sp.style.borderBottomColor = 'transparent'; 
+            }
+
+            sp.onclick = function() {
+                this.classList.add('revealed');
+                this.style.borderBottomColor = 'transparent';
+                playTTS(w.replace(/[.,'"]/g, ""));
+            };
+            c.appendChild(sp);
         });
     }
 
-    function startStep(step) { currentMode = 'STEP' + step; currentIdx = 0; render(); }
-    function nextSentence() { if (currentIdx < fullData.length - 1) { currentIdx++; render(); } else { currentMode = 'INTRO'; render(); } }
-    function prevSentence() { if (currentIdx > 0) { currentIdx--; render(); } else { currentMode = 'INTRO'; render(); } }
-    function playTTS(text) { synth.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.9; synth.speak(utterance); }
-    function toggleView(id) { const el = document.getElementById(id); el.style.display = (el.style.display === 'block') ? 'none' : 'block'; }
+    function startStep(step) {
+        currentMode = 'STEP' + step;
+        currentIdx = 0;
+        render();
+    }
+
+    function nextSentence() {
+        if (currentIdx < fullData.length - 1) {
+            currentIdx++;
+            render();
+        } else {
+            currentMode = 'INTRO';
+            render();
+        }
+    }
+
+    function prevSentence() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            render();
+        }
+    }
+
+    function playTTS(text) {
+        synth.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        synth.speak(utterance);
+    }
+
+    function toggleView(id) {
+        const el = document.getElementById(id);
+        el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
     window.onload = render;
 </script>
 </body>

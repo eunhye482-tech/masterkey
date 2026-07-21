@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>English Master #37 - 24년 3월 모의고사</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>English Master - Official Version</title>
     <style>
         :root { 
             --lavender-light: #F3E5F5; 
@@ -12,41 +12,43 @@
             --purple-dark: #673AB7;
             --pink-soft: #FFF0F6;
         }
-        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; min-height: 100vh; }
-        .phone-container { width: 100%; max-width: 450px; background: white; display: flex; flex-direction: column; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
-        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; position: sticky; top: 0; z-index: 10; }
-        #display-area { flex: 1; padding: 20px; display: flex; flex-direction: column; }
+        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; height: 100vh; overflow: hidden; }
+        .phone-container { width: 100%; max-width: 450px; height: 100%; background: white; display: flex; flex-direction: column; position: relative; }
+        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; }
+        #display-area { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; }
         
+        /* 공통 스타일 */
         .hidden { display: none !important; }
-        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
+        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: auto; }
         .btn-prev { background: #EDF2F7; color: #718096; padding: 16px; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; width: 30%; margin-right: 10px; }
 
-        /* STEP 1: 인트로 (서론/본론/결론 명시) */
-        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; }
+        /* STEP 1: 인트로 */
+        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; box-shadow: 0 4px 10px rgba(149,117,205,0.3); }
         .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; }
-        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; text-align: center; }
-        .topic-kor { font-weight: bold; color: #D81B60; display: block; margin-bottom: 5px; }
-        .topic-eng { font-size: 0.85rem; color: #888; font-style: italic; }
+        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; }
 
+        /* 학습 카드 스타일 */
         .sentence-box { background: var(--lavender-light); padding: 20px; border-radius: 20px; font-size: 1.1rem; font-weight: 700; color: var(--purple-dark); margin-bottom: 15px; border: 2px solid var(--purple-pale); text-align: center; cursor: pointer; line-height: 1.5; }
         .kor-box { background: #FFF5F7; padding: 20px; border-radius: 20px; font-size: 0.95rem; font-weight: 600; color: #D81B60; margin-bottom: 15px; border: 2px solid #F8BBD0; text-align: center; line-height: 1.6; }
         
+        /* 단어 그리드 */
         .voca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
         .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
         .voca-item.revealed { background: var(--purple-main); color: white; }
         
+        /* STEP 3 전용: 빈칸 스타일 */
         .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; }
         .word-blank { border-bottom: 2px solid var(--purple-main); min-width: 35px; text-align: center; font-size: 1rem; color: transparent; cursor: pointer; padding: 0 2px; }
         .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; }
 
         .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; }
-        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; }
-        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; }
+        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; line-height: 1.6; margin-bottom: 10px; }
+        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; }
     </style>
 </head>
 <body>
 <div class="phone-container">
-    <div class="header" id="header-title">English Master #37</div>
+    <div class="header" id="header-title">English Master</div>
     <div id="display-area"></div>
     <div id="nav-area" class="nav-btns-fixed hidden">
         <button class="btn-prev" onclick="prevSentence()">PREV</button>
@@ -56,14 +58,41 @@
 
 <script>
     const fullData = [
-        { en: "With no horses available, the Inca empire excelled at delivering messages on foot.", ko: "이용할 수 있는 말이 없었기 때문에, 잉카 제국은 도보로 메시지를 전달하는 데 뛰어났습니다.", voca: ["horses:말들", "available:이용 가능한", "empire:제국", "excelled:뛰어났다", "delivering:전달하는 것", "messages:메시지", "on foot:도보로", "With no:~없이", "at:~에", "🍌"] },
-        { en: "The messengers were stationed on the royal roads to deliver the Inca king’s orders and reports coming from his lands.", ko: "전령들은 잉카 왕의 명령과 그의 영토에서 오는 보고를 전달하기 위해 국도(왕의 도로)에 배치되었습니다.", voca: ["messengers:전령들", "stationed:배치된", "royal roads:국도/왕의 도로", "deliver:전달하다", "orders:명령들", "reports:보고서", "lands:영토", "coming:오는", "the:그", "🍌"] },
-        { en: "Called Chasquis, they lived in groups of four to six in huts, placed from one to two miles apart along the roads.", ko: "Chasquis라고 불리는 그들은 도로를 따라 1~2마일 간격으로 배치된 오두막에서 4~6명씩 무리를 지어 살았습니다.", voca: ["Called:~라고 불리는", "groups:무리/그룹", "huts:오두막", "placed:배치된", "apart:떨어져서", "along:~을 따라", "roads:도로들", "four to six:4~6명", "lived:살았다", "🍌"] },
-        { en: "They were all young men and especially good runners who watched the road in both directions.", ko: "그들은 모두 젊은 남성들이었고 특히 양방향의 도로를 감시하는 훌륭한 러너(달리기 선수)들이었습니다.", voca: ["especially:특히", "runners:러너/달리기 선수", "watched:감시했다/지켜봤다", "directions:방향들", "both:양쪽의", "road:도로", "young:젊은", "men:남성들", "who:~하는", "🍌"] },
-        { en: "If they caught sight of another messenger coming, they hurried out to meet them.", ko: "만약 그들이 다른 전령이 오는 것을 발견하면, 그들은 마중을 나가기 위해 서둘러 밖으로 나갔습니다.", voca: ["caught sight of:~을 발견하다", "another:또 다른", "messenger:전령", "hurried out:서둘러 나가다", "meet:만나다/마중하다", "coming:오는", "they:그들", "them:그들(전령들)", "if:만약", "🍌"] },
-        { en: "The Inca built the huts on high ground, in sight of one another.", ko: "잉카 사람들은 서로가 보이는 높은 지대에 오두막을 지었습니다.", voca: ["built:지었다", "high ground:높은 지대", "in sight of:~이 보이는 곳에", "one another:서로", "huts:오두막들", "The Inca:잉카인들", "on:~위에", "the:그", "🍌", "🍌"] },
-        { en: "When a messenger neared the next hut, he began to call out and repeated the message three or four times to the one who was running out to meet him.", ko: "전령이 다음 오두막에 가까워지면, 그는 마중을 나오기 위해 달려 나오는 사람에게 소리치기 시작했고 메시지를 서너 번 반복했습니다.", voca: ["neared:가까워지다", "began:시작했다", "call out:소리치다", "repeated:반복했다", "three or four:서너 번", "times:번/회", "running out:달려 나가는", "meet:만나다", "message:메시지", "🍌"] },
-        { en: "The Inca empire could relay messages 1,000 miles (1,610 km) in three or four days under good conditions.", ko: "잉카 제국은 좋은 조건 하에서 1,000마일(1,610km)의 메시지를 3~4일 만에 전달할 수 있었습니다.", voca: ["relay:전달하다/중계하다", "miles:마일", "conditions:조건", "could:~할 수 있었다", "empire:제국", "days:일/날", "under:~하에서", "good:좋은", "three or four:서너 번/일", "🍌"] }
+        { 
+            en: "Today, historic ideas about integrating nature and urban/suburban space find expression in various interpretations of sustainable urban planning.", 
+            ko: "오늘날 자연과 도시/외곽 공간을 통합하려는 역사적 아이디어들은 지속 가능한 도시 계획에 대한 다양한 해석으로 표현된다.", 
+            voca: ["integrating:통합하는 것", "urban:도시의", "suburban:교외의, 외곽의", "sustainable:지속 가능한", "interpretations:해석들", "historic:역사적인", "planning:계획", "expression:표현", "🍌", "🍌"] 
+        },
+        { 
+            en: "However, the role of social justice in these approaches remains highly controversial.", 
+            ko: "그러나 이러한 접근 방식에서 사회적 정의의 역할은 여전히 매우 논란이 많다.", 
+            voca: ["social justice:사회적 정의", "approaches:접근 방식들", "controversial:논란이 많은", "remains:여전히 ~이다", "role:역할", "highly:매우", "however:그러나", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "For example, Landscape Urbanism is a relatively recent planning approach that advocates for native habitat designs that include diverse species and landscapes that require very low resource use.", 
+            ko: "예를 들어, 경관 도시주의(Landscape Urbanism)는 자원 사용이 매우 적은 다양한 종과 경관을 포함하는 자생 서식지 설계를 옹호하는 비교적 최근의 계획 접근 방식이다.", 
+            voca: ["Landscape Urbanism:경관 도시주의", "advocates for:~을 옹호하다", "native habitat:자생 서식지", "diverse species:다양한 종들", "resource use:자원 사용", "relatively:비교적", "recent:최근의", "planning:계획", "🍌", "🍌"] 
+        },
+        { 
+            en: "However, critics claim that Landscape Urbanists prioritize aesthetic and ecological concerns over human needs.", 
+            ko: "그러나 비판자들은 경관 도시주의자들이 인간의 필요보다 미학적이고 생태학적인 우려사항을 우선시한다고 주장한다.", 
+            voca: ["critics:비판자들", "prioritize:우선시하다", "aesthetic:미학적인", "ecological:생태학적인", "concerns:우려, 관심사", "human needs:인간의 필요", "claim:주장하다", "however:그러나", "🍌", "🍌"] 
+        },
+        { 
+            en: "In contrast, New Urbanism is an approach that was popularized in the 1980s and promotes walkable streets, compact design, and mixed‑use developments.", 
+            ko: "대조적으로, 뉴 어버니즘(New Urbanism)은 1980년대에 대중화된 접근 방식으로, 걷기 좋은 거리, 조밀한 설계, 그리고 복합 용도 개발을 진흥한다.", 
+            voca: ["In contrast:대조적으로", "New Urbanism:뉴 어버니즘", "popularized:대중화된", "promotes:진흥하다, 촉진하다", "walkable:걷기 좋은", "compact design:조밀한 설계", "mixed-use:복합 용도의", "developments:개발들", "🍌", "🍌"] 
+        },
+        { 
+            en: "But Landscape Urbanists find that these designs do not prioritize the natural environment and often involve diverting streams and disrupting natural wetlands.", 
+            ko: "그러나 경관 도시주의자들은 이러한 설계가 자연환경을 우선시하지 않으며 흔히 물길을 돌리고 자연 습지를 파괴하는 것을 포함한다는 점을 지적한다.", 
+            voca: ["natural environment:자연환경", "diverting:물길을 돌리는 것", "streams:시냇물, 물길", "disrupting:파괴하는 것, 방해하는 것", "wetlands:습지들", "prioritize:우선시하다", "involve:포함하다", "often:흔히", "🍌", "🍌"] 
+        },
+        { 
+            en: "Still others, such as those advocating for “just sustainabilities” or “complete streets,” find that both approaches are overly idealistic and neither pays enough attention to the realities of social dynamics and systemic inequality.", 
+            ko: "‘정의로운 지속가능성’이나 ‘완전한 도로’를 옹호하는 이들과 같은 또 다른 사람들은 두 접근 방식 모두 지나치게 비현실적이며, 그 어느 쪽도 사회적 역동성과 시스템적 불평등이라는 현실에 충분한 주의를 기울이지 않는다고 지적한다.", 
+            voca: ["just sustainabilities:정의로운 지속가능성", "complete streets:완전한 도로", "overly:지나치게", "idealistic:이상주의적인, 비현실적인", "realities:현실들", "social dynamics:사회적 역동성", "systemic inequality:시스템적 불평등", "attention:주의, 관심", "advocating for:~을 옹호하는", "neither:둘 다 ~않다"] 
+        }
     ];
 
     let currentMode = 'INTRO';
@@ -77,49 +106,58 @@
         area.innerHTML = '';
 
         if (currentMode === 'INTRO') {
-            header.innerText = "English Master #37";
+            header.innerText = "English Master";
             nav.classList.add('hidden');
             area.innerHTML = `
-                <div class="main-title-card"><h1>The Messengers of<br>The Inca Empire</h1><p>2024년 3월 고1 모의고사 37번</p></div>
-                
+                <div class="main-title-card"><h1>Debates on Sustainable<br>Urban Planning</h1><p>수능/모의고사 지문 학습</p></div>
                 <div class="intro-summary">
-                    <p>• <b>📍 서론:</b> 말이 없었던 잉카 제국은 도보 전령 시스템을 통해 메시지를 전달하는 데 매우 뛰어났음.</p>
-                    <p>• <b>📍 본론:</b> '차스키'라 불리는 전문 러너들이 국도 위 1~2마일 간격의 오두막에 살며 릴레이 방식으로 정보를 전달함.</p>
-                    <p>• <b>📍 결론:</b> 높은 지대에서 서로를 감시하고 소리쳐 메시지를 전달하는 이 방식을 통해, 1,000마일 거리를 단 3~4일 만에 주파함.</p>
+                    <h3>📋 쉽게 이해하는 지문 요약</h3>
+                    <p><b>[서론: 자연과 도시를 어떻게 함께 만들까요?]</b><br>
+                    오늘날 도시를 만들 때는 자연과 어우러지는 '지속 가능한 도시 계획'을 중요하게 생각해요. 하지만 인간의 삶과 불평등 같은 '사회적 정의'를 어떻게 챙길지는 의견이 분분해요.</p>
+                    
+                    <p><b>[본론: 서로 다른 두 가지 도시 계획 아이디어]</b><br>
+                    1. <b>경관 도시주의</b>: 자연 생태계 보호를 최우선으로 해요. (비판: 사람의 편의는 뒷전인가요?)<br>
+                    2. <b>뉴 어버니즘</b>: 걷기 편하고 조밀한 사람 중심 도시를 만들어요. (비판: 습지를 파괴하고 자연을 해치잖아요!)</p>
+
+                    <p><b>[결론: 자연뿐만 아니라 '사람들의 불평등'도 챙겨야 해요]</b><br>
+                    결국 다른 전문가들은 두 방법 모두 너무 비현실적이라며, 진짜 좋은 도시는 자연과 사람 편의뿐만 아니라 가난하고 소외된 사람들을 배려하는 '사회적 불평등 문제'까지 함께 해결해야 한다고 주장해요.</p>
                 </div>
                 <div class="intro-topic">
-                    <span class="topic-kor">주제: 잉카 제국의 효율적인 도보 전령 시스템 '차스키(Chasquis)'</span>
-                    <span class="topic-eng">Topic: The Efficient Foot Messenger System 'Chasquis' of the Inca Empire</span>
+                    <span class="topic-label">💡 Topic Sentence (핵심 문장)</span>
+                    <p style="font-size:0.85rem; font-weight:600; margin-bottom:5px;">Sustainable urban planning approaches often spark debate over whether they prioritize ecological preservation, human convenience, or social justice and inequality.</p>
+                    <p style="font-size:0.75rem; color:#666; margin:0;">(지속 가능한 도시 계획 접근법들은 생태적 보전, 인간의 편의, 혹은 사회적 정의와 불평등 중 무엇을 우선시해야 하는지를 두고 자주 논쟁을 일으킵니다.)</p>
                 </div>
                 <button class="btn-next" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
                 <button class="btn-next" style="margin-top:10px; background:#9C27B0;" onclick="startStep(3)">STEP 3: 영작 연습 시작 ▶</button>
             `;
-        } else if (currentMode === 'STEP2' || currentMode === 'STEP3') {
-            const stepNum = currentMode === 'STEP2' ? 2 : 3;
-            header.innerText = `STEP ${stepNum}. ${stepNum === 2 ? '문장 학습' : '영작 연습'} (${currentIdx + 1}/${fullData.length})`;
+        } else if (currentMode === 'STEP2') {
+            header.innerText = `STEP 2. 문장 학습 (${currentIdx + 1}/${fullData.length})`;
             nav.classList.remove('hidden');
             document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
             
             const item = fullData[currentIdx];
-            if (currentMode === 'STEP2') {
-                area.innerHTML = `
-                    <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.ko}</div>
-                `;
-                fillVoca(item.voca, '🍌', "#FFD600");
-            } else {
-                area.innerHTML = `
-                    <div class="kor-box">${item.ko}</div>
-                    <div class="blank-area" id="blank-area"></div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.en}</div>
-                `;
-                fillBlanks(item.en);
-                fillVoca(item.voca, '🍇', "#9C27B0");
-            }
+            area.innerHTML = `
+                <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.ko}</div>
+            `;
+            fillVoca(item.voca, '🍌', "#FFD600");
+        } else if (currentMode === 'STEP3') {
+            header.innerText = `STEP 3. 영작 연습 (${currentIdx + 1}/${fullData.length})`;
+            nav.classList.remove('hidden');
+            document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
+
+            const item = fullData[currentIdx];
+            area.innerHTML = `
+                <div class="kor-box">${item.ko}</div>
+                <div class="blank-area" id="blank-area"></div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.en}</div>
+            `;
+            fillBlanks(item.en);
+            fillVoca(item.voca, '🍇', "#9C27B0");
         }
     }
 
@@ -128,32 +166,83 @@
         for (let i = 0; i < 10; i++) {
             const div = document.createElement('div');
             div.className = 'voca-item';
-            if (vocaList[i]) {
+            if (vocaList[i] && vocaList[i] !== '🍌' && vocaList[i] !== '🍇') {
                 const [eng, kor] = vocaList[i].split(':');
                 div.innerText = eng;
-                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? kor : eng; };
+                div.onclick = function() {
+                    this.classList.toggle('revealed');
+                    this.innerText = this.classList.contains('revealed') ? kor : eng;
+                };
             } else {
-                div.innerText = emoji; div.style.color = emojiColor; div.style.cursor = "default";
+                div.innerText = emoji;
+                div.style.color = emojiColor;
+                div.style.cursor = "default";
             }
             container.appendChild(div);
         }
     }
 
-    function fillBlanks(sentence) {
-        const container = document.getElementById('blank-area');
-        sentence.split(' ').forEach(word => {
-            const span = document.createElement('span');
-            span.className = 'word-blank'; span.innerText = word;
-            span.onclick = function() { this.classList.add('revealed'); playTTS(word.replace(/[.,'"]/g, "")); };
-            container.appendChild(span);
+    function fillBlanks(s) {
+        const c = document.getElementById('blank-area');
+        const prepositions = ["in", "on", "at", "by", "for", "from", "of", "with", "to", "into", "onto", "upon", "about", "above", "across", "after", "against", "along", "among", "around", "as", "before", "behind", "below", "beneath", "beside", "between", "beyond", "during", "except", "inside", "near", "off", "outside", "over", "past", "since", "through", "throughout", "under", "underneath", "until", "up", "within", "without"];
+
+        s.split(' ').forEach(w => {
+            const sp = document.createElement('span');
+            sp.className = 'word-blank';
+            sp.innerText = w;
+            
+            const pureWord = w.toLowerCase().replace(/[.,'":;?!()“”]/g, "");
+            
+            if (prepositions.includes(pureWord)) {
+                sp.classList.add('revealed');
+                sp.style.borderBottomColor = 'transparent'; 
+            }
+
+            sp.onclick = function() {
+                this.classList.add('revealed');
+                this.style.borderBottomColor = 'transparent';
+                playTTS(w.replace(/[.,'"]/g, ""));
+            };
+            c.appendChild(sp);
         });
     }
 
-    function startStep(step) { currentMode = 'STEP' + step; currentIdx = 0; render(); }
-    function nextSentence() { if (currentIdx < fullData.length - 1) { currentIdx++; render(); } else { currentMode = 'INTRO'; render(); } }
-    function prevSentence() { if (currentIdx > 0) { currentIdx--; render(); } else { currentMode = 'INTRO'; render(); } }
-    function playTTS(text) { synth.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.9; synth.speak(utterance); }
-    function toggleView(id) { const el = document.getElementById(id); el.style.display = (el.style.display === 'block') ? 'none' : 'block'; }
+    function startStep(step) {
+        currentMode = 'STEP' + step;
+        currentIdx = 0;
+        render();
+    }
+
+    function nextSentence() {
+        if (currentIdx < fullData.length - 1) {
+            currentIdx++;
+            render();
+        } else {
+            currentMode = 'INTRO';
+            render();
+        }
+    }
+
+    function prevSentence() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            render();
+        }
+    }
+
+    function playTTS(text) {
+        synth.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        synth.speak(utterance);
+    }
+
+    function toggleView(id) {
+        const el = document.getElementById(id);
+        el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
     window.onload = render;
 </script>
 </body>

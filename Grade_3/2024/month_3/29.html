@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>English Master #29 - 24년 3월 모의고사</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>English Master - Official Version</title>
     <style>
         :root { 
             --lavender-light: #F3E5F5; 
@@ -12,41 +12,43 @@
             --purple-dark: #673AB7;
             --pink-soft: #FFF0F6;
         }
-        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; min-height: 100vh; }
-        .phone-container { width: 100%; max-width: 450px; background: white; display: flex; flex-direction: column; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
-        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; position: sticky; top: 0; z-index: 10; }
-        #display-area { flex: 1; padding: 20px; display: flex; flex-direction: column; }
+        body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; display: flex; justify-content: center; height: 100vh; overflow: hidden; }
+        .phone-container { width: 100%; max-width: 450px; height: 100%; background: white; display: flex; flex-direction: column; position: relative; }
+        .header { padding: 12px; text-align: center; font-weight: bold; color: var(--purple-dark); border-bottom: 1px solid #eee; background: white; font-size: 0.95rem; }
+        #display-area { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; }
         
+        /* 공통 스타일 */
         .hidden { display: none !important; }
-        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
+        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: auto; }
         .btn-prev { background: #EDF2F7; color: #718096; padding: 16px; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; width: 30%; margin-right: 10px; }
 
-        /* STEP 1: 인트로 (서론/본론/결론 명시) */
-        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; }
+        /* STEP 1: 인트로 */
+        .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; box-shadow: 0 4px 10px rgba(149,117,205,0.3); }
         .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; }
-        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; text-align: center; }
-        .topic-kor { font-weight: bold; color: #D81B60; display: block; margin-bottom: 5px; }
-        .topic-eng { font-size: 0.85rem; color: #888; font-style: italic; }
+        .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; }
 
+        /* 학습 카드 스타일 */
         .sentence-box { background: var(--lavender-light); padding: 20px; border-radius: 20px; font-size: 1.1rem; font-weight: 700; color: var(--purple-dark); margin-bottom: 15px; border: 2px solid var(--purple-pale); text-align: center; cursor: pointer; line-height: 1.5; }
         .kor-box { background: #FFF5F7; padding: 20px; border-radius: 20px; font-size: 0.95rem; font-weight: 600; color: #D81B60; margin-bottom: 15px; border: 2px solid #F8BBD0; text-align: center; line-height: 1.6; }
         
+        /* 단어 그리드 */
         .voca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
         .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
         .voca-item.revealed { background: var(--purple-main); color: white; }
         
+        /* STEP 3 전용: 빈칸 스타일 */
         .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; }
         .word-blank { border-bottom: 2px solid var(--purple-main); min-width: 35px; text-align: center; font-size: 1rem; color: transparent; cursor: pointer; padding: 0 2px; }
         .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; }
 
         .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; }
-        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; }
-        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; }
+        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; line-height: 1.6; margin-bottom: 10px; }
+        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; }
     </style>
 </head>
 <body>
 <div class="phone-container">
-    <div class="header" id="header-title">English Master #29</div>
+    <div class="header" id="header-title">English Master</div>
     <div id="display-area"></div>
     <div id="nav-area" class="nav-btns-fixed hidden">
         <button class="btn-prev" onclick="prevSentence()">PREV</button>
@@ -56,11 +58,56 @@
 
 <script>
     const fullData = [
-        { en: "It would be hard to overstate how important meaningful work is to human beings—work that provides a sense of fulfillment and empowerment.", ko: "의미 있는 일, 즉 성취감과 권한 부여를 제공하는 일이 인간에게 얼마나 중요한지는 아무리 강조해도 지나치지 않을 것입니다.", voca: ["overstate:과장하다", "meaningful:의미 있는", "fulfillment:성취감", "empowerment:권한 부여", "important:중요한", "human beings:인간", "sense:감각", "work:일", "hard:어려운", "🍌"] },
-        { en: "Those who have found deeper meaning in their careers find their days much more energizing and satisfying, and count their employment as one of their greatest sources of joy and pride.", ko: "자신의 직업에서 더 깊은 의미를 찾은 사람들은 자신의 하루가 훨씬 더 활기차고 만족스럽다는 것을 알게 되며, 자신의 고용을 기쁨과 자부심의 가장 큰 원천 중 하나로 여깁니다.", voca: ["career:직업/경력", "energizing:활기를 주는", "satisfying:만족스러운", "employment:고용", "sources:원천", "joy:기쁨", "pride:자부심", "deeper:더 깊은", "meaning:의미", "🍌"] },
-        { en: "Sonya Lyubomirsky, professor of psychology at the University of California, has conducted numerous workplace studies showing that when people are more fulfilled on the job, they not only produce higher quality work and a greater output, but also generally earn higher incomes.", ko: "캘리포니아 대학교의 심리학 교수인 Sonya Lyubomirsky는 사람들이 직장에서 더 큰 성취감을 느낄 때, 더 높은 질의 업무와 더 큰 결과물을 생산할 뿐만 아니라 일반적으로 더 높은 수입을 올린다는 것을 보여주는 수많은 직장 연구를 수행했습니다.", voca: ["psychology:심리학", "conducted:수행했다", "numerous:수많은", "output:결과물", "incomes:수입", "fulfilled:성취감을 느끼는", "quality:질", "produce:생산하다", "generally:일반적으로", "🍌"] },
-        { en: "Those most satisfied with their work are also much more likely to be happier with their lives overall.", ko: "자신의 일에 가장 만족하는 사람들은 또한 전반적인 삶에 있어 더 행복해질 가능성이 훨씬 더 높습니다.", voca: ["satisfied:만족하는", "likely:~할 가능성이 있는", "overall:전반적인", "happier:더 행복한", "lives:삶들", "most:가장", "work:일", "much:훨씬", "also:또한", "🍌"] },
-        { en: "For her book Happiness at Work, researcher Jessica Pryce-Jones conducted a study of 3,000 workers in seventy-nine countries, finding that those who took greater satisfaction from their work were 150 percent more likely to have a happier life overall.", ko: "그녀의 저서 'Happiness at Work'를 위해, 연구원 Jessica Pryce-Jones는 79개국 3,000명의 노동자를 대상으로 연구를 진행했고, 자신의 업무에서 더 큰 만족감을 얻은 사람들이 전반적으로 더 행복한 삶을 살 가능성이 150퍼센트 더 높다는 것을 발견했습니다.", voca: ["researcher:연구원", "conducted:수행했다", "satisfaction:만족감", "percent:퍼센트", "overall:전반적인", "finding:발견하는 것", "greater:더 큰", "likely:~할 가능성이 있는", "workers:노동자들", "🍌"] }
+        { 
+            en: "The process of crossing cultures challenges the very basis of who we are as cultural beings.", 
+            ko: "문화를 넘나드는 과정은 문화적 존재로서의 우리 자신의 근본적인 바탕에 도전 과제를 제기한다.", 
+            voca: ["process:과정", "crossing cultures:문화를 넘나드는 것", "challenges:도전하다", "basis:바탕, 근본", "cultural beings:문화적 존재", "very:바로 그, 근본적인", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "It offers opportunities for new learning and growth.", 
+            ko: "그것은 새로운 배움과 성장의 기회를 제공한다.", 
+            voca: ["offers:제공하다", "opportunities:기회들", "learning:배움", "growth:성장", "new:새로운", "🍌", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "Being “uprooted” from our home brings us understanding not only of the people and their culture in our new environment, but of ourselves and our home culture.", 
+            ko: "고향에서 '뿌리 뽑히는' 것은 새로운 환경에 있는 사람들과 그들의 문화뿐만 아니라 우리 자신과 우리의 모국 문화에 대한 이해도 가져다준다.", 
+            voca: ["uprooted:뿌리 뽑힌", "environment:환경", "culture:문화", "not only A but B:A뿐만 아니라 B도", "understanding:이해", "home:고향", "brings:가져다주다", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "Although the difficulties that can arise from crossing cultures are often shocking, success stories are everywhere.", 
+            ko: "문화를 넘나드는 것에서 비롯될 수 있는 어려움이 흔히 충격적일지라도, 성공 사례는 어디에나 있다.", 
+            voca: ["difficulties:어려움들", "arise:비롯되다, 발생하다", "shocking:충격적인", "success stories:성공 사례들", "everywhere:어디에나", "although:~일지라도", "often:흔히", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "Despite, or rather because of, the suffering and ambivalence we undergo when we cross cultures, we gradually find ourselves uniquely privileged to define ourselves and others anew with clarity and insight that we could not have cultivated without leaving home.", 
+            ko: "문화를 넘어설 때 겪는 고통과 양가감정에도 불구하고, 아니 오히려 그 때문에, 우리는 고향을 떠나지 않고는 함양할 수 없었을 명확함과 통찰력을 바탕으로 우리 자신과 타인을 새롭게 정의할 수 있는 특별한 특권을 누리고 있음을 깨닫게 된다.", 
+            voca: ["suffering:고통", "ambivalence:양가감정", "undergo:겪다", "gradually:점차", "privileged:특권을 가진", "define:정의하다", "anew:새롭게", "clarity:명확함", "insight:통찰력", "cultivated:함양된"] 
+        },
+        { 
+            en: "Adapting to a new and unfamiliar culture, then, is more than survival.", 
+            ko: "그러므로 새롭고 생소한 문화에 적응하는 것은 생존 그 이상이다.", 
+            voca: ["adapting to:~에 적응하기", "unfamiliar:생소한, 낯선", "survival:생존", "more than:~ 이상", "then:그러므로", "culture:문화", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "It is a life‑changing journey.", 
+            ko: "그것은 삶을 바꾸는 여정이다.", 
+            voca: ["life-changing:삶을 바꾸는", "journey:여정", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "It is a process of “becoming”—personal reinvention, transformation, growth, reaching out beyond the boundaries of our own existence.", 
+            ko: "그것은 자신만의 존재의 경계를 넘어 도달하는 개인적 재창조, 변형, 성장과 같은 '되어감'의 과정이다.", 
+            voca: ["process:과정", "becoming:되어감", "reinvention:재창조", "transformation:변형, 변신", "growth:성장", "boundaries:경계들", "existence:존재", "reaching out:손을 뻗기, 도달하기", "🍌", "🍌"] 
+        },
+        { 
+            en: "The process does not require that we abandon our former personalities and the cultures into which we were born.", 
+            ko: "그 과정이 우리의 이전 인격이나 우리가 태어난 문화를 포기할 것을 요구하지는 않는다.", 
+            voca: ["require:요구하다", "abandon:포기하다, 버리다", "former:이전의", "personalities:인격, 성격", "born:태어난", "cultures:문화들", "process:과정", "🍌", "🍌", "🍌"] 
+        },
+        { 
+            en: "Rather, it compels us to find ourselves as if for the first time, particularly those “cultural invariants” within us—aspects that we hold dear and refuse to compromise.", 
+            ko: "오히려 그것은 우리로 하여금 마치 처음인 것처럼 우리 자신, 특히 우리가 소중히 여기고 타협하기를 거부하는 요소인 우리 안의 '문화적 불변량'을 발견하게 만든다.", 
+            voca: ["compels:강요하다, ~하게 만들다", "cultural invariants:문화적 불변량", "hold dear:소중히 여기다", "refuse:거부하다", "compromise:타협하다", "aspects:측면, 요소들", "particularly:특히", "rather:오히려", "🍌", "🍌"] 
+        }
     ];
 
     let currentMode = 'INTRO';
@@ -74,49 +121,57 @@
         area.innerHTML = '';
 
         if (currentMode === 'INTRO') {
-            header.innerText = "English Master #29";
+            header.innerText = "English Master";
             nav.classList.add('hidden');
             area.innerHTML = `
-                <div class="main-title-card"><h1>The Power of<br>Meaningful Work</h1><p>2024년 3월 고1 모의고사 29번</p></div>
-                
+                <div class="main-title-card"><h1>Cross-Cultural Adaptation<br>& Personal Growth</h1><p>수능/모의고사 지문 학습</p></div>
                 <div class="intro-summary">
-                    <p>• <b>📍 서론:</b> 인간에게 성취감과 권한을 주는 '의미 있는 일'의 중요성은 아무리 강조해도 지나치지 않음.</p>
-                    <p>• <b>📍 본론:</b> 직업에서 의미를 찾은 이들은 더 활기차며, 더 높은 성과와 수입을 올린다는 연구 결과가 있음.</p>
-                    <p>• <b>📍 결론:</b> 업무 만족도가 높은 사람은 그렇지 않은 사람보다 전반적인 삶의 행복도가 150%나 더 높게 나타남.</p>
+                    <h3>📋 쉽게 이해하는 지문 요약</h3>
+                    <p><b>[서론: 다른 나라에 가면 익숙했던 내 모습이 바뀌어요]</b><br>
+                    내가 살던 고향을 떠나 낯선 새로운 문화 속으로 들어가는 것은 처음에 혼란스럽고 큰 도전이에요. 하지만 동시에 나를 새롭게 넓힐 수 있는 소중한 배움과 성장의 기회가 됩니다.</p>
+                    
+                    <p><b>[본론: 힘든 과정을 견디면 새로운 나를 발견해요]</b><br>
+                    낯선 환경에 적응하며 힘든 순간도 겪지만, 이를 통해 새로운 사람과 문화를 이해할 뿐 아니라, '원래 내 고향 문화'와 '진짜 나의 모습'을 객관적으로 바라보는 새로운 눈(통찰력)을 갖게 돼요.</p>
+
+                    <p><b>[결론: 나 자신을 포기하는 게 아니라 '진짜 나'를 찾는 여정]</b><br>
+                    새 문화에 적응한다고 해서 내 원래 모습을 버릴 필요는 없어요. 오히려 내가 절대 포기할 수 없는 소중한 가치(문화적 불변량)를 확인하며, 더 단단하고 멋진 나로 변화하는 삶의 여정이랍니다.</p>
                 </div>
                 <div class="intro-topic">
-                    <span class="topic-kor">주제: 의미 있는 업무가 개인의 성과, 수입 및 전반적인 삶의 행복에 미치는 영향</span>
-                    <span class="topic-eng">Topic: The Impact of Meaningful Work on Performance, Income, and Overall Life Happiness</span>
+                    <span class="topic-label">💡 Topic Sentence (핵심 문장)</span>
+                    <p style="font-size:0.85rem; font-weight:600; margin-bottom:5px;">Adapting to a new culture goes beyond simple survival; it is a transformative journey of self-discovery that refines our core identity and perspectives.</p>
+                    <p style="font-size:0.75rem; color:#666; margin:0;">(새로운 문화에 적응하는 것은 단순히 살아남는 것을 넘어, 우리의 핵심 정체성과 시야를 다듬어주는 자기 발견의 변화 과정입니다.)</p>
                 </div>
                 <button class="btn-next" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
                 <button class="btn-next" style="margin-top:10px; background:#9C27B0;" onclick="startStep(3)">STEP 3: 영작 연습 시작 ▶</button>
             `;
-        } else if (currentMode === 'STEP2' || currentMode === 'STEP3') {
-            const stepNum = currentMode === 'STEP2' ? 2 : 3;
-            header.innerText = `STEP ${stepNum}. ${stepNum === 2 ? '문장 학습' : '영작 연습'} (${currentIdx + 1}/${fullData.length})`;
+        } else if (currentMode === 'STEP2') {
+            header.innerText = `STEP 2. 문장 학습 (${currentIdx + 1}/${fullData.length})`;
             nav.classList.remove('hidden');
             document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
             
             const item = fullData[currentIdx];
-            if (currentMode === 'STEP2') {
-                area.innerHTML = `
-                    <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.ko}</div>
-                `;
-                fillVoca(item.voca, '🍌', "#FFD600");
-            } else {
-                area.innerHTML = `
-                    <div class="kor-box">${item.ko}</div>
-                    <div class="blank-area" id="blank-area"></div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.en}</div>
-                `;
-                fillBlanks(item.en);
-                fillVoca(item.voca, '🍇', "#9C27B0");
-            }
+            area.innerHTML = `
+                <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.ko}</div>
+            `;
+            fillVoca(item.voca, '🍌', "#FFD600");
+        } else if (currentMode === 'STEP3') {
+            header.innerText = `STEP 3. 영작 연습 (${currentIdx + 1}/${fullData.length})`;
+            nav.classList.remove('hidden');
+            document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
+
+            const item = fullData[currentIdx];
+            area.innerHTML = `
+                <div class="kor-box">${item.ko}</div>
+                <div class="blank-area" id="blank-area"></div>
+                <div class="voca-grid" id="voca-area"></div>
+                <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
+                <div id="trans-area" class="trans-content">${item.en}</div>
+            `;
+            fillBlanks(item.en);
+            fillVoca(item.voca, '🍇', "#9C27B0");
         }
     }
 
@@ -125,32 +180,83 @@
         for (let i = 0; i < 10; i++) {
             const div = document.createElement('div');
             div.className = 'voca-item';
-            if (vocaList[i]) {
+            if (vocaList[i] && vocaList[i] !== '🍌' && vocaList[i] !== '🍇') {
                 const [eng, kor] = vocaList[i].split(':');
                 div.innerText = eng;
-                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? kor : eng; };
+                div.onclick = function() {
+                    this.classList.toggle('revealed');
+                    this.innerText = this.classList.contains('revealed') ? kor : eng;
+                };
             } else {
-                div.innerText = emoji; div.style.color = emojiColor; div.style.cursor = "default";
+                div.innerText = emoji;
+                div.style.color = emojiColor;
+                div.style.cursor = "default";
             }
             container.appendChild(div);
         }
     }
 
-    function fillBlanks(sentence) {
-        const container = document.getElementById('blank-area');
-        sentence.split(' ').forEach(word => {
-            const span = document.createElement('span');
-            span.className = 'word-blank'; span.innerText = word;
-            span.onclick = function() { this.classList.add('revealed'); playTTS(word.replace(/[.,'"]/g, "")); };
-            container.appendChild(span);
+    function fillBlanks(s) {
+        const c = document.getElementById('blank-area');
+        const prepositions = ["in", "on", "at", "by", "for", "from", "of", "with", "to", "into", "onto", "upon", "about", "above", "across", "after", "against", "along", "among", "around", "as", "before", "behind", "below", "beneath", "beside", "between", "beyond", "during", "except", "inside", "near", "off", "outside", "over", "past", "since", "through", "throughout", "under", "underneath", "until", "up", "within", "without"];
+
+        s.split(' ').forEach(w => {
+            const sp = document.createElement('span');
+            sp.className = 'word-blank';
+            sp.innerText = w;
+            
+            const pureWord = w.toLowerCase().replace(/[.,'":;?!()“”]/g, "");
+            
+            if (prepositions.includes(pureWord)) {
+                sp.classList.add('revealed');
+                sp.style.borderBottomColor = 'transparent'; 
+            }
+
+            sp.onclick = function() {
+                this.classList.add('revealed');
+                this.style.borderBottomColor = 'transparent';
+                playTTS(w.replace(/[.,'"]/g, ""));
+            };
+            c.appendChild(sp);
         });
     }
 
-    function startStep(step) { currentMode = 'STEP' + step; currentIdx = 0; render(); }
-    function nextSentence() { if (currentIdx < fullData.length - 1) { currentIdx++; render(); } else { currentMode = 'INTRO'; render(); } }
-    function prevSentence() { if (currentIdx > 0) { currentIdx--; render(); } else { currentMode = 'INTRO'; render(); } }
-    function playTTS(text) { synth.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.9; synth.speak(utterance); }
-    function toggleView(id) { const el = document.getElementById(id); el.style.display = (el.style.display === 'block') ? 'none' : 'block'; }
+    function startStep(step) {
+        currentMode = 'STEP' + step;
+        currentIdx = 0;
+        render();
+    }
+
+    function nextSentence() {
+        if (currentIdx < fullData.length - 1) {
+            currentIdx++;
+            render();
+        } else {
+            currentMode = 'INTRO';
+            render();
+        }
+    }
+
+    function prevSentence() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            render();
+        }
+    }
+
+    function playTTS(text) {
+        synth.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        synth.speak(utterance);
+    }
+
+    function toggleView(id) {
+        const el = document.getElementById(id);
+        el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
     window.onload = render;
 </script>
 </body>
