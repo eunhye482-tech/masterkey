@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>English Master #30 - 23년 6월 고1 모의고사</title>
+    <title>English Master - Autonomy and Learning in AI Agents</title>
     <style>
         :root { 
             --lavender-light: #F3E5F5; 
@@ -18,12 +18,11 @@
         #display-area { flex: 1; padding: 20px; display: flex; flex-direction: column; }
         
         .hidden { display: none !important; }
-        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
-        .btn-prev { background: #EDF2F7; color: #718096; padding: 16px; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; width: 30%; margin-right: 10px; }
+        
+        .btn-intro-step { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
 
-        /* STEP 1: 인트로 */
         .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; }
-        .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; }
+        .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; color: #444; }
         .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; text-align: center; }
         .topic-kor { font-weight: bold; color: #D81B60; display: block; margin-bottom: 5px; }
         .topic-eng { font-size: 0.85rem; color: #888; font-style: italic; }
@@ -32,21 +31,24 @@
         .kor-box { background: #FFF5F7; padding: 20px; border-radius: 20px; font-size: 0.95rem; font-weight: 600; color: #D81B60; margin-bottom: 15px; border: 2px solid #F8BBD0; text-align: center; line-height: 1.6; }
         
         .voca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
-        .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+        .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #333; }
         .voca-item.revealed { background: var(--purple-main); color: white; }
         
-        .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; }
+        .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; line-height: 2.3; }
         .word-blank { border-bottom: 2px solid var(--purple-main); min-width: 35px; text-align: center; font-size: 1rem; color: transparent; cursor: pointer; padding: 0 2px; }
-        .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; }
+        .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; background: #EDE7F6; border-radius: 4px; }
 
-        .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; }
-        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; }
-        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; }
+        .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; color: #555; }
+        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; color: #444; }
+        
+        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; gap: 10px; align-items: center; }
+        .btn-prev { background: #EDF2F7; color: #718096; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; height: 55px; flex: 1; display: flex; align-items: center; justify-content: center; }
+        .btn-next { background: var(--purple-main); color: white; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; height: 55px; flex: 1.5; display: flex; align-items: center; justify-content: center; margin-top: 0; }
     </style>
 </head>
 <body>
 <div class="phone-container">
-    <div class="header" id="header-title">English Master #30</div>
+    <div class="header" id="header-title">English Master</div>
     <div id="display-area"></div>
     <div id="nav-area" class="nav-btns-fixed hidden">
         <button class="btn-prev" onclick="prevSentence()">PREV</button>
@@ -56,12 +58,41 @@
 
 <script>
     const fullData = [
-        { en: "Advertisers often displayed considerable facility in adapting their claims to the market status of the goods they promoted.", ko: "광고주들은 종종 자신들이 홍보하는 상품의 시장 상황에 맞춰 그들의 주장을 조절하는 상당한 솜씨를 보여주었습니다.", voca: ["Advertisers:광고주", "considerable:상당한", "facility:솜씨/재주", "adapting:조절하는/적응시키는", "claims:주장", "status:상태/상황", "promoted:홍보된", "often:종종", "goods:상품", "🍎"] },
-        { en: "Fleischmann’s yeast, for instance, was used as an ingredient for cooking homemade bread.", ko: "예를 들어, Fleischmann의 효모는 집에서 만든 빵을 요리하는 재료로 사용되었습니다.", voca: ["yeast:효모", "for instance:예를 들어", "ingredient:재료", "homemade:집에서 만든", "bread:빵", "cooking:요리하는", "used as:~로 사용된", "🍎", "🍎", "🍎"] },
-        { en: "Yet more and more people in the early 20th century were buying their bread from stores or bakeries, so consumer demand for yeast declined.", ko: "하지만 20세기 초 점점 더 많은 사람들이 상점이나 빵집에서 빵을 사기 시작했고, 그래서 효모에 대한 소비자 수요가 감소했습니다.", voca: ["20th century:20세기", "bakeries:빵집", "consumer:소비자", "demand:수요", "declined:감소했다", "buying:사는 것", "stores:상점들", "Yet:하지만", "so:그래서", "🍎"] },
-        { en: "The producer of Fleischmann’s yeast hired the J. Walter Thompson advertising agency to come up with a different marketing strategy to boost sales.", ko: "Fleischmann 효모 생산자는 판매를 늘리기 위해 다른 마케팅 전략을 고안하려고 J. Walter Thompson 광고 대행사를 고용했습니다.", voca: ["producer:생산자", "hired:고용했다", "advertising agency:광고 대행사", "come up with:고안하다", "strategy:전략", "boost:늘리다/부양하다", "sales:판매", "different:다른", "marketing:마케팅", "🍎"] },
-        { en: "No longer the “Soul of Bread,” the Thompson agency first turned yeast into an important source of vitamins with significant health benefits.", ko: "더 이상 '빵의 영혼'이 아닌, Thompson 대행사는 먼저 효모를 상당한 건강상의 이점이 있는 비타민의 중요한 공급원으로 바꾸었습니다.", voca: ["No longer:더 이상 ~않다", "Soul:영혼", "source:공급원", "vitamins:비타민", "significant:상당한", "health benefits:건강상의 이점", "turned into:~로 바꾸다", "first:먼저", "important:중요한", "🍎"] },
-        { en: "Shortly thereafter, the advertising agency transformed yeast into a natural laxative. Repositioning yeast helped increase sales.", ko: "그 직후, 광고 대행사는 효모를 천연 변비약으로 변모시켰습니다. 효모의 이미지(위치)를 재정립하는 것이 판매 증가를 도왔습니다.", voca: ["thereafter:그 후에", "transformed:변모시켰다", "natural:천연의", "laxative:변비약(완하제)", "Repositioning:재정립/재포지셔닝", "increase:증가시키다", "helped:도왔다", "sales:판매", "Shortly:곧/직후", "🍎"] }
+        { 
+            en: `To the extent that an agent relies on the prior knowledge of its designer rather than on its own percepts, we say that the agent lacks autonomy.`, 
+            ko: `에이전트가 자체 감각 인지(percepts)보다 설계자의 사전 지식에 의존하는 정도에 따라, 우리는 그 에이전트가 자율성이 부족하다고 말합니다.`, 
+            voca: ["extent:정도/범위", "relies on:~에 의존하다", "prior knowledge:사전 지식", "designer:설계자", "percepts:감각 인지/지각", "lacks:부족하다", "autonomy:자율성", "agent:에이전트/주체", "🍎", "🍎"] 
+        },
+        { 
+            en: `A rational agent should be autonomous—it should learn what it can to compensate for partial or incorrect prior knowledge.`, 
+            ko: `합리적인 에이전트는 자율적이어야 하며, 불완전하거나 잘못된 사전 지식을 보완하기 위해 배울 수 있는 것을 배워야 합니다.`, 
+            voca: ["rational:합리적인", "autonomous:자율적인", "compensate for:~을 보완하다", "partial:불완전한/부분적인", "incorrect:잘못된", "prior knowledge:사전 지식", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `For example, a vacuum-cleaning agent that learns to foresee where and when additional dirt will appear will do better than one that does not.`, 
+            ko: `예를 들어, 추가적인 먼지가 언제 어디서 나타날지 예측하는 법을 배우는 진공청소기 에이전트는 그렇지 않은 에이전트보다 일을 더 잘할 것입니다.`, 
+            voca: ["vacuum-cleaning:진공 청소", "foresee:예측하다/견문하다", "additional:추가적인", "dirt:먼지/더러움", "appear:나타나다", "do better:더 잘하다", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `As a practical matter, one seldom requires complete autonomy from the start: when the agent has had little or no experience, it would have to act randomly unless the designer gave some assistance.`, 
+            ko: `실무적으로 처음부터 완전한 자율성을 요구하는 경우는 드뭅니다. 에이전트의 경험이 거의 없거나 전혀 없을 때, 설계자가 약간의 도움을 주지 않는다면 무작위로 행동해야 할 것이기 때문입니다.`, 
+            voca: ["practical matter:실무적 문제", "seldom:드물게/좀처럼 ~않는", "complete autonomy:완전한 자율성", "randomly:무작위로", "unless:~하지 않는 한", "assistance:도움/보조", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `So, just as evolution provides animals with enough built-in reflexes to survive long enough to learn for themselves, it would be reasonable to provide an artificial intelligent agent with some initial knowledge as well as an ability to learn.`, 
+            ko: `따라서 진화가 동물이 스스로 학습할 만큼 오래 살아남을 수 있도록 충분한 선천적 반사 작용을 제공하는 것처럼, 인공지능 에이전트에게 학습 능력뿐만 아니라 약간의 초기 지식을 제공하는 것이 타당할 것입니다.`, 
+            voca: ["evolution:진화", "built-in:선천적인/내장된", "reflexes:반사 작용들", "survive:살아남다", "reasonable:타당한/합리적인", "initial knowledge:초기 지식", "ability to learn:학습 능력", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `After sufficient experience of its environment, the behavior of a rational agent can become effectively independent of its prior knowledge.`, 
+            ko: `환경에 대한 충분한 경험을 쌓은 후, 합리적인 에이전트의 행동은 사전 지식으로부터 실질적으로 독립될 수 있습니다.`, 
+            voca: ["sufficient:충분한", "environment:환경", "behavior:행동", "effectively:실질적으로/효과적으로", "independent of:~로부터 독립된", "prior knowledge:사전 지식", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `Hence, the incorporation of learning allows one to design a single rational agent that will succeed in a vast variety of environments.`, 
+            ko: `따라서 학습의 결합은 매우 다양한 환경에서 성공할 수 있는 단일 합리적 에이전트를 설계할 수 있게 해 줍니다.`, 
+            voca: ["hence:따라서/그러므로", "incorporation:결합/통합", "allows:~을 가능하게 하다", "design:설계하다", "succeed:성공하다", "vast variety:매우 다양한", "environments:환경들", "🍎", "🍎", "🍎"] 
+        }
     ];
 
     let currentMode = 'INTRO';
@@ -75,82 +106,75 @@
         area.innerHTML = '';
 
         if (currentMode === 'INTRO') {
-            header.innerText = "English Master #30";
+            header.innerText = "English Master";
             nav.classList.add('hidden');
             area.innerHTML = `
-                <div class="main-title-card"><h1>The Art of<br>Repositioning</h1><p>2023년 6월 고1 모의고사 30번</p></div>
+                <div class="main-title-card"><h1>Autonomy and Learning<br>in AI Agents</h1><p>인공지능 에이전트의 자율성과 학습 기능의 역할</p></div>
                 
                 <div class="intro-summary">
-                    <p>• <b>📍 서론:</b> 유능한 광고주는 시장 상황의 변화에 맞춰 제품의 마케팅 포인트를 유연하게 조절함.</p>
-                    <p>• <b>📍 본론:</b> 집에서 빵을 굽지 않게 되자 수요가 줄어든 효모를 '건강 보조제(비타민)'로 홍보 전략을 변경함.</p>
-                    <p>• <b>📍 결론:</b> 이후 다시 '천연 변비약'으로 용도를 재정립(Repositioning)함으로써 위기에 처한 제품의 판매량을 다시 끌어올림.</p>
+                    <p>• <b>📍 서론:</b> 에이전트가 감각 인지 대신 설계자의 사전 지식에만 의존할 때 자율성이 결여됨.</p>
+                    <p>• <b>📍 본론:</b> 초기에는 최소한의 초기 지식이 필요하지만, 학습을 통해 불완전한 사전 지식을 보완하면서 사전 지식으로부터 독립성을 확보함.</p>
+                    <p>• <b>📍 결론:</b> 학습 능력을 결합함으로써 다양한 환경에서 성공적으로 적응하는 단일 합리적 에이전트 설계가 가능해짐.</p>
                 </div>
                 <div class="intro-topic">
-                    <span class="topic-kor">주제: 시장 상황에 따른 제품 이미지 재정립(Repositioning)과 마케팅 전략의 유연성</span>
-                    <span class="topic-eng">Topic: Product repositioning and flexibility of marketing strategies according to market status</span>
+                    <span class="topic-kor">주제: 학습을 통한 인공지능 에이전트의 자율성 확보 및 환경 적응 능력</span>
+                    <span class="topic-eng">Topic: Acquiring autonomy and environmental adaptability in AI agents through learning</span>
                 </div>
-                <button class="btn-next" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
-                <button class="btn-next" style="margin-top:10px; background:#9C27B0;" onclick="startStep(3)">STEP 3: 영작 연습 시작 ▶</button>
+                <button class="btn-intro-step" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
+                <button class="btn-intro-step" style="background:#9C27B0;" onclick="startStep(3)">STEP 3: 전체 빈칸 연습 시작 ▶</button>
             `;
-        } else if (currentMode === 'STEP2' || currentMode === 'STEP3') {
+        } else {
             const stepNum = currentMode === 'STEP2' ? 2 : 3;
-            header.innerText = `STEP ${stepNum}. ${stepNum === 2 ? '문장 학습' : '영작 연습'} (${currentIdx + 1}/${fullData.length})`;
+            header.innerText = "STEP " + stepNum + " (" + (currentIdx + 1) + "/" + fullData.length + ")";
             nav.classList.remove('hidden');
             document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
             
             const item = fullData[currentIdx];
             if (currentMode === 'STEP2') {
-                area.innerHTML = `
-                    <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.ko}</div>
-                `;
+                area.innerHTML = `<div class="sentence-box" onclick="playTTS(\`${item.en}\`)">${item.en}</div><div class="voca-grid" id="voca-area"></div><button class="btn-check" onclick="toggleView('trans-area')">해석 확인</button><div id="trans-area" class="trans-content">${item.ko}</div>`;
                 fillVoca(item.voca, '🍎', "#FF3B30");
             } else {
-                area.innerHTML = `
-                    <div class="kor-box">${item.ko}</div>
-                    <div class="blank-area" id="blank-area"></div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.en}</div>
-                `;
+                area.innerHTML = `<div class="kor-box">${item.ko}</div><div class="blank-area" id="blank-area"></div><div class="voca-grid" id="voca-area"></div><button class="btn-check" onclick="toggleView('trans-area')">정답 확인</button><div id="trans-area" class="trans-content">${item.en}</div>`;
                 fillBlanks(item.en);
                 fillVoca(item.voca, '🍇', "#9C27B0");
             }
         }
     }
 
-    function fillVoca(vocaList, emoji, emojiColor) {
-        const container = document.getElementById('voca-area');
+    function fillVoca(vList, emo, col) {
+        const area = document.getElementById('voca-area');
         for (let i = 0; i < 10; i++) {
             const div = document.createElement('div');
             div.className = 'voca-item';
-            if (vocaList[i]) {
-                const [eng, kor] = vocaList[i].split(':');
-                div.innerText = eng;
-                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? kor : eng; };
+            if (vList[i] && vList[i].includes(':')) {
+                const [en, ko] = vList[i].split(':');
+                div.innerText = en;
+                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? ko : en; };
             } else {
-                div.innerText = emoji; div.style.color = emojiColor; div.style.cursor = "default";
+                div.innerText = emo; div.style.color = col; div.style.cursor = "default";
             }
-            container.appendChild(div);
+            area.appendChild(div);
         }
     }
 
-    function fillBlanks(sentence) {
-        const container = document.getElementById('blank-area');
-        sentence.split(' ').forEach(word => {
+    function fillBlanks(s) {
+        const area = document.getElementById('blank-area');
+        s.split(' ').forEach(w => {
             const span = document.createElement('span');
-            span.className = 'word-blank'; span.innerText = word;
-            span.onclick = function() { this.classList.add('revealed'); playTTS(word.replace(/[.,'"]/g, "")); };
-            container.appendChild(span);
+            span.className = 'word-blank'; 
+            span.innerText = w; 
+            span.onclick = function() { 
+                this.classList.add('revealed'); 
+                playTTS(w.replace(/[.,\'\"“”;:()?\-]/g, "")); 
+            }; 
+            area.appendChild(span);
         });
     }
 
-    function startStep(step) { currentMode = 'STEP' + step; currentIdx = 0; render(); }
+    function startStep(s) { currentMode = 'STEP' + s; currentIdx = 0; render(); }
     function nextSentence() { if (currentIdx < fullData.length - 1) { currentIdx++; render(); } else { currentMode = 'INTRO'; render(); } }
     function prevSentence() { if (currentIdx > 0) { currentIdx--; render(); } else { currentMode = 'INTRO'; render(); } }
-    function playTTS(text) { synth.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.9; synth.speak(utterance); }
+    function playTTS(t) { synth.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; synth.speak(u); }
     function toggleView(id) { const el = document.getElementById(id); el.style.display = (el.style.display === 'block') ? 'none' : 'block'; }
     window.onload = render;
 </script>

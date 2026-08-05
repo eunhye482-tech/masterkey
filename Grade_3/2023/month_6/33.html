@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>English Master #33 - 23년 6월 고1 모의고사</title>
+    <title>English Master - Science and Art Realities</title>
     <style>
         :root { 
             --lavender-light: #F3E5F5; 
@@ -18,12 +18,11 @@
         #display-area { flex: 1; padding: 20px; display: flex; flex-direction: column; }
         
         .hidden { display: none !important; }
-        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
-        .btn-prev { background: #EDF2F7; color: #718096; padding: 16px; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; width: 30%; margin-right: 10px; }
+        
+        .btn-intro-step { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
 
-        /* STEP 1: 인트로 */
         .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; }
-        .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; }
+        .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; color: #444; }
         .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; text-align: center; }
         .topic-kor { font-weight: bold; color: #D81B60; display: block; margin-bottom: 5px; }
         .topic-eng { font-size: 0.85rem; color: #888; font-style: italic; }
@@ -32,21 +31,24 @@
         .kor-box { background: #FFF5F7; padding: 20px; border-radius: 20px; font-size: 0.95rem; font-weight: 600; color: #D81B60; margin-bottom: 15px; border: 2px solid #F8BBD0; text-align: center; line-height: 1.6; }
         
         .voca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
-        .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+        .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #333; }
         .voca-item.revealed { background: var(--purple-main); color: white; }
         
-        .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; }
+        .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; line-height: 2.3; }
         .word-blank { border-bottom: 2px solid var(--purple-main); min-width: 35px; text-align: center; font-size: 1rem; color: transparent; cursor: pointer; padding: 0 2px; }
-        .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; }
+        .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; background: #EDE7F6; border-radius: 4px; }
 
-        .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; }
-        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; }
-        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; }
+        .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; color: #555; }
+        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; color: #444; }
+        
+        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; gap: 10px; align-items: center; }
+        .btn-prev { background: #EDF2F7; color: #718096; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; height: 55px; flex: 1; display: flex; align-items: center; justify-content: center; }
+        .btn-next { background: var(--purple-main); color: white; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; height: 55px; flex: 1.5; display: flex; align-items: center; justify-content: center; margin-top: 0; }
     </style>
 </head>
 <body>
 <div class="phone-container">
-    <div class="header" id="header-title">English Master #33</div>
+    <div class="header" id="header-title">English Master</div>
     <div id="display-area"></div>
     <div id="nav-area" class="nav-btns-fixed hidden">
         <button class="btn-prev" onclick="prevSentence()">PREV</button>
@@ -56,13 +58,41 @@
 
 <script>
     const fullData = [
-        { en: "Someone else’s body language affects our own body, which then creates an emotional echo that makes us feel accordingly.", ko: "타인의 바디 랭귀지는 우리 자신의 신체에 영향을 미치며, 그것은 곧 우리가 그에 따라 느끼도록 만드는 감정적인 메아리를 만들어냅니다.", voca: ["body language:바디 랭귀지", "affects:영향을 미치다", "emotional echo:감정적인 메아리", "accordingly:그에 따라", "Someone else:타인", "creates:창조하다", "feel:느끼다", "own body:자신의 신체", "🍎", "🍎"] },
-        { en: "As Louis Armstrong sang, “When you’re smiling, the whole world smiles with you.”", ko: "Louis Armstrong이 노래했듯이, '여러분이 미소 지을 때, 온 세상이 여러분과 함께 미소 짓습니다.'", voca: ["smiling:미소 짓는", "whole world:온 세상", "sang:노래했다", "with you:당신과 함께", "When:~할 때", "smiles:미소 짓다", "🍎", "🍎", "🍎", "🍎"] },
-        { en: "If copying another’s smile makes us feel happy, the emotion of the smiler has been transmitted via our body.", ko: "만약 타인의 미소를 복사(모방)하는 것이 우리를 행복하게 만든다면, 미소 짓는 사람의 감정은 우리의 신체를 통해 전달된 것입니다.", voca: ["copying:복사/모방하는 것", "happy:행복한", "smiler:미소 짓는 사람", "transmitted:전달된", "via:~을 통해", "emotion:감정", "another:타인", "makes:만들다", "🍎", "🍎"] },
-        { en: "Strange as it may sound, this theory states that emotions arise from our bodies.", ko: "이상하게 들릴지 모르지만, 이 이론은 감정이 우리 신체로부터 발생한다고 명시합니다.", voca: ["Strange:이상한", "theory:이론", "states:명시하다/말하다", "emotions:감정", "arise from:~에서 발생하다", "bodies:신체", "sound:들리다", "may:~일지 모른다", "🍎", "🍎"] },
-        { en: "For example, our mood can be improved by simply lifting up the corners of our mouth.", ko: "예를 들어, 우리의 기분은 단순히 입꼬리를 들어 올리는 것만으로도 좋아질 수 있습니다.", voca: ["mood:기분", "improved:향상된/좋아진", "simply:단순히", "lifting up:들어 올리는 것", "corners:모서리/꼬리", "mouth:입", "can be:~될 수 있다", "example:예시", "🍎", "🍎"] },
-        { en: "If people are asked to bite down on a pencil lengthwise, taking care not to let the pencil touch their lips, they judge cartoons funnier than if they have been asked to frown.", ko: "만약 사람들이 연필이 입술에 닿지 않게 주의하며 연필을 길게 꽉 물라고(입을 미소 모양으로 만들게 됨) 요청받는다면, 그들은 찡그리라는 요청을 받았을 때보다 만화를 더 재미있다고 판단합니다.", voca: ["bite down:꽉 물다", "lengthwise:길게", "touch:닿다", "lips:입술", "judge:판단하다", "funnier:더 재미있는", "frown:찡그리다", "cartoons:만화", "taking care:주의하다", "🍎"] },
-        { en: "The primacy of the body is sometimes summarized in the phrase “I must be afraid, because I’m running.”", ko: "신체의 우선함은 때때로 '내가 도망가고 있기 때문에 나는 무서운 것이 틀림없다'라는 문구로 요약됩니다.", voca: ["primacy:우선함/탁월함", "summarized:요약된", "phrase:문구/구절", "afraid:무서운", "running:달리는 것/도망가는 것", "must be:~임에 틀림없다", "because:~때문에", "sometimes:때때로", "🍎", "🍎"] }
+        { 
+            en: `Whatever their differences, scientists and artists begin with the same question: can you and I see the same thing the same way? If so, how?`, 
+            ko: `그들의 차이점이 무엇이든 간에, 과학자와 예술가는 동일한 질문으로 시작합니다. "너와 내가 같은 것을 같은 방식으로 볼 수 있을까? 만약 그렇다면, 어떻게 가능할까?"`, 
+            voca: ["whatever:~이 무엇이든", "differences:차이점들", "scientists:과학자들", "artists:예술가들", "same question:동일한 질문", "same way:같은 방식", "if so:만약 그렇다면", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `The scientific thinker looks for features of the thing that can be stripped of subjectivity—ideally, those aspects that can be quantified and whose values will thus never change from one observer to the next.`, 
+            ko: `과학적 사고가는 주관성을 배제할 수 있는 대상의 특징, 이상적으로는 수량화될 수 있어 그 값이 한 관찰자에서 다음 관찰자로 바뀌지 않는 측면들을 찾습니다.`, 
+            voca: ["scientific thinker:과학적 사고가", "features:특징들", "stripped of:~을 배제한/벗겨낸", "subjectivity:주관성", "ideally:이상적으로", "quantified:수량화된", "observer:관찰자", "values:값/가치", "🍎", "🍎"] 
+        },
+        { 
+            en: `In this way, he arrives at a reality independent of all observers.`, 
+            ko: `이러한 방식으로, 그는 모든 관찰자로부터 독립적인 현실에 도달하게 됩니다.`, 
+            voca: ["in this way:이러한 방식으로", "arrives at:~에 도달하다", "reality:현실/실재", "independent of:~로부터 독립적인", "all observers:모든 관찰자들", "🍎", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `The artist, on the other hand, relies on the strength of her artistry to effect a marriage between her own subjectivity and that of her readers.`, 
+            ko: `반면에 예술가는 자신의 주관성과 독자의 주관성을 결합시키기 위해 자신의 예술성의 힘에 의존합니다.`, 
+            voca: ["on the other hand:반면에", "relies on:~에 의존하다", "strength:힘/강점", "artistry:예술성", "effect:이루어내다/초래하다", "marriage:결합/결혼", "subjectivity:주관성", "readers:독자들", "🍎", "🍎"] 
+        },
+        { 
+            en: `To a scientific thinker, this must sound like magical thinking: you’re saying you will imagine something so hard it’ll pop into someone else’s head exactly the way you envision it?`, 
+            ko: `과학적 사고가에게 이것은 마법적 사고처럼 들릴 것임에 틀림없습니다. "당신이 무언가를 아주 열심히 상상해서 그것이 당신이 그리는 그대로 다른 사람의 머릿속에 떠오르게 하겠다는 말인가요?"`, 
+            voca: ["sound like:~처럼 들리다", "magical thinking:마법적 사고", "imagine:상상하다", "pop into:~에 불쑥 나타나다", "head:머릿속/생각", "exactly:정확히", "envision:그리다/상상하다", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `The artist has sought the opposite of the scientist’s observer-independent reality.`, 
+            ko: `예술가는 과학자의 '관찰자 독립적 현실'과는 반대되는 것을 추구해 왔습니다.`, 
+            voca: ["sought:추구했다 (seek의 과거)", "opposite:반대", "observer-independent:관찰자 독립적인", "reality:현실", "scientist's:과학자의", "artist:예술가", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `She creates a reality dependent upon observers, indeed a reality in which human beings must participate in order for it to exist at all.`, 
+            ko: `그녀는 관찰자에게 의존하는 현실, 참으로 그것이 존재하기 위해 인간이 반드시 참여해야만 하는 현실을 창조합니다.`, 
+            voca: ["creates:창조하다", "dependent upon:~에 의존하는", "indeed:참으로/실로", "human beings:인간", "participate:참여하다", "in order for:~하기 위해서", "exist:존재하다", "at all:조금이라도/전혀", "🍎", "🍎"] 
+        }
     ];
 
     let currentMode = 'INTRO';
@@ -76,82 +106,75 @@
         area.innerHTML = '';
 
         if (currentMode === 'INTRO') {
-            header.innerText = "English Master #33";
+            header.innerText = "English Master";
             nav.classList.add('hidden');
             area.innerHTML = `
-                <div class="main-title-card"><h1>The Body Leads<br>the Mind</h1><p>2023년 6월 고1 모의고사 33번</p></div>
+                <div class="main-title-card"><h1>Realities in Science & Art</h1><p>관찰자 독립적 실재와 관찰자 의존적 실재의 대비</p></div>
                 
                 <div class="intro-summary">
-                    <p>• <b>📍 서론:</b> 타인의 바디 랭귀지는 우리의 신체에 영향을 주고, 이는 곧 우리가 그와 같은 감정을 느끼게 함.</p>
-                    <p>• <b>📍 본론:</b> 감정이 신체에서 발생한다는 이론에 따르면, 단순히 입꼬리를 올리는 것만으로도 기분이 개선될 수 있음.</p>
-                    <p>• <b>📍 결론:</b> 연필을 입에 물어 억지로 미소 모양을 만드는 것만으로도 세상이 더 즐겁게 느껴지듯, 신체의 움직임(도망감)이 감정(공포)보다 우선할 수 있음.</p>
+                    <p>• <b>📍 서론:</b> 과학자와 예술가는 "동일한 대상을 동일하게 볼 수 있는가"라는 같은 질문에서 출발함.</p>
+                    <p>• <b>📍 본론:</b> 과학자는 주관성을 배제하고 정량화하여 '관찰자 독립적 현실'을 탐구하는 반면, 예술가는 자신의 주관성과 독자의 주관성을 결합함.</p>
+                    <p>• <b>📍 결론:</b> 예술가는 과학자와 반대로 인간의 참여와 의식에 의존하여 존재하는 '관찰자 의존적 현실'을 창조함.</p>
                 </div>
                 <div class="intro-topic">
-                    <span class="topic-kor">주제: 신체적 반응(미소 등)이 감정 형성에 미치는 영향과 신체의 우선성</span>
-                    <span class="topic-eng">Topic: The influence of physical responses on emotion formation and the primacy of the body</span>
+                    <span class="topic-kor">주제: 과학의 관찰자 독립적 현실과 예술의 관찰자 의존적 현실의 차이</span>
+                    <span class="topic-eng">Topic: The contrast between observer-independent reality in science and observer-dependent reality in art</span>
                 </div>
-                <button class="btn-next" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
-                <button class="btn-next" style="margin-top:10px; background:#9C27B0;" onclick="startStep(3)">STEP 3: 영작 연습 시작 ▶</button>
+                <button class="btn-intro-step" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
+                <button class="btn-intro-step" style="background:#9C27B0;" onclick="startStep(3)">STEP 3: 전체 빈칸 연습 시작 ▶</button>
             `;
-        } else if (currentMode === 'STEP2' || currentMode === 'STEP3') {
+        } else {
             const stepNum = currentMode === 'STEP2' ? 2 : 3;
-            header.innerText = `STEP ${stepNum}. ${stepNum === 2 ? '문장 학습' : '영작 연습'} (${currentIdx + 1}/${fullData.length})`;
+            header.innerText = "STEP " + stepNum + " (" + (currentIdx + 1) + "/" + fullData.length + ")";
             nav.classList.remove('hidden');
             document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
             
             const item = fullData[currentIdx];
             if (currentMode === 'STEP2') {
-                area.innerHTML = `
-                    <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.ko}</div>
-                `;
+                area.innerHTML = `<div class="sentence-box" onclick="playTTS(\`${item.en}\`)">${item.en}</div><div class="voca-grid" id="voca-area"></div><button class="btn-check" onclick="toggleView('trans-area')">해석 확인</button><div id="trans-area" class="trans-content">${item.ko}</div>`;
                 fillVoca(item.voca, '🍎', "#FF3B30");
             } else {
-                area.innerHTML = `
-                    <div class="kor-box">${item.ko}</div>
-                    <div class="blank-area" id="blank-area"></div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.en}</div>
-                `;
+                area.innerHTML = `<div class="kor-box">${item.ko}</div><div class="blank-area" id="blank-area"></div><div class="voca-grid" id="voca-area"></div><button class="btn-check" onclick="toggleView('trans-area')">정답 확인</button><div id="trans-area" class="trans-content">${item.en}</div>`;
                 fillBlanks(item.en);
                 fillVoca(item.voca, '🍇', "#9C27B0");
             }
         }
     }
 
-    function fillVoca(vocaList, emoji, emojiColor) {
-        const container = document.getElementById('voca-area');
+    function fillVoca(vList, emo, col) {
+        const area = document.getElementById('voca-area');
         for (let i = 0; i < 10; i++) {
             const div = document.createElement('div');
             div.className = 'voca-item';
-            if (vocaList[i]) {
-                const [eng, kor] = vocaList[i].split(':');
-                div.innerText = eng;
-                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? kor : eng; };
+            if (vList[i] && vList[i].includes(':')) {
+                const [en, ko] = vList[i].split(':');
+                div.innerText = en;
+                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? ko : en; };
             } else {
-                div.innerText = emoji; div.style.color = emojiColor; div.style.cursor = "default";
+                div.innerText = emo; div.style.color = col; div.style.cursor = "default";
             }
-            container.appendChild(div);
+            area.appendChild(div);
         }
     }
 
-    function fillBlanks(sentence) {
-        const container = document.getElementById('blank-area');
-        sentence.split(' ').forEach(word => {
+    function fillBlanks(s) {
+        const area = document.getElementById('blank-area');
+        s.split(' ').forEach(w => {
             const span = document.createElement('span');
-            span.className = 'word-blank'; span.innerText = word;
-            span.onclick = function() { this.classList.add('revealed'); playTTS(word.replace(/[.,'"]/g, "")); };
-            container.appendChild(span);
+            span.className = 'word-blank'; 
+            span.innerText = w; 
+            span.onclick = function() { 
+                this.classList.add('revealed'); 
+                playTTS(w.replace(/[.,\'\"“”;:()?\-]/g, "")); 
+            }; 
+            area.appendChild(span);
         });
     }
 
-    function startStep(step) { currentMode = 'STEP' + step; currentIdx = 0; render(); }
+    function startStep(s) { currentMode = 'STEP' + s; currentIdx = 0; render(); }
     function nextSentence() { if (currentIdx < fullData.length - 1) { currentIdx++; render(); } else { currentMode = 'INTRO'; render(); } }
     function prevSentence() { if (currentIdx > 0) { currentIdx--; render(); } else { currentMode = 'INTRO'; render(); } }
-    function playTTS(text) { synth.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.9; synth.speak(utterance); }
+    function playTTS(t) { synth.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; synth.speak(u); }
     function toggleView(id) { const el = document.getElementById(id); el.style.display = (el.style.display === 'block') ? 'none' : 'block'; }
     window.onload = render;
 </script>

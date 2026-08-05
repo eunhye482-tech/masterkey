@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>English Master #29 - 23년 6월 고1 모의고사</title>
+    <title>English Master - Motivation in The Wizard of Oz</title>
     <style>
         :root { 
             --lavender-light: #F3E5F5; 
@@ -18,12 +18,11 @@
         #display-area { flex: 1; padding: 20px; display: flex; flex-direction: column; }
         
         .hidden { display: none !important; }
-        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
-        .btn-prev { background: #EDF2F7; color: #718096; padding: 16px; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; width: 30%; margin-right: 10px; }
+        
+        .btn-intro-step { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
 
-        /* STEP 1: 인트로 */
         .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; }
-        .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; }
+        .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; color: #444; }
         .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; text-align: center; }
         .topic-kor { font-weight: bold; color: #D81B60; display: block; margin-bottom: 5px; }
         .topic-eng { font-size: 0.85rem; color: #888; font-style: italic; }
@@ -32,21 +31,24 @@
         .kor-box { background: #FFF5F7; padding: 20px; border-radius: 20px; font-size: 0.95rem; font-weight: 600; color: #D81B60; margin-bottom: 15px; border: 2px solid #F8BBD0; text-align: center; line-height: 1.6; }
         
         .voca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
-        .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+        .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #333; }
         .voca-item.revealed { background: var(--purple-main); color: white; }
         
-        .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; }
+        .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; line-height: 2.3; }
         .word-blank { border-bottom: 2px solid var(--purple-main); min-width: 35px; text-align: center; font-size: 1rem; color: transparent; cursor: pointer; padding: 0 2px; }
-        .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; }
+        .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; background: #EDE7F6; border-radius: 4px; }
 
-        .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; }
-        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; }
-        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; }
+        .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; color: #555; }
+        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; color: #444; }
+        
+        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; gap: 10px; align-items: center; }
+        .btn-prev { background: #EDF2F7; color: #718096; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; height: 55px; flex: 1; display: flex; align-items: center; justify-content: center; }
+        .btn-next { background: var(--purple-main); color: white; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; height: 55px; flex: 1.5; display: flex; align-items: center; justify-content: center; margin-top: 0; }
     </style>
 </head>
 <body>
 <div class="phone-container">
-    <div class="header" id="header-title">English Master #29</div>
+    <div class="header" id="header-title">English Master</div>
     <div id="display-area"></div>
     <div id="nav-area" class="nav-btns-fixed hidden">
         <button class="btn-prev" onclick="prevSentence()">PREV</button>
@@ -56,13 +58,46 @@
 
 <script>
     const fullData = [
-        { en: "Although praise is one of the most powerful tools available for improving young children’s behavior, it is equally powerful for improving your child’s self-esteem.", ko: "칭찬은 어린 아이들의 행동을 개선하는 데 사용할 수 있는 가장 강력한 도구 중 하나이지만, 아이의 자존감을 향상시키는 데도 똑같이 강력합니다.", voca: ["praise:칭찬", "powerful tools:강력한 도구", "available:사용 가능한", "improving:개선하는/향상시키는", "self-esteem:자존감", "young children:어린 아이들", "behavior:행동", "equally:똑같이", "Although:비록 ~이지만", "🍎"] },
-        { en: "Preschoolers believe what their parents tell them in a very profound way.", ko: "미취학 아동들은 부모가 자신에게 하는 말을 매우 깊이 있는 방식으로 믿습니다.", voca: ["Preschoolers:미취학 아동", "believe:믿다", "parents:부모", "profound:깊은/심오한", "way:방식", "tell:말하다", "what:~하는 것", "very:매우", "🍎", "🍎"] },
-        { en: "They do not yet have the cognitive sophistication to reason analytically and reject false information.", ko: "그들은 분석적으로 추론하고 잘못된 정보를 거부할 수 있는 인지적 정교함을 아직 가지고 있지 않습니다.", voca: ["cognitive:인지적인", "sophistication:정교함", "reason:추론하다", "analytically:분석적으로", "reject:거부하다", "false:잘못된/거짓의", "information:정보", "yet:아직", "🍎", "🍎"] },
-        { en: "If a preschool boy consistently hears from his mother that he is smart and a good helper, he is likely to incorporate that information into his self-image.", ko: "만약 미취학 소년이 어머니로부터 자신이 영리하고 잘 도와주는 사람이라는 말을 지속적으로 듣는다면, 그는 그 정보를 자신의 자아상에 통합시킬 가능성이 높습니다.", voca: ["consistently:지속적으로", "smart:영리한", "good helper:잘 도와주는 사람", "incorporate:통합시키다/포함하다", "self-image:자아상", "likely to:~할 가능성이 높은", "mother:어머니", "information:정보", "into:~로", "🍎"] },
-        { en: "Thinking of himself as a boy who is smart and knows how to do things is likely to make him endure longer in problem-solving efforts.", ko: "자신을 영리하고 일을 어떻게 하는지 아는 소년으로 생각하는 것은 그가 문제 해결 노력에서 더 오래 견디게 할 가능성이 높습니다.", voca: ["Thinking of:~라고 생각하는 것", "endure:견디다/인내하다", "problem-solving:문제 해결", "efforts:노력", "knows how to:~하는 법을 알다", "smart:영리한", "longer:더 오래", "🍎", "🍎", "🍎"] },
-        { en: "And it will increase his confidence in trying new and difficult tasks.", ko: "그리고 그것은 새롭고 어려운 과업을 시도하는 데 있어 그의 자신감을 높여줄 것입니다.", voca: ["increase:높이다/증가시키다", "confidence:자신감", "trying:시도하는 것", "difficult:어려운", "tasks:과업/일", "new:새로운", "🍎", "🍎", "🍎", "🍎"] },
-        { en: "Similarly, thinking of himself as the kind of boy who is a good helper will make him more likely to volunteer to help with tasks at home and at preschool.", ko: "마찬가지로, 자신을 잘 도와주는 종류의 소년으로 생각하는 것은 그가 집과 유치원에서 일을 돕겠다고 자원할 가능성을 더 높게 만들 것입니다.", voca: ["Similarly:마찬가지로", "volunteer:자원하다", "help with:~을 돕다", "kind:종류", "more likely:가능성이 더 높은", "tasks:일/과업", "home:집", "preschool:유치원", "🍎", "🍎"] }
+        { 
+            en: `Consider The Wizard of Oz as a psychological study of motivation.`, 
+            ko: `'오즈의 마법사'를 동기에 관한 심리학적 연구로 생각해 보십시오.`, 
+            voca: ["consider:고려하다/생각하다", "psychological:심리학적인", "study:연구", "motivation:동기 (부여)", "🍎", "🍎", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `Dorothy and her three friends work hard to get to the Emerald City, overcoming barriers, persisting against all adversaries.`, 
+            ko: `도로시와 그녀의 세 친구는 장해물을 극복하고 모든 적에 맞서 인내하며 에메랄드 시티에 다다르기 위해 열심히 노력합니다.`, 
+            voca: ["overcoming:극복하는", "barriers:장해물/장벽", "persisting:인내하는/지속하는", "adversaries:적/상대", "work hard:열심히 노력하다", "🍎", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `They do so because they expect the Wizard to give them what they are missing.`, 
+            ko: `그들이 그렇게 하는 이유는 마법사가 자신들에게 부족한 것을 줄 것이라고 기대하기 때문입니다.`, 
+            voca: ["expect:기대하다", "give:주다", "missing:부족한/놓친", "do so:그렇게 하다", "🍎", "🍎", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `Instead, the wonderful (and wise) Wizard makes them aware that they, not he, always had the power to fulfill their wishes.`, 
+            ko: `대신에, 훌륭하고 (지혜로운) 마법사는 그가 아니라 그들 스스로가 자신의 소원을 성취할 힘을 항상 가지고 있었음을 그들에게 깨닫게 해 줍니다.`, 
+            voca: ["instead:대신에", "wise:지혜로운", "aware:알고 있는/깨달은", "power:힘/능력", "fulfill:성취하다/실현하다", "wishes:소원들", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `For Dorothy, home is not a place but a feeling of security, of comfort with people she loves; it is wherever her heart is.`, 
+            ko: `도로시에게 집은 장소가 아니라 안도감, 즉 그녀가 사랑하는 사람들과 함께하는 편안함이며, 그것은 그녀의 마음이 머무는 곳 어디에나 있습니다.`, 
+            voca: ["not A but B:A가 아니라 B", "feeling:느낌/감정", "security:안도감/보안", "comfort:편안함", "wherever:~하는 곳 어디나", "heart:마음/심장", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `The courage the Lion wants, the intelligence the Scarecrow longs for, and the emotions the Tin Man dreams of are attributes they already possess.`, 
+            ko: `사자가 원하는 용기, 허수아비가 열망하는 지능, 양철 나무꾼이 꿈꾸는 감정은 그들이 이미 소유하고 있는 속성입니다.`, 
+            voca: ["courage:용기", "intelligence:지능", "longs for:열망하다", "emotions:감정들", "attributes:자질/속성", "possess:소유하다", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `They need to think about these attributes not as internal conditions but as positive ways in which they are already relating to others.`, 
+            ko: `그들은 이러한 자질들을 내적 조건이 아니라, 자신들이 이미 다른 이들과 관계를 맺고 있는 긍정적인 방식으로 생각할 필요가 있습니다.`, 
+            voca: ["internal:내적인", "conditions:조건들", "positive:긍정적인", "ways:방식들", "relating to:~와 관계를 맺다", "others:타인들", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `After all, didn’t they demonstrate those qualities on the journey to Oz, a journey motivated by little more than an expectation, an idea about the future likelihood of getting something they wanted?`, 
+            ko: `결국, 그들은 원하는 것을 얻게 될 미래의 가능성에 대한 생각인 '기대'에 지나지 않는 것에 의해 동기 부여된 여정인, 오즈로 가는 여정에서 그러한 자질들을 보여 주지 않았습니까?`, 
+            voca: ["after all:결국/어쨌든", "demonstrate:보여주다/증명하다", "qualities:자질들", "motivated:동기 부여된", "little more than:~에 지나지 않는", "expectation:기대", "likelihood:가능성", "journey:여정", "🍎", "🍎"] 
+        }
     ];
 
     let currentMode = 'INTRO';
@@ -76,82 +111,75 @@
         area.innerHTML = '';
 
         if (currentMode === 'INTRO') {
-            header.innerText = "English Master #29";
+            header.innerText = "English Master";
             nav.classList.add('hidden');
             area.innerHTML = `
-                <div class="main-title-card"><h1>Praise and<br>Self-Image</h1><p>2023년 6월 고1 모의고사 29번</p></div>
+                <div class="main-title-card"><h1>Psychology of Motivation &<br>The Wizard of Oz</h1><p>내재적 역량의 자각과 기대를 통한 동기 부여</p></div>
                 
                 <div class="intro-summary">
-                    <p>• <b>📍 서론:</b> 칭찬은 아이의 행동 교정뿐만 아니라 자존감 형성에 매우 강력한 도구임.</p>
-                    <p>• <b>📍 본론:</b> 미취학 아동은 인지 능력이 발달 중이라 부모의 말을 비판 없이 그대로 수용함. 긍정적인 말을 듣고 자란 아이는 이를 자신의 '자아상'으로 통합함.</p>
-                    <p>• <b>📍 결론:</b> 스스로를 유능하다고 믿는 아이는 어려운 문제 앞에서 더 오래 인내하고, 자신감 있게 새로운 도전에 임하며 자발적으로 남을 도움.</p>
+                    <p>• <b>📍 서론:</b> '오즈의 마법사'는 인물들이 결핍을 채우기 위해 여정을 떠나는 동기 심리학의 관점으로 해석될 수 있음.</p>
+                    <p>• <b>📍 본론:</b> 마법사는 외적 보상을 주는 대신, 인물들이 이미 필요한 자질(용기, 지능, 감정, 집의 의미)을 보유하고 있음을 깨닫게 함.</p>
+                    <p>• <b>📍 결론:</b> 여정 속에서 발휘된 그들의 자질은 '원하는 것을 얻을 수 있다는 미래의 기대'가 가져다준 내재적 역량의 실현이었음.</p>
                 </div>
                 <div class="intro-topic">
-                    <span class="topic-kor">주제: 미취학 아동의 자아상 형성과 자존감 향상에 미치는 부모 칭찬의 영향</span>
-                    <span class="topic-eng">Topic: The impact of parental praise on the formation of self-image and self-esteem in preschoolers</span>
+                    <span class="topic-kor">주제: 내면의 역량을 자각하게 하는 기대의 힘과 동기 부여 과정</span>
+                    <span class="topic-eng">Topic: Self-awareness of inherent qualities and the role of expectation in human motivation</span>
                 </div>
-                <button class="btn-next" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
-                <button class="btn-next" style="margin-top:10px; background:#9C27B0;" onclick="startStep(3)">STEP 3: 영작 연습 시작 ▶</button>
+                <button class="btn-intro-step" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
+                <button class="btn-intro-step" style="background:#9C27B0;" onclick="startStep(3)">STEP 3: 전체 빈칸 연습 시작 ▶</button>
             `;
-        } else if (currentMode === 'STEP2' || currentMode === 'STEP3') {
+        } else {
             const stepNum = currentMode === 'STEP2' ? 2 : 3;
-            header.innerText = `STEP ${stepNum}. ${stepNum === 2 ? '문장 학습' : '영작 연습'} (${currentIdx + 1}/${fullData.length})`;
+            header.innerText = "STEP " + stepNum + " (" + (currentIdx + 1) + "/" + fullData.length + ")";
             nav.classList.remove('hidden');
             document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
             
             const item = fullData[currentIdx];
             if (currentMode === 'STEP2') {
-                area.innerHTML = `
-                    <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.ko}</div>
-                `;
+                area.innerHTML = `<div class="sentence-box" onclick="playTTS(\`${item.en}\`)">${item.en}</div><div class="voca-grid" id="voca-area"></div><button class="btn-check" onclick="toggleView('trans-area')">해석 확인</button><div id="trans-area" class="trans-content">${item.ko}</div>`;
                 fillVoca(item.voca, '🍎', "#FF3B30");
             } else {
-                area.innerHTML = `
-                    <div class="kor-box">${item.ko}</div>
-                    <div class="blank-area" id="blank-area"></div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.en}</div>
-                `;
+                area.innerHTML = `<div class="kor-box">${item.ko}</div><div class="blank-area" id="blank-area"></div><div class="voca-grid" id="voca-area"></div><button class="btn-check" onclick="toggleView('trans-area')">정답 확인</button><div id="trans-area" class="trans-content">${item.en}</div>`;
                 fillBlanks(item.en);
                 fillVoca(item.voca, '🍇', "#9C27B0");
             }
         }
     }
 
-    function fillVoca(vocaList, emoji, emojiColor) {
-        const container = document.getElementById('voca-area');
+    function fillVoca(vList, emo, col) {
+        const area = document.getElementById('voca-area');
         for (let i = 0; i < 10; i++) {
             const div = document.createElement('div');
             div.className = 'voca-item';
-            if (vocaList[i]) {
-                const [eng, kor] = vocaList[i].split(':');
-                div.innerText = eng;
-                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? kor : eng; };
+            if (vList[i] && vList[i].includes(':')) {
+                const [en, ko] = vList[i].split(':');
+                div.innerText = en;
+                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? ko : en; };
             } else {
-                div.innerText = emoji; div.style.color = emojiColor; div.style.cursor = "default";
+                div.innerText = emo; div.style.color = col; div.style.cursor = "default";
             }
-            container.appendChild(div);
+            area.appendChild(div);
         }
     }
 
-    function fillBlanks(sentence) {
-        const container = document.getElementById('blank-area');
-        sentence.split(' ').forEach(word => {
+    function fillBlanks(s) {
+        const area = document.getElementById('blank-area');
+        s.split(' ').forEach(w => {
             const span = document.createElement('span');
-            span.className = 'word-blank'; span.innerText = word;
-            span.onclick = function() { this.classList.add('revealed'); playTTS(word.replace(/[.,'"]/g, "")); };
-            container.appendChild(span);
+            span.className = 'word-blank'; 
+            span.innerText = w; 
+            span.onclick = function() { 
+                this.classList.add('revealed'); 
+                playTTS(w.replace(/[.,\'\"“”;:()?\-]/g, "")); 
+            }; 
+            area.appendChild(span);
         });
     }
 
-    function startStep(step) { currentMode = 'STEP' + step; currentIdx = 0; render(); }
+    function startStep(s) { currentMode = 'STEP' + s; currentIdx = 0; render(); }
     function nextSentence() { if (currentIdx < fullData.length - 1) { currentIdx++; render(); } else { currentMode = 'INTRO'; render(); } }
     function prevSentence() { if (currentIdx > 0) { currentIdx--; render(); } else { currentMode = 'INTRO'; render(); } }
-    function playTTS(text) { synth.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.9; synth.speak(utterance); }
+    function playTTS(t) { synth.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; synth.speak(u); }
     function toggleView(id) { const el = document.getElementById(id); el.style.display = (el.style.display === 'block') ? 'none' : 'block'; }
     window.onload = render;
 </script>

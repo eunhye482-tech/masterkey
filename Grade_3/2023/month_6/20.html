@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>English Master #20 - 23년 6월 고1 모의고사</title>
+    <title>English Master - Cross-Domain Creativity</title>
     <style>
         :root { 
             --lavender-light: #F3E5F5; 
@@ -18,12 +18,11 @@
         #display-area { flex: 1; padding: 20px; display: flex; flex-direction: column; }
         
         .hidden { display: none !important; }
-        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
-        .btn-prev { background: #EDF2F7; color: #718096; padding: 16px; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; width: 30%; margin-right: 10px; }
+        
+        .btn-intro-step { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
 
-        /* STEP 1: 인트로 */
         .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; }
-        .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; }
+        .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; color: #444; }
         .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; text-align: center; }
         .topic-kor { font-weight: bold; color: #D81B60; display: block; margin-bottom: 5px; }
         .topic-eng { font-size: 0.85rem; color: #888; font-style: italic; }
@@ -32,21 +31,24 @@
         .kor-box { background: #FFF5F7; padding: 20px; border-radius: 20px; font-size: 0.95rem; font-weight: 600; color: #D81B60; margin-bottom: 15px; border: 2px solid #F8BBD0; text-align: center; line-height: 1.6; }
         
         .voca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
-        .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+        .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #333; }
         .voca-item.revealed { background: var(--purple-main); color: white; }
         
-        .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; }
+        .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; line-height: 2.3; }
         .word-blank { border-bottom: 2px solid var(--purple-main); min-width: 35px; text-align: center; font-size: 1rem; color: transparent; cursor: pointer; padding: 0 2px; }
-        .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; }
+        .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; background: #EDE7F6; border-radius: 4px; }
 
-        .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; }
-        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; }
-        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; }
+        .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; color: #555; }
+        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; color: #444; }
+        
+        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; gap: 10px; align-items: center; }
+        .btn-prev { background: #EDF2F7; color: #718096; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; height: 55px; flex: 1; display: flex; align-items: center; justify-content: center; }
+        .btn-next { background: var(--purple-main); color: white; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; height: 55px; flex: 1.5; display: flex; align-items: center; justify-content: center; margin-top: 0; }
     </style>
 </head>
 <body>
 <div class="phone-container">
-    <div class="header" id="header-title">English Master #20</div>
+    <div class="header" id="header-title">English Master</div>
     <div id="display-area"></div>
     <div id="nav-area" class="nav-btns-fixed hidden">
         <button class="btn-prev" onclick="prevSentence()">PREV</button>
@@ -56,14 +58,31 @@
 
 <script>
     const fullData = [
-        { en: "Research shows that people who work have two calendars: one for work and one for their personal lives.", ko: "연구에 따르면 일하는 사람들은 두 개의 달력을 가지고 있는데, 하나는 업무용이고 하나는 개인용입니다.", voca: ["Research:연구", "calendars:달력", "personal lives:개인적인 삶", "shows:보여준다/나타낸다", "work:일하다", "have:가지다", "two:둘", "one:하나", "for:~을 위한", "🍎"] },
-        { en: "Although it may seem sensible, having two separate calendars for work and personal life can lead to distractions.", ko: "비록 그것이 합리적으로 보일지 모르지만, 업무와 개인적인 삶을 위해 두 개의 별도 달력을 갖는 것은 주의를 산만하게 할 수 있습니다.", voca: ["sensible:합리적인/현명한", "separate:별도의/분리된", "distractions:주의 산만", "lead to:~으로 이어지다", "Although:비록 ~이지만", "seem:~처럼 보이다", "having:가지는 것", "can:할 수 있다", "🍎", "🍎"] },
-        { en: "To check if something is missing, you will find yourself checking your to-do lists multiple times.", ko: "무언가 빠졌는지 확인하기 위해, 여러분은 자신의 할 일 목록을 여러 번 확인하고 있는 자신을 발견하게 될 것입니다.", voca: ["missing:빠진/누락된", "to-do lists:할 일 목록", "multiple times:여러 번", "check:확인하다", "find yourself:~하고 있는 자신을 발견하다", "something:무언가", "if:~인지 아닌지", "🍎", "🍎", "🍎"] },
-        { en: "Instead, organize all of your tasks in one place.", ko: "대신에, 여러분의 모든 과업을 한곳에 정리하세요.", voca: ["Instead:대신에", "organize:정리하다/조직하다", "tasks:과업/일", "one place:한곳", "all:모든", "your:당신의", "🍎", "🍎", "🍎", "🍎"] },
-        { en: "It doesn’t matter if you use digital or paper media.", ko: "여러분이 디지털 매체를 사용하든 종이 매체를 사용하든 상관없습니다.", voca: ["doesn’t matter:상관없다", "media:매체", "digital:디지털", "paper:종이", "use:사용하다", "if:~인지", "or:또는", "🍎", "🍎", "🍎"] },
-        { en: "It’s okay to keep your professional and personal tasks in one place.", ko: "여러분의 전문적인 과업과 개인적인 과업을 한곳에 두는 것이 좋습니다.", voca: ["professional:전문적인/업무의", "personal:개인적인", "tasks:과업", "keep:유지하다/두다", "one place:한곳", "It’s okay:괜찮다/좋다", "🍎", "🍎", "🍎", "🍎"] },
-        { en: "This will give you a good idea of how time is divided between work and home.", ko: "이것은 일과 가정 사이에 시간이 어떻게 나뉘는지에 대해 잘 알게 해 줄 것입니다.", voca: ["divided:나뉘어진", "between:~ 사이에", "good idea:잘 아는 것/좋은 생각", "work:일", "home:가정", "give:주다", "how:어떻게", "time:시간", "🍎", "🍎"] },
-        { en: "This will allow you to make informed decisions about which tasks are most important.", ko: "이것은 어떤 과업이 가장 중요한지에 대해 여러분이 정보에 입각한 결정을 내리게 해 줄 것입니다.", voca: ["informed decisions:정보에 입각한 결정", "important:중요한", "allow:허용하다/하게 하다", "tasks:과업", "which:어떤", "most:가장", "about:~에 대해", "🍎", "🍎", "🍎"] }
+        { 
+            en: `Certain hindrances to multifaceted creative activity may lie in premature specialization, i.e., having to choose the direction of education or to focus on developing one ability too early in life.`, 
+            ko: `다방면의 창의적 활동에 대한 특정 장애 요소는 조기 전문화, 즉 인생의 너무 이른 시기에 교육의 방향을 선택해야 하거나 한 가지 능력을 개발하는 데 집중해야 하는 것에 있을 수 있습니다.`, 
+            voca: ["hindrance:장애(물)", "multifaceted:다방면의", "creative activity:창의적 활동", "lie in:~에 있다", "premature:조기의/성급한", "specialization:전문화", "direction:방향", "ability:능력", "🍎", "🍎"] 
+        },
+        { 
+            en: `However, development of creative ability in one domain may enhance effectiveness in other domains that require similar skills, and flexible switching between generality and specificity is helpful to productivity in many domains.`, 
+            ko: `그러나 한 영역에서의 창의적 능력 개발은 유사한 기술을 요구하는 다른 영역에서의 효과를 향상시킬 수 있으며, 보편성과 전문성 사이의 유연한 전환은 많은 영역에서의 생산성에 도움이 됩니다.`, 
+            voca: ["domain:영역", "enhance:향상시키다", "effectiveness:효과성", "similar skills:유사한 기술", "flexible:유연한", "switching:전환", "generality:보편성", "specificity:전문성/특수성", "productivity:생산성", "🍎"] 
+        },
+        { 
+            en: `Excessive specificity may result in information from outside the domain being underestimated and unavailable, which leads to fixedness of thinking, whereas excessive generality causes chaos, vagueness, and shallowness.`, 
+            ko: `지나친 전문성은 영역 외부의 정보가 저평가되고 이용 불가능해지는 결과를 초래하여 사고의 고착으로 이어지는 반면, 지나친 보편성은 혼란, 모호함, 피상성을 유발합니다.`, 
+            voca: ["excessive:지나친", "result in:~결과를 초래하다", "underestimated:저평가된", "unavailable:이용 불가능한", "fixedness:고착/고정성", "whereas:~인 반면에", "causes:유발하다", "chaos:혼란", "vagueness:모호함", "shallowness:피상성"] 
+        },
+        { 
+            en: `Both tendencies pose a threat to the transfer of knowledge and skills between domains.`, 
+            ko: `두 가지 경향 모두 영역 간 지식과 기술의 전이에 위협이 됩니다.`, 
+            voca: ["tendency:경향", "pose a threat:위협을 가하다", "transfer:전이/이동", "knowledge:지식", "skills:기술", "between domains:영역 간의", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `What should therefore be optimal for the development of cross-domain creativity is support for young people in taking up creative challenges in a specific domain and coupling it with encouragement to apply knowledge and skills in, as well as from, other domains, disciplines, and tasks.`, 
+            ko: `따라서 상호 영역 간 창의성 개발을 위한 최선의 방법은 젊은이들이 특정 영역에서 창의적인 도전을 시도하도록 지원하는 동시에 다른 영역, 학문, 과제에 지식과 기술을 적용하고 활용하도록 장려하는 것입니다.`, 
+            voca: ["optimal:최선의/최적의", "cross-domain:상호 영역 간의", "creativity:창의성", "taking up:시도하다/맡다", "coupling A with B:A와 B를 결합하다", "encouragement:격려/장려", "apply:적용하다", "discipline:학문 분야", "tasks:과제들", "🍎"] 
+        }
     ];
 
     let currentMode = 'INTRO';
@@ -77,82 +96,75 @@
         area.innerHTML = '';
 
         if (currentMode === 'INTRO') {
-            header.innerText = "English Master #20";
+            header.innerText = "English Master";
             nav.classList.add('hidden');
             area.innerHTML = `
-                <div class="main-title-card"><h1>One Place for<br>All Tasks</h1><p>2023년 6월 고1 모의고사 20번</p></div>
+                <div class="main-title-card"><h1>Cross-Domain<br>Creativity</h1><p>조기 전문화 극복과 상호 영역 간 창의성 개발</p></div>
                 
                 <div class="intro-summary">
-                    <p>• <b>📍 서론:</b> 많은 직장인이 업무용과 개인용 달력을 따로 쓰지만, 이는 주의력을 분산시키는 원인이 됨.</p>
-                    <p>• <b>📍 본론:</b> 달력이 분리되어 있으면 일정을 놓치지 않으려 반복적으로 확인해야 하는 번거로움이 생기므로, 매체에 상관없이 한곳에 모으는 것이 필요함.</p>
-                    <p>• <b>📍 결론:</b> 통합된 달력을 통해 시간 배분을 한눈에 파악하고, 우선순위에 따른 더 나은 의사결정을 내릴 수 있음.</p>
+                    <p>• <b>📍 서론:</b> 이른 시기의 과도한 전문화(premature specialization)는 다방면의 창의적 활동을 저해하는 장애물이 될 수 있음.</p>
+                    <p>• <b>📍 본론:</b> 한 영역의 창의성은 유사 영역으로 확장될 수 있으나, 과도한 전문성은 사고의 고착(fixedness)을, 과도한 보편성은 혼란과 피상성을 초래하여 영역 간 지식 전이를 방해함.</p>
+                    <p>• <b>📍 결론:</b> 특정 영역의 심화된 도전과 다른 영역의 지식·기술을 융합·적용할 수 있도록 결합 지원하는 것이 상호 영역 간 창의성(cross-domain creativity) 개발의 최선의 길임.</p>
                 </div>
                 <div class="intro-topic">
-                    <span class="topic-kor">주제: 효율적인 시간 관리를 위해 업무와 개인 업무를 한곳에 통합하여 정리하라</span>
-                    <span class="topic-eng">Topic: Integrate and organize both work and personal tasks in one place for effective time management</span>
+                    <span class="topic-kor">주제: 특정 영역의 전문성과 타 영역 지식의 결합을 통한 상호 영역 간 창의성 개발</span>
+                    <span class="topic-eng">Topic: Developing cross-domain creativity by coupling specific domain challenges with interdisciplinary application</span>
                 </div>
-                <button class="btn-next" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
-                <button class="btn-next" style="margin-top:10px; background:#9C27B0;" onclick="startStep(3)">STEP 3: 영작 연습 시작 ▶</button>
+                <button class="btn-intro-step" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
+                <button class="btn-intro-step" style="background:#9C27B0;" onclick="startStep(3)">STEP 3: 전체 빈칸 연습 시작 ▶</button>
             `;
-        } else if (currentMode === 'STEP2' || currentMode === 'STEP3') {
+        } else {
             const stepNum = currentMode === 'STEP2' ? 2 : 3;
-            header.innerText = `STEP ${stepNum}. ${stepNum === 2 ? '문장 학습' : '영작 연습'} (${currentIdx + 1}/${fullData.length})`;
+            header.innerText = "STEP " + stepNum + " (" + (currentIdx + 1) + "/" + fullData.length + ")";
             nav.classList.remove('hidden');
             document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
             
             const item = fullData[currentIdx];
             if (currentMode === 'STEP2') {
-                area.innerHTML = `
-                    <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.ko}</div>
-                `;
+                area.innerHTML = `<div class="sentence-box" onclick="playTTS(\`${item.en}\`)">${item.en}</div><div class="voca-grid" id="voca-area"></div><button class="btn-check" onclick="toggleView('trans-area')">해석 확인</button><div id="trans-area" class="trans-content">${item.ko}</div>`;
                 fillVoca(item.voca, '🍎', "#FF3B30");
             } else {
-                area.innerHTML = `
-                    <div class="kor-box">${item.ko}</div>
-                    <div class="blank-area" id="blank-area"></div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.en}</div>
-                `;
+                area.innerHTML = `<div class="kor-box">${item.ko}</div><div class="blank-area" id="blank-area"></div><div class="voca-grid" id="voca-area"></div><button class="btn-check" onclick="toggleView('trans-area')">정답 확인</button><div id="trans-area" class="trans-content">${item.en}</div>`;
                 fillBlanks(item.en);
                 fillVoca(item.voca, '🍇', "#9C27B0");
             }
         }
     }
 
-    function fillVoca(vocaList, emoji, emojiColor) {
-        const container = document.getElementById('voca-area');
+    function fillVoca(vList, emo, col) {
+        const area = document.getElementById('voca-area');
         for (let i = 0; i < 10; i++) {
             const div = document.createElement('div');
             div.className = 'voca-item';
-            if (vocaList[i]) {
-                const [eng, kor] = vocaList[i].split(':');
-                div.innerText = eng;
-                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? kor : eng; };
+            if (vList[i] && vList[i].includes(':')) {
+                const [en, ko] = vList[i].split(':');
+                div.innerText = en;
+                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? ko : en; };
             } else {
-                div.innerText = emoji; div.style.color = emojiColor; div.style.cursor = "default";
+                div.innerText = emo; div.style.color = col; div.style.cursor = "default";
             }
-            container.appendChild(div);
+            area.appendChild(div);
         }
     }
 
-    function fillBlanks(sentence) {
-        const container = document.getElementById('blank-area');
-        sentence.split(' ').forEach(word => {
+    function fillBlanks(s) {
+        const area = document.getElementById('blank-area');
+        s.split(' ').forEach(w => {
             const span = document.createElement('span');
-            span.className = 'word-blank'; span.innerText = word;
-            span.onclick = function() { this.classList.add('revealed'); playTTS(word.replace(/[.,'"]/g, "")); };
-            container.appendChild(span);
+            span.className = 'word-blank'; 
+            span.innerText = w; 
+            span.onclick = function() { 
+                this.classList.add('revealed'); 
+                playTTS(w.replace(/[.,\'\"“”;:()?\-]/g, "")); 
+            }; 
+            area.appendChild(span);
         });
     }
 
-    function startStep(step) { currentMode = 'STEP' + step; currentIdx = 0; render(); }
+    function startStep(s) { currentMode = 'STEP' + s; currentIdx = 0; render(); }
     function nextSentence() { if (currentIdx < fullData.length - 1) { currentIdx++; render(); } else { currentMode = 'INTRO'; render(); } }
     function prevSentence() { if (currentIdx > 0) { currentIdx--; render(); } else { currentMode = 'INTRO'; render(); } }
-    function playTTS(text) { synth.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.9; synth.speak(utterance); }
+    function playTTS(t) { synth.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; synth.speak(u); }
     function toggleView(id) { const el = document.getElementById(id); el.style.display = (el.style.display === 'block') ? 'none' : 'block'; }
     window.onload = render;
 </script>

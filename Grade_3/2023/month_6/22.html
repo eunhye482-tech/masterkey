@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>English Master #22 - 23년 6월 고1 모의고사</title>
+    <title>English Master - Internet Paranoia and Digital Defense</title>
     <style>
         :root { 
             --lavender-light: #F3E5F5; 
@@ -18,12 +18,11 @@
         #display-area { flex: 1; padding: 20px; display: flex; flex-direction: column; }
         
         .hidden { display: none !important; }
-        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
-        .btn-prev { background: #EDF2F7; color: #718096; padding: 16px; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; width: 30%; margin-right: 10px; }
+        
+        .btn-intro-step { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
 
-        /* STEP 1: 인트로 */
         .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; }
-        .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; }
+        .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; color: #444; }
         .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; text-align: center; }
         .topic-kor { font-weight: bold; color: #D81B60; display: block; margin-bottom: 5px; }
         .topic-eng { font-size: 0.85rem; color: #888; font-style: italic; }
@@ -32,21 +31,24 @@
         .kor-box { background: #FFF5F7; padding: 20px; border-radius: 20px; font-size: 0.95rem; font-weight: 600; color: #D81B60; margin-bottom: 15px; border: 2px solid #F8BBD0; text-align: center; line-height: 1.6; }
         
         .voca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
-        .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+        .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #333; }
         .voca-item.revealed { background: var(--purple-main); color: white; }
         
-        .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; }
+        .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; line-height: 2.3; }
         .word-blank { border-bottom: 2px solid var(--purple-main); min-width: 35px; text-align: center; font-size: 1rem; color: transparent; cursor: pointer; padding: 0 2px; }
-        .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; }
+        .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; background: #EDE7F6; border-radius: 4px; }
 
-        .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; }
-        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; }
-        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; }
+        .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; color: #555; }
+        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; color: #444; }
+        
+        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; gap: 10px; align-items: center; }
+        .btn-prev { background: #EDF2F7; color: #718096; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; height: 55px; flex: 1; display: flex; align-items: center; justify-content: center; }
+        .btn-next { background: var(--purple-main); color: white; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; height: 55px; flex: 1.5; display: flex; align-items: center; justify-content: center; margin-top: 0; }
     </style>
 </head>
 <body>
 <div class="phone-container">
-    <div class="header" id="header-title">English Master #22</div>
+    <div class="header" id="header-title">English Master</div>
     <div id="display-area"></div>
     <div id="nav-area" class="nav-btns-fixed hidden">
         <button class="btn-prev" onclick="prevSentence()">PREV</button>
@@ -56,12 +58,41 @@
 
 <script>
     const fullData = [
-        { en: "The promise of a computerized society, we were told, was that it would pass to machines all of the repetitive drudgery of work, allowing us humans to pursue higher purposes and to have more leisure time.", ko: "우리가 듣기로 컴퓨터화된 사회의 약속은 모든 반복적인 고된 일을 기계에 넘겨, 우리 인간들이 더 높은 목적을 추구하고 더 많은 여가 시간을 갖게 해준다는 것이었습니다.", voca: ["promise:약속", "computerized:컴퓨터화된", "repetitive:반복적인", "drudgery:고된 일", "pursue:추구하다", "leisure time:여가 시간", "machines:기계들", "allowing:허용하면서", "higher:더 높은", "🍎"] },
-        { en: "It didn’t work out this way. Instead of more time, most of us have less.", ko: "그것은 이런 방식으로 돌아가지 않았습니다. 더 많은 시간 대신에, 우리들 대부분은 더 적은 시간을 가집니다.", voca: ["work out:진행되다/풀리다", "instead of:~ 대신에", "most:대부분", "less:더 적은", "this way:이런 방식으로", "time:시간", "have:가지다", "us:우리", "🍎", "🍎"] },
-        { en: "Companies large and small have off-loaded work onto the backs of consumers.", ko: "크고 작은 회사들이 업무를 소비자들의 등 위로 떠넘겼습니다.", voca: ["off-loaded:떠넘기다", "consumers:소비자들", "backs:등", "onto:~ 위로", "Companies:회사들", "large:큰", "small:작은", "work:업무", "🍎", "🍎"] },
-        { en: "Things that used to be done for us, as part of the value-added service of working with a company, we are now expected to do ourselves.", ko: "회사와 거래하는 부가가치 서비스의 일환으로 우리를 위해 행해지던 일들을 이제는 우리 스스로 하도록 요구받습니다.", voca: ["value-added:부가가치의", "expected:예상되는/요구되는", "ourselves:우리 스스로", "used to:~하곤 했다", "part of:~의 일환", "service:서비스", "working with:거래하는/일하는", "company:회사", "now:이제", "🍎"] },
-        { en: "With air travel, we’re now expected to complete our own reservations and check-in, jobs that used to be done by airline employees or travel agents.", ko: "항공 여행의 경우, 예전에는 항공사 직원이나 여행사 직원이 하던 일인 예약과 체크인을 이제는 우리 스스로 완료하도록 요구받습니다.", voca: ["complete:완료하다", "reservations:예약", "check-in:체크인", "employees:직원들", "travel agents:여행사 직원", "airline:항공사", "jobs:일들", "used to:~하곤 했다", "own:자신의", "🍎"] },
-        { en: "At the grocery store, we’re expected to bag our own groceries and, in some supermarkets, to scan our own purchases.", ko: "식료품점에서는 우리 자신의 식료품을 봉지에 담고, 일부 슈퍼마켓에서는 우리 자신의 구매품을 스캔하도록 요구받습니다.", voca: ["grocery store:식료품점", "bag:봉지에 담다", "groceries:식료품", "scan:스캔하다", "purchases:구매품", "some:일부의", "expected:요구되는", "own:자신의", "at:~에서", "🍎"] }
+        { 
+            en: `When it comes to the Internet, it just pays to be a little paranoid (but not a lot).`, 
+            ko: `인터넷에 관해서라면, 약간의 편집증(의심)을 갖는 것이 도움이 됩니다 (너무 과하지 않게).`, 
+            voca: ["when it comes to:~에 관해서라면", "pays:도움이 되다/이득이 되다", "paranoid:편집증적인/의심하는", "a little:약간의", "🍎", "🍎", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `Given the level of anonymity with all that resides on the Internet, it’s sensible to question the validity of any data that you may receive.`, 
+            ko: `인터넷에 존재하는 모든 것의 익명성 수준을 고려할 때, 여러분이 받는 모든 데이터의 유효성을 의심하는 것이 현명합니다.`, 
+            voca: ["given:~을 고려할 때", "anonymity:익명성", "resides:존재하다/거주하다", "sensible:현명한/분별 있는", "question:의문을 제기하다/의심하다", "validity:유효성/타당성", "receive:받다", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `Typically it’s to our natural instinct when we meet someone coming down a sidewalk to place yourself in some manner of protective position, especially when they introduce themselves as having known you, much to your surprise.`, 
+            ko: `일반적으로 인도에서 다가오는 누군가를 만날 때, 특히 여러분이 크게 놀랍게도 그들이 여러분을 알고 있다고 소개할 때는 어느 정도 방어적인 태도를 취하는 것이 우리의 자연스러운 본능입니다.`, 
+            voca: ["typically:일반적으로", "natural instinct:자연스러운 본능", "sidewalk:인도/보도", "protective position:방어적인 태도/자세", "introduce:소개하다", "much to one's surprise:매우 놀랍게도", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `By design, we set up challenges in which the individual must validate how they know us by presenting scenarios, names or acquaintances, or evidence by which to validate (that is, photographs).`, 
+            ko: `의도적으로, 우리는 그 사람이 시나리오, 이름이나 아는 사람, 또는 입증할 증거(즉, 사진)를 제시함으로써 그들이 우리를 어떻게 알고 있는지 입증해야 하는 확인 과정을 거치게 합니다.`, 
+            voca: ["by design:의도적으로", "challenge:의문 제기/확인 과정", "individual:개인/사람", "validate:입증하다/확인하다", "presenting:제시하는 것", "acquaintance:아는 사람/지인", "evidence:증거", "photograph:사진", "🍎", "🍎"] 
+        },
+        { 
+            en: `Once we have received that information and it has gone through a cognitive validation, we accept that person as more trustworthy.`, 
+            ko: `일단 우리가 그 정보를 받고 그것이 인지적 검증을 거치고 나면, 우리는 그 사람을 더 신뢰할 수 있는 사람으로 받아들입니다.`, 
+            voca: ["once:일단 ~하면", "received:받은", "cognitive:인지적인", "validation:검증/확인", "accept:받아들이다", "trustworthy:신뢰할 수 있는", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `All this happens in a matter of minutes but is a natural defense mechanism that we perform in the real world.`, 
+            ko: `이 모든 과정은 불과 몇 분 만에 일어나지만, 우리가 현실 세계에서 수행하는 자연스러운 방어 기제입니다.`, 
+            voca: ["in a matter of minutes:몇 분 만에", "natural:자연스러운", "defense mechanism:방어 기제", "perform:수행하다", "real world:현실 세계", "🍎", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `However, in the virtual world, we have a tendency to be less defensive, as there appears to be no physical threat to our well-being.`, 
+            ko: `그러나 가상 세계에서는 우리의 안녕에 대한 신체적 위협이 없는 것처럼 보이기 때문에 방어 태세를 덜 취하는 경향이 있습니다.`, 
+            voca: ["virtual world:가상 세계", "tendency:경향", "defensive:방어적인", "appears to be:~인 것처럼 보이다", "physical threat:신체적 위협", "well-being:안녕/안전", "🍎", "🍎", "🍎", "🍎"] 
+        }
     ];
 
     let currentMode = 'INTRO';
@@ -75,82 +106,75 @@
         area.innerHTML = '';
 
         if (currentMode === 'INTRO') {
-            header.innerText = "English Master #22";
+            header.innerText = "English Master";
             nav.classList.add('hidden');
             area.innerHTML = `
-                <div class="main-title-card"><h1>The Paradox of<br>Automation</h1><p>2023년 6월 고1 모의고사 22번</p></div>
+                <div class="main-title-card"><h1>Internet Paranoia &<br>Digital Defense</h1><p>가상 세계에서의 경계심과 온라인 데이터 검증의 필요성</p></div>
                 
                 <div class="intro-summary">
-                    <p>• <b>📍 서론:</b> 과거에 컴퓨터 사회는 기계가 고된 일을 대신해 인간에게 더 많은 여가를 줄 것이라 약속함.</p>
-                    <p>• <b>📍 본론:</b> 하지만 현실은 정반대로, 기업들이 비용 절감을 위해 하던 일들을 소비자에게 떠넘기면서 우리는 더 바빠짐.</p>
-                    <p>• <b>📍 결론:</b> 항공 예약, 체크인, 마트 계산 등 과거 전문가의 서비스 영역이 이제는 소비자의 '직접 노동'으로 바뀌어 여가를 뺏고 있음.</p>
+                    <p>• <b>📍 서론:</b> 익명성이 높은 인터넷 환경에서는 접하는 데이터의 유효성을 어느 정도 의심(paranoia)하는 경향이 도움이 됨.</p>
+                    <p>• <b>📍 본론:</b> 현실 세계에서는 낯선 이가 접근할 때 신원 검증과 인지적 확인(cognitive validation)을 거쳐 신뢰를 부여하는 자연스러운 방어 기제가 작동함.</p>
+                    <p>• <b>📍 결론:</b> 반면 가상 세계에서는 직접적인 신체적 위협이 느껴지지 않아 방어 태세를 덜 취하는 경향이 있으므로 주의가 필요함.</p>
                 </div>
                 <div class="intro-topic">
-                    <span class="topic-kor">주제: 컴퓨터화된 사회에서 기업의 업무가 소비자에게 전가되어 여가 시간이 줄어드는 역설</span>
-                    <span class="topic-eng">Topic: The paradox of decreasing leisure time as tasks are shifted to consumers in a computerized society</span>
+                    <span class="topic-kor">주제: 가상 세계에서도 현실 세계와 같은 경계심과 검증 태도가 필요함</span>
+                    <span class="topic-eng">Topic: The need for healthy skepticism and verification of information in the online virtual world</span>
                 </div>
-                <button class="btn-next" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
-                <button class="btn-next" style="margin-top:10px; background:#9C27B0;" onclick="startStep(3)">STEP 3: 영작 연습 시작 ▶</button>
+                <button class="btn-intro-step" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
+                <button class="btn-intro-step" style="background:#9C27B0;" onclick="startStep(3)">STEP 3: 전체 빈칸 연습 시작 ▶</button>
             `;
-        } else if (currentMode === 'STEP2' || currentMode === 'STEP3') {
+        } else {
             const stepNum = currentMode === 'STEP2' ? 2 : 3;
-            header.innerText = `STEP ${stepNum}. ${stepNum === 2 ? '문장 학습' : '영작 연습'} (${currentIdx + 1}/${fullData.length})`;
+            header.innerText = "STEP " + stepNum + " (" + (currentIdx + 1) + "/" + fullData.length + ")";
             nav.classList.remove('hidden');
             document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
             
             const item = fullData[currentIdx];
             if (currentMode === 'STEP2') {
-                area.innerHTML = `
-                    <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.ko}</div>
-                `;
+                area.innerHTML = `<div class="sentence-box" onclick="playTTS(\`${item.en}\`)">${item.en}</div><div class="voca-grid" id="voca-area"></div><button class="btn-check" onclick="toggleView('trans-area')">해석 확인</button><div id="trans-area" class="trans-content">${item.ko}</div>`;
                 fillVoca(item.voca, '🍎', "#FF3B30");
             } else {
-                area.innerHTML = `
-                    <div class="kor-box">${item.ko}</div>
-                    <div class="blank-area" id="blank-area"></div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.en}</div>
-                `;
+                area.innerHTML = `<div class="kor-box">${item.ko}</div><div class="blank-area" id="blank-area"></div><div class="voca-grid" id="voca-area"></div><button class="btn-check" onclick="toggleView('trans-area')">정답 확인</button><div id="trans-area" class="trans-content">${item.en}</div>`;
                 fillBlanks(item.en);
                 fillVoca(item.voca, '🍇', "#9C27B0");
             }
         }
     }
 
-    function fillVoca(vocaList, emoji, emojiColor) {
-        const container = document.getElementById('voca-area');
+    function fillVoca(vList, emo, col) {
+        const area = document.getElementById('voca-area');
         for (let i = 0; i < 10; i++) {
             const div = document.createElement('div');
             div.className = 'voca-item';
-            if (vocaList[i]) {
-                const [eng, kor] = vocaList[i].split(':');
-                div.innerText = eng;
-                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? kor : eng; };
+            if (vList[i] && vList[i].includes(':')) {
+                const [en, ko] = vList[i].split(':');
+                div.innerText = en;
+                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? ko : en; };
             } else {
-                div.innerText = emoji; div.style.color = emojiColor; div.style.cursor = "default";
+                div.innerText = emo; div.style.color = col; div.style.cursor = "default";
             }
-            container.appendChild(div);
+            area.appendChild(div);
         }
     }
 
-    function fillBlanks(sentence) {
-        const container = document.getElementById('blank-area');
-        sentence.split(' ').forEach(word => {
+    function fillBlanks(s) {
+        const area = document.getElementById('blank-area');
+        s.split(' ').forEach(w => {
             const span = document.createElement('span');
-            span.className = 'word-blank'; span.innerText = word;
-            span.onclick = function() { this.classList.add('revealed'); playTTS(word.replace(/[.,'"]/g, "")); };
-            container.appendChild(span);
+            span.className = 'word-blank'; 
+            span.innerText = w; 
+            span.onclick = function() { 
+                this.classList.add('revealed'); 
+                playTTS(w.replace(/[.,\'\"“”;:()?\-]/g, "")); 
+            }; 
+            area.appendChild(span);
         });
     }
 
-    function startStep(step) { currentMode = 'STEP' + step; currentIdx = 0; render(); }
+    function startStep(s) { currentMode = 'STEP' + s; currentIdx = 0; render(); }
     function nextSentence() { if (currentIdx < fullData.length - 1) { currentIdx++; render(); } else { currentMode = 'INTRO'; render(); } }
     function prevSentence() { if (currentIdx > 0) { currentIdx--; render(); } else { currentMode = 'INTRO'; render(); } }
-    function playTTS(text) { synth.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.9; synth.speak(utterance); }
+    function playTTS(t) { synth.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; synth.speak(u); }
     function toggleView(id) { const el = document.getElementById(id); el.style.display = (el.style.display === 'block') ? 'none' : 'block'; }
     window.onload = render;
 </script>

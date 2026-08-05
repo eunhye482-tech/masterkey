@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>English Master #38 - 23년 6월 고1 모의고사</title>
+    <title>English Master - Institutionalization and Socialization</title>
     <style>
         :root { 
             --lavender-light: #F3E5F5; 
@@ -18,12 +18,11 @@
         #display-area { flex: 1; padding: 20px; display: flex; flex-direction: column; }
         
         .hidden { display: none !important; }
-        .btn-next { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
-        .btn-prev { background: #EDF2F7; color: #718096; padding: 16px; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; width: 30%; margin-right: 10px; }
+        
+        .btn-intro-step { background: var(--purple-main); color: white; padding: 16px; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
 
-        /* STEP 1: 인트로 */
         .main-title-card { width: 100%; background: linear-gradient(135deg, #B39DDB 0%, #9575CD 100%); padding: 35px 20px; border-radius: 20px; color: white; margin-bottom: 20px; box-sizing: border-box; text-align: center; }
-        .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; }
+        .intro-summary { background: var(--lavender-light); padding: 18px; border-radius: 15px; margin-bottom: 15px; border: 2px solid var(--purple-pale); font-size: 0.92rem; line-height: 1.6; color: #444; }
         .intro-topic { background: var(--pink-soft); padding: 18px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #F8BBD0; text-align: center; }
         .topic-kor { font-weight: bold; color: #D81B60; display: block; margin-bottom: 5px; }
         .topic-eng { font-size: 0.85rem; color: #888; font-style: italic; }
@@ -32,21 +31,24 @@
         .kor-box { background: #FFF5F7; padding: 20px; border-radius: 20px; font-size: 0.95rem; font-weight: 600; color: #D81B60; margin-bottom: 15px; border: 2px solid #F8BBD0; text-align: center; line-height: 1.6; }
         
         .voca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
-        .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+        .voca-item { background: #fff; padding: 10px; border-radius: 10px; font-size: 0.82rem; border: 1px solid var(--purple-pale); cursor: pointer; text-align: center; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #333; }
         .voca-item.revealed { background: var(--purple-main); color: white; }
         
-        .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; }
+        .blank-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; padding: 10px; background: #fdfdfd; border-radius: 15px; line-height: 2.3; }
         .word-blank { border-bottom: 2px solid var(--purple-main); min-width: 35px; text-align: center; font-size: 1rem; color: transparent; cursor: pointer; padding: 0 2px; }
-        .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; }
+        .word-blank.revealed { color: var(--purple-dark); border-bottom-color: transparent; font-weight: bold; background: #EDE7F6; border-radius: 4px; }
 
-        .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; }
-        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; }
-        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; }
+        .btn-check { background: #f0f0f0; padding: 12px; border-radius: 12px; border: none; font-weight: bold; margin-bottom: 10px; cursor: pointer; width: 100%; font-size: 0.9rem; color: #555; }
+        .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; margin-bottom: 10px; color: #444; }
+        
+        .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; position: sticky; bottom: 0; gap: 10px; align-items: center; }
+        .btn-prev { background: #EDF2F7; color: #718096; border-radius: 15px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; height: 55px; flex: 1; display: flex; align-items: center; justify-content: center; }
+        .btn-next { background: var(--purple-main); color: white; border-radius: 15px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; height: 55px; flex: 1.5; display: flex; align-items: center; justify-content: center; margin-top: 0; }
     </style>
 </head>
 <body>
 <div class="phone-container">
-    <div class="header" id="header-title">English Master #38</div>
+    <div class="header" id="header-title">English Master</div>
     <div id="display-area"></div>
     <div id="nav-area" class="nav-btns-fixed hidden">
         <button class="btn-prev" onclick="prevSentence()">PREV</button>
@@ -56,14 +58,41 @@
 
 <script>
     const fullData = [
-        { en: "Sometimes the pace of change is far slower.", ko: "때때로 변화의 속도는 훨씬 더 느립니다.", voca: ["pace:속도", "change:변화", "far slower:훨씬 더 느린", "Sometimes:때때로", "is:이다", "🍎", "🍎", "🍎", "🍎", "🍎"] },
-        { en: "The face you saw reflected in your mirror this morning probably appeared no different from the face you saw the day before.", ko: "오늘 아침 거울에 비친 여러분이 본 얼굴은 아마도 그 전날 본 얼굴과 다르지 않아 보였을 것입니다.", voca: ["reflected:비친/반사된", "mirror:거울", "probably:아마도", "appeared:보였다", "different from:~와 다른", "no different:다르지 않은", "day before:전날", "saw:보았다", "face:얼굴", "🍎"] },
-        { en: "Yet we know that the face that stares back at us from the glass is not the same as it was 10 minutes ago.", ko: "하지만 우리는 유리(거울) 속에서 우리를 빤히 바라보는 그 얼굴이 10분 전의 모습과 같지 않으며, 같을 수 없다는 것을 압니다.", voca: ["stares:빤히 바라보다", "the same as:~와 같은", "minutes ago:분 전", "know:알다", "glass:유리/거울", "back:다시/뒤로", "Yet:하지만", "🍎", "🍎", "🍎"] },
-        { en: "The proof is in your photo album: Look at a photograph taken of yourself 5 or 10 years ago.", ko: "증거는 여러분의 사진첩에 있습니다: 5년 혹은 10년 전에 찍힌 여러분 자신의 사진을 보세요.", voca: ["proof:증거", "photo album:사진첩", "photograph:사진", "taken:찍힌", "years ago:년 전", "Look at:~을 보다", "yourself:너 자신", "🍎", "🍎", "🍎"] },
-        { en: "You see clear differences between the face in the snapshot and the face in your mirror.", ko: "여러분은 스냅사진 속의 얼굴과 거울 속의 얼굴 사이의 명확한 차이를 보게 됩니다.", voca: ["clear:명확한", "differences:차이점들", "between A and B:A와 B 사이에", "snapshot:스냅사진", "mirror:거울", "see:보다", "face:얼굴", "🍎", "🍎", "🍎"] },
-        { en: "If you lived in a world without mirrors for a year and then saw your reflection, you might be surprised by the change.", ko: "만약 여러분이 1년 동안 거울이 없는 세상에서 살다가 자신의 비친 모습을 본다면, 여러분은 그 변화에 놀랄지도 모릅니다.", voca: ["without:~ 없이", "reflection:비친 모습", "surprised:놀란", "change:변화", "lived:살았다", "then:그러고 나서", "might:~일지도 모른다", "world:세상", "🍎", "🍎"] },
-        { en: "After an interval of 10 years without seeing yourself, you might not at first recognize the person peering from the mirror.", ko: "자신을 보지 못한 채 10년의 간격이 지난 후라면, 여러분은 거울 속에서 빤히 바라보는 사람을 처음에 알아보지 못할지도 모릅니다.", voca: ["interval:간격/기간", "recognize:알아보다/인식하다", "peering:빤히 바라보는", "at first:처음에", "seeing:보는 것", "after:~ 후에", "person:사람", "🍎", "🍎", "🍎"] },
-        { en: "Even something as basic as our own face changes from moment to moment.", ko: "심지어 우리 자신의 얼굴만큼이나 기본적인 것조차 순간순간 변합니다.", voca: ["basic:기본적인", "changes:변한다", "moment to moment:순간순간", "own face:자신의 얼굴", "something:~한 것", "Even:심지어", "as ~ as:~만큼 ~한", "🍎", "🍎", "🍎"] }
+        { 
+            en: `As particular practices are repeated over time and become more widely shared, the values that they embody are reinforced and reproduced and we speak of them as becoming ‘institutionalized’.`, 
+            ko: `특정한 관행이 시간이 지남에 따라 반복되고 더 널리 공유됨에 따라, 그 관행이 구현하는 가치들은 강화되고 재생산되며 우리는 이를 '제도화'된다고 말합니다.`, 
+            voca: ["particular practices:특정한 관행들", "repeated:반복되는", "embodied:구현되는", "reinforced:강화된", "reproduced:재생산된", "institutionalized:제도화된", "values:가치들", "widely shared:널리 공유된", "🍎", "🍎"] 
+        },
+        { 
+            en: `In some cases, this institutionalization has a formal face to it, with rules and protocols written down, and specialized roles created to ensure that procedures are followed correctly.`, 
+            ko: `어떤 경우에는 이러한 제도화가 성문화된 규칙과 프로토콜, 그리고 절차가 올바르게 준수되도록 보장하기 위해 만들어진 전문화된 역할을 갖춘 공식적인 특징을 띱니다.`, 
+            voca: ["institutionalization:제도화", "formal face:공식적인 특징", "protocols:프로토콜/규약", "written down:성문화된/서면화된", "specialized roles:전문화된 역할들", "ensure:보장하다", "procedures:절차들", "followed correctly:올바르게 준수되는", "🍎", "🍎"] 
+        },
+        { 
+            en: `The main institutions of state—parliament, courts, police and so on—along with certain of the professions, exhibit this formal character.`, 
+            ko: `의회, 법원, 경찰 등 국가의 주요 기관들은 일부 전문직과 함께 이러한 공식적인 성격을 보여줍니다.`, 
+            voca: ["institutions of state:국가 기관들", "parliament:의회", "courts:법원들", "police:경찰", "professions:전문직들", "exhibit:보여주다/드러내다", "formal character:공식적 성격", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `Other social institutions, perhaps the majority, are not like this; science is an example.`, 
+            ko: `아마도 대다수인 다른 사회적 제도들은 이와 같지 않으며, 과학이 그 한 예입니다.`, 
+            voca: ["social institutions:사회적 제도들", "majority:대다수", "example:예시", "science:과학", "🍎", "🍎", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `Although scientists are trained in the substantive content of their discipline, they are not formally instructed in ‘how to be a good scientist’.`, 
+            ko: `과학자들은 해당 학문의 실질적인 내용을 교육받지만, '훌륭한 과학자가 되는 법'에 대해서는 공식적으로 가르침을 받지 않습니다.`, 
+            voca: ["trained:교육받은/훈련된", "substantive content:실질적인 내용", "discipline:학문 분야", "formally instructed:공식적으로 가르침을 받는", "good scientist:훌륭한 과학자", "🍎", "🍎", "🍎", "🍎", "🍎"] 
+        },
+        { 
+            en: `Instead, much like the young child learning how to play ‘nicely’, the apprentice scientist gains his or her understanding of the moral values inherent in the role by absorption from their colleagues—socialization.`, 
+            ko: `대신에, '사이좋게' 노는 법을 배우는 어린아이와 매우 비슷하게, 견습 과학자는 동료들로부터의 흡수, 즉 사회화를 통해 그 역할에 내재된 도덕적 가치에 대한 이해를 얻게 됩니다.`, 
+            voca: ["apprentice scientist:견습 과학자", "moral values:도덕적 가치들", "inherent in:~에 내재된", "absorption:흡수", "colleagues:동료들", "socialization:사회화", "play nicely:사이좋게 놀다", "gains understanding:이해를 얻다", "🍎", "🍎"] 
+        },
+        { 
+            en: `We think that these values, along with the values that inform many of the professions, are under threat, just as the value of the professions themselves is under threat.`, 
+            ko: `우리는 이러한 가치들이 많은 전문직에 영향을 미치는 가치들과 함께 위협받고 있으며, 이는 전문직 자체의 가치가 위협받고 있는 것과 마찬가지라고 생각합니다.`, 
+            voca: ["under threat:위협받는", "inform:영향을 미치다/알리다", "professions:전문직들", "value:가치", "themselves:자체/그들 자신", "🍎", "🍎", "🍎", "🍎", "🍎"] 
+        }
     ];
 
     let currentMode = 'INTRO';
@@ -77,82 +106,75 @@
         area.innerHTML = '';
 
         if (currentMode === 'INTRO') {
-            header.innerText = "English Master #38";
+            header.innerText = "English Master";
             nav.classList.add('hidden');
             area.innerHTML = `
-                <div class="main-title-card"><h1>The Invisible Pace<br>of Change</h1><p>2023년 6월 고1 모의고사 38번</p></div>
+                <div class="main-title-card"><h1>Institutionalization &<br>Socialization</h1><p>제도화의 두 형태: 성문 규정과 비공식적 사회화</p></div>
                 
                 <div class="intro-summary">
-                    <p>• <b>📍 서론:</b> 어떤 변화는 너무 느려서 우리가 알아차리지 못하는 경우가 많음.</p>
-                    <p>• <b>📍 본론:</b> 매일 거울을 보면 얼굴이 똑같아 보이지만, 실제로는 매 순간 세포가 변하고 있음. 그 증거는 오래된 사진 속에 있으며, 수년 전 사진과 지금을 비교하면 큰 차이를 발견하게 됨.</p>
-                    <p>• <b>📍 결론:</b> 만약 아주 오랜 시간 거울을 보지 않다가 본다면 자기 자신조차 몰라볼 수 있듯, 가장 기본적인 우리 얼굴조차 끊임없이 변하고 있음.</p>
+                    <p>• <b>📍 서론:</b> 관행이 반복·공유되어 가치가 강화되는 것을 '제도화(institutionalization)'라고 함.</p>
+                    <p>• <b>📍 본론:</b> 제도화는 국가 기관처럼 공식적 규칙에 기반한 형태도 있지만, 과학처럼 동료 간의 흡수와 사회화(socialization)를 통해 비공식적으로 이뤄지는 형태가 대다수임.</p>
+                    <p>• <b>📍 결론:</b> 비공식적 사회화를 통해 습득되는 이러한 도덕적 가치들과 전문직 자체의 가치가 현재 위협받고 있음.</p>
                 </div>
                 <div class="intro-topic">
-                    <span class="topic-kor">주제: 너무 느려 인지하기 어렵지만 매 순간 일어나고 있는 얼굴의 미세한 변화</span>
-                    <span class="topic-eng">Topic: The subtle and constant changes of the face that occur every moment but are hard to perceive due to their slow pace</span>
+                    <span class="topic-kor">주제: 사회화를 통한 비공식적 제도화 과정과 그 내재적 가치의 위기</span>
+                    <span class="topic-eng">Topic: Informal institutionalization through socialization and the threat to its inherent values</span>
                 </div>
-                <button class="btn-next" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
-                <button class="btn-next" style="margin-top:10px; background:#9C27B0;" onclick="startStep(3)">STEP 3: 영작 연습 시작 ▶</button>
+                <button class="btn-intro-step" onclick="startStep(2)">STEP 2: 문장 학습 시작 ▶</button>
+                <button class="btn-intro-step" style="background:#9C27B0;" onclick="startStep(3)">STEP 3: 전체 빈칸 연습 시작 ▶</button>
             `;
-        } else if (currentMode === 'STEP2' || currentMode === 'STEP3') {
+        } else {
             const stepNum = currentMode === 'STEP2' ? 2 : 3;
-            header.innerText = `STEP ${stepNum}. ${stepNum === 2 ? '문장 학습' : '영작 연습'} (${currentIdx + 1}/${fullData.length})`;
+            header.innerText = "STEP " + stepNum + " (" + (currentIdx + 1) + "/" + fullData.length + ")";
             nav.classList.remove('hidden');
             document.getElementById('main-next-btn').innerText = (currentIdx === fullData.length - 1) ? "FINISH" : "NEXT";
             
             const item = fullData[currentIdx];
             if (currentMode === 'STEP2') {
-                area.innerHTML = `
-                    <div class="sentence-box" onclick="playTTS('${item.en.replace(/'/g, "\\'")}')">${item.en}</div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">해석 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.ko}</div>
-                `;
+                area.innerHTML = `<div class="sentence-box" onclick="playTTS(\`${item.en}\`)">${item.en}</div><div class="voca-grid" id="voca-area"></div><button class="btn-check" onclick="toggleView('trans-area')">해석 확인</button><div id="trans-area" class="trans-content">${item.ko}</div>`;
                 fillVoca(item.voca, '🍎', "#FF3B30");
             } else {
-                area.innerHTML = `
-                    <div class="kor-box">${item.ko}</div>
-                    <div class="blank-area" id="blank-area"></div>
-                    <div class="voca-grid" id="voca-area"></div>
-                    <button class="btn-check" onclick="toggleView('trans-area')">정답 확인하기</button>
-                    <div id="trans-area" class="trans-content">${item.en}</div>
-                `;
+                area.innerHTML = `<div class="kor-box">${item.ko}</div><div class="blank-area" id="blank-area"></div><div class="voca-grid" id="voca-area"></div><button class="btn-check" onclick="toggleView('trans-area')">정답 확인</button><div id="trans-area" class="trans-content">${item.en}</div>`;
                 fillBlanks(item.en);
                 fillVoca(item.voca, '🍇', "#9C27B0");
             }
         }
     }
 
-    function fillVoca(vocaList, emoji, emojiColor) {
-        const container = document.getElementById('voca-area');
+    function fillVoca(vList, emo, col) {
+        const area = document.getElementById('voca-area');
         for (let i = 0; i < 10; i++) {
             const div = document.createElement('div');
             div.className = 'voca-item';
-            if (vocaList[i]) {
-                const [eng, kor] = vocaList[i].split(':');
-                div.innerText = eng;
-                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? kor : eng; };
+            if (vList[i] && vList[i].includes(':')) {
+                const [en, ko] = vList[i].split(':');
+                div.innerText = en;
+                div.onclick = function() { this.classList.toggle('revealed'); this.innerText = this.classList.contains('revealed') ? ko : en; };
             } else {
-                div.innerText = emoji; div.style.color = emojiColor; div.style.cursor = "default";
+                div.innerText = emo; div.style.color = col; div.style.cursor = "default";
             }
-            container.appendChild(div);
+            area.appendChild(div);
         }
     }
 
-    function fillBlanks(sentence) {
-        const container = document.getElementById('blank-area');
-        sentence.split(' ').forEach(word => {
+    function fillBlanks(s) {
+        const area = document.getElementById('blank-area');
+        s.split(' ').forEach(w => {
             const span = document.createElement('span');
-            span.className = 'word-blank'; span.innerText = word;
-            span.onclick = function() { this.classList.add('revealed'); playTTS(word.replace(/[.,'"]/g, "")); };
-            container.appendChild(span);
+            span.className = 'word-blank'; 
+            span.innerText = w; 
+            span.onclick = function() { 
+                this.classList.add('revealed'); 
+                playTTS(w.replace(/[.,\'\"“”;:()?\-]/g, "")); 
+            }; 
+            area.appendChild(span);
         });
     }
 
-    function startStep(step) { currentMode = 'STEP' + step; currentIdx = 0; render(); }
+    function startStep(s) { currentMode = 'STEP' + s; currentIdx = 0; render(); }
     function nextSentence() { if (currentIdx < fullData.length - 1) { currentIdx++; render(); } else { currentMode = 'INTRO'; render(); } }
     function prevSentence() { if (currentIdx > 0) { currentIdx--; render(); } else { currentMode = 'INTRO'; render(); } }
-    function playTTS(text) { synth.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.9; synth.speak(utterance); }
+    function playTTS(t) { synth.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; synth.speak(u); }
     function toggleView(id) { const el = document.getElementById(id); el.style.display = (el.style.display === 'block') ? 'none' : 'block'; }
     window.onload = render;
 </script>
