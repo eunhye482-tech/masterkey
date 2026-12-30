@@ -45,6 +45,7 @@
         .step-num-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--pink-pale); background: white; color: var(--pink-main); font-weight: bold; cursor: pointer; }
         .step-num-btn.active { background: var(--pink-main); color: white; border-color: var(--pink-main); }
     </style>
+<script src="../../../masterkey-voice.js"></script>
 </head>
 <body>
 <div class="phone-container">
@@ -172,7 +173,7 @@
 
     function jumpTo(idx) { currentIdx = idx; render(); }
     function startStep(step) { currentMode = 'STEP' + step; currentIdx = 0; render(); }
-    function playTTS(text) { synth.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.9; synth.speak(utterance); }
+    function playTTS(text) { window.masterkeySpeak(text); }
     function toggleView(id) { const el = document.getElementById(id); el.style.display = (el.style.display === 'block') ? 'none' : 'block'; }
     window.onload = render;
 </script>

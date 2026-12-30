@@ -45,6 +45,7 @@
         .trans-content { display: none; padding: 15px; background: #fafafa; border-radius: 15px; border-left: 5px solid var(--purple-main); font-size: 0.9rem; line-height: 1.6; margin-bottom: 10px; }
         .nav-btns-fixed { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; margin-top: auto; }
     </style>
+<script src="../../../masterkey-voice.js"></script>
 </head>
 <body>
 <div class="phone-container">
@@ -274,13 +275,7 @@
         }
     }
 
-    function playTTS(text) {
-        synth.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'en-US';
-        utterance.rate = 0.9;
-        synth.speak(utterance);
-    }
+    function playTTS(text) { window.masterkeySpeak(text); }
 
     function toggleView(id) {
         const el = document.getElementById(id);

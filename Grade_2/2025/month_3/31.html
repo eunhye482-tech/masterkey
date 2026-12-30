@@ -44,6 +44,7 @@ body { font-family: 'Pretendard', sans-serif; margin: 0; background: #F8F7FA; di
 .btn-prev, .btn-next { flex: 1; padding: 12px; border-radius: 10px; border: none; cursor: pointer; }
 .btn-next { background: var(--purple-main); color: white; }
 </style>
+<script src="../../../masterkey-voice.js"></script>
 </head>
 
 <body>
@@ -168,6 +169,10 @@ area.innerHTML = `
 <div class="trans-content" id="trans">${item.ko}</div>
 `;
 fillVoca(item.voca);
+const sentence = area.querySelector('.sentence-box');
+sentence.tabIndex = 0; sentence.setAttribute('role','button');
+sentence.onclick = () => window.masterkeySpeak(item.en);
+sentence.onkeydown = event => { if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); window.masterkeySpeak(item.en); } };
 } else {
 area.innerHTML = `
 <div class="kor-box">${item.ko}</div>
@@ -210,7 +215,7 @@ span.innerText = w;
 } else {
 span.className = 'word-blank';
 span.innerText = w;
-span.onclick = () => span.classList.add('revealed');
+span.onclick = () => { span.classList.add('revealed'); window.masterkeySpeak(w); };
 }
 area.appendChild(span);
 });
